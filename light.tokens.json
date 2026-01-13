@@ -1394,7 +1394,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-neutral"
+            "WEB": "foreground-neutral"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:2c0c5a93ac0f1e2176a1c15420e9fdda39b868e2/3148:31",
@@ -1422,7 +1422,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-neutral-weak"
+            "WEB": "foreground-neutral-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:0e720157478d8f1ff060a16d02ce0ea52dcaa07e/3148:27",
@@ -1450,7 +1450,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-neutral-weaker"
+            "WEB": "foreground-neutral-weaker"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:27fa3979b694c749f111286bbcff2726415a09b2/3148:26",
@@ -1478,7 +1478,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-neutral-reverse"
+            "WEB": "foreground-neutral-reverse"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:74ab356bbb3d1f4959f645895652620650873cb0/3114:214",
@@ -1506,7 +1506,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-neutral-reverse-weak"
+            "WEB": "foreground-neutral-reverse-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:27fa3979b694c749f111286bbcff2726415a09b2/3148:26",
@@ -1534,7 +1534,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-ppg-strong"
+            "WEB": "foreground-ppg-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:047f822c52331f2d0eabe374cff99c930049d2ed/3114:424",
@@ -1562,7 +1562,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-ppg"
+            "WEB": "foreground-ppg"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:9cce6a9763302c67c1fa467ef90d453adb98bfe9/3114:420",
@@ -1590,7 +1590,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-ppg-weak"
+            "WEB": "foreground-ppg-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:08c530ba1768e7aa335bc0406e06d8121849a987/3114:415",
@@ -1618,7 +1618,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-ppg-reverse"
+            "WEB": "foreground-ppg-reverse"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:74ab356bbb3d1f4959f645895652620650873cb0/3114:214",
@@ -1646,7 +1646,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-ppg-reverse-weak"
+            "WEB": "foreground-ppg-reverse-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:5ec4baf13b6b143dc873e75e0e70f3fa1970f869/3114:180",
@@ -1674,7 +1674,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-orm-strong"
+            "WEB": "foreground-orm-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:989302871ddc37ff42647c8e9b656018db819cec/3114:396",
@@ -1702,7 +1702,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-orm"
+            "WEB": "foreground-orm"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:55b071e7796081ec22aa8bdd14e63abd6b7e3390/3114:394",
@@ -1730,7 +1730,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-orm-weak"
+            "WEB": "foreground-orm-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:fad23164b98f5cf4f03d95db323c5e02efc6ede1/3114:376",
@@ -1758,7 +1758,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-orm-reverse"
+            "WEB": "foreground-orm-reverse"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:74ab356bbb3d1f4959f645895652620650873cb0/3114:214",
@@ -1786,7 +1786,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-orm-reverse-weak"
+            "WEB": "foreground-orm-reverse-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:8807805154a4ddd41f7ccf9d25d56525492cacdd/3114:392",
@@ -1814,7 +1814,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-error-strong"
+            "WEB": "foreground-error-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:9294775a346282592e810a9126322cc1f48e0141/3114:157",
@@ -1842,7 +1842,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-error"
+            "WEB": "foreground-error"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:1c16c61348ef07160bc3df01a916a9528d2e8071/3114:141",
@@ -1870,7 +1870,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-error-weak"
+            "WEB": "foreground-error-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:592f3082b7bdb9fc2b0e387225744f1a47fe74e9/3114:145",
@@ -1898,7 +1898,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-error-reverse"
+            "WEB": "foreground-error-reverse"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:74ab356bbb3d1f4959f645895652620650873cb0/3114:214",
@@ -1926,7 +1926,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-error-reverse-weak"
+            "WEB": "foreground-error-reverse-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:f3169129be10305cd499d0625093fc7f69fe7e30/3114:397",
@@ -1954,7 +1954,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-success-strong"
+            "WEB": "foreground-success-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:047f822c52331f2d0eabe374cff99c930049d2ed/3114:424",
@@ -1982,7 +1982,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-success"
+            "WEB": "foreground-success"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:9cce6a9763302c67c1fa467ef90d453adb98bfe9/3114:420",
@@ -2010,7 +2010,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-success-weak"
+            "WEB": "foreground-success-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:08c530ba1768e7aa335bc0406e06d8121849a987/3114:415",
@@ -2038,7 +2038,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-success-reverse"
+            "WEB": "foreground-success-reverse"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:74ab356bbb3d1f4959f645895652620650873cb0/3114:214",
@@ -2066,7 +2066,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-success-reverse-weak"
+            "WEB": "foreground-success-reverse-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:5ec4baf13b6b143dc873e75e0e70f3fa1970f869/3114:180",
@@ -2094,7 +2094,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-warning-strong"
+            "WEB": "foreground-warning-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:0b7e6464905e24b95c88041d437defaf9a69fd0e/3114:150",
@@ -2122,7 +2122,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-warning"
+            "WEB": "foreground-warning"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:53c330397cb7e71e89201638d1d8f19780183e84/3114:142",
@@ -2150,7 +2150,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-warning-weak"
+            "WEB": "foreground-warning-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:d0761f7433c1038adfa79494dab8435ab18549f5/3114:250",
@@ -2178,7 +2178,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-warning-reverse"
+            "WEB": "foreground-warning-reverse"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:74ab356bbb3d1f4959f645895652620650873cb0/3114:214",
@@ -2206,7 +2206,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-warning-reverse-weak"
+            "WEB": "foreground-warning-reverse-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:93c39815d0790846cec22b2cecd83489d21517dd/3114:309",
@@ -2234,7 +2234,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-cyan-strong"
+            "WEB": "foreground-cyan-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:e9527083d81b752ecf6558dc3bc908d4f8988f97/3114:339",
@@ -2262,7 +2262,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-cyan"
+            "WEB": "foreground-cyan"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:4132c7e49a8f479d44dde2b817e087fec75abd17/3114:325",
@@ -2290,7 +2290,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-cyan-weak"
+            "WEB": "foreground-cyan-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:2f48808ceb94b7f73c3946451df10128bb5d2492/3114:416",
@@ -2318,7 +2318,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-fuchsia-strong"
+            "WEB": "foreground-fuchsia-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:6d103c780c9cd3e39014f469d09f2e083319d011/3114:459",
@@ -2346,7 +2346,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-fuchsia"
+            "WEB": "foreground-fuchsia"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:2a18e4a75362c93cf2f31274f93d0e74ed5901da/3114:434",
@@ -2374,7 +2374,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-fuchsia-weak"
+            "WEB": "foreground-fuchsia-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:dde82ba64ba18863c105fe388cb3867b4d94b371/3114:428",
@@ -2402,7 +2402,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-lime-strong"
+            "WEB": "foreground-lime-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:5fdf3d63e8f356ffff7fddb7603c80c4dce4ba08/3114:285",
@@ -2430,7 +2430,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-lime"
+            "WEB": "foreground-lime"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:4beb5491f08c355b46a0189043046be76f0a0e05/3114:383",
@@ -2458,7 +2458,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-lime-weak"
+            "WEB": "foreground-lime-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:6b7b29f06fe451e06ff8c9f110db06eaaa8e6043/3114:338",
@@ -2486,7 +2486,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-pink-strong"
+            "WEB": "foreground-pink-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:816d1ffc8e76c73cb28d7aab2dc48a071dad5320/3114:414",
@@ -2514,7 +2514,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-pink"
+            "WEB": "foreground-pink"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:15ba303052defbbf63da5e23215c6c165ea32bf3/3114:410",
@@ -2542,7 +2542,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-pink-weak"
+            "WEB": "foreground-pink-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:db27bd242d3ef2a4a47849d822017841dffb3bc4/3114:406",
@@ -2570,7 +2570,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-purple-strong"
+            "WEB": "foreground-purple-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:4d33afa332e4b5d4aa0e385ebbb4028376db9470/3114:445",
@@ -2598,7 +2598,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-purple"
+            "WEB": "foreground-purple"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:6159b115f917460d80db39ad5bff361eb6518339/3114:258",
@@ -2626,7 +2626,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-purple-weak"
+            "WEB": "foreground-purple-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:9ce847ddfa516813efaa189e52e503374d8e8e64/3114:466",
@@ -2654,7 +2654,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-sky-strong"
+            "WEB": "foreground-sky-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:19eda8cb133fd14b132ef55a5265e03341df8388/3114:212",
@@ -2682,7 +2682,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-sky"
+            "WEB": "foreground-sky"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:c5e2429716d66d8ec2de67d50e0d24e6e28b0f37/3114:267",
@@ -2710,7 +2710,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-sky-weak"
+            "WEB": "foreground-sky-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:ca2a4c9734af9451acacba9ebb6eb7d66a56a7d0/3114:251",
@@ -2738,7 +2738,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-violet-strong"
+            "WEB": "foreground-violet-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:14cfacad87f31190da02bd1bfec8370e0cd46e00/3114:278",
@@ -2766,7 +2766,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-violet"
+            "WEB": "foreground-violet"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:86b28aa97860821521a96454a3b6f3b78d948b75/3114:209",
@@ -2794,7 +2794,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-violet-weak"
+            "WEB": "foreground-violet-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:babff6ae64bd2b1b9db7bf60309a578f969fa1c4/3114:154",
@@ -2822,7 +2822,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-yellow-strong"
+            "WEB": "foreground-yellow-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:b1ad14786f9f98c44f8141882cc6f4f9cd333f3d/3114:149",
@@ -2850,7 +2850,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-yellow"
+            "WEB": "foreground-yellow"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:69cace90eb6dfa305cdba7219f67b6afcf5e3c73/3114:221",
@@ -2878,7 +2878,7 @@
             "ALL_FILLS"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-foreground-yellow-weak"
+            "WEB": "foreground-yellow-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:ca5947b135f41dc74ba6f6a0f2e581d04f33be80/3114:300",
@@ -2909,7 +2909,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-neutral-strong"
+            "WEB": "stroke-neutral-strong"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:2c245e50406e3ef6805540205b92679585bcc6ad/3148:25",
@@ -2938,7 +2938,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-neutral"
+            "WEB": "stroke-neutral"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:de49029d3300e17ad43cc3670f1884d349146faf/3148:24",
@@ -2967,7 +2967,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-neutral-weak"
+            "WEB": "stroke-neutral-weak"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:e4b731f33191c05f2b584d8d61c055da8172c83f/3148:23",
@@ -2996,7 +2996,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-ppg"
+            "WEB": "stroke-ppg"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:9cce6a9763302c67c1fa467ef90d453adb98bfe9/3114:420",
@@ -3025,7 +3025,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-orm"
+            "WEB": "stroke-orm"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:55b071e7796081ec22aa8bdd14e63abd6b7e3390/3114:394",
@@ -3054,7 +3054,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-error"
+            "WEB": "stroke-error"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:1c16c61348ef07160bc3df01a916a9528d2e8071/3114:141",
@@ -3083,7 +3083,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-success"
+            "WEB": "stroke-success"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:9cce6a9763302c67c1fa467ef90d453adb98bfe9/3114:420",
@@ -3112,7 +3112,7 @@
             "STROKE"
           ],
           "com.figma.codeSyntax": {
-            "WEB": "semantic-stroke-warning"
+            "WEB": "stroke-warning"
           },
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:53c330397cb7e71e89201638d1d8f19780183e84/3114:142",
@@ -4133,7 +4133,6 @@
         "$type": "string",
         "$value": "Inter",
         "$extensions": {
-          "com.figma.type": "string",
           "com.figma.variableId": "VariableID:360:275",
           "com.figma.scopes": [
             "TEXT_CONTENT",
@@ -4141,14 +4140,14 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "font-family-sans-display"
-          }
+          },
+          "com.figma.type": "string"
         }
       },
       "font-family-sans": {
         "$type": "string",
         "$value": "Inter",
         "$extensions": {
-          "com.figma.type": "string",
           "com.figma.variableId": "VariableID:579:10",
           "com.figma.scopes": [
             "TEXT_CONTENT",
@@ -4156,14 +4155,14 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "font-family-sans"
-          }
+          },
+          "com.figma.type": "string"
         }
       },
       "font-family-monospace": {
         "$type": "string",
         "$value": "Jetbrains Mono",
         "$extensions": {
-          "com.figma.type": "string",
           "com.figma.variableId": "VariableID:360:276",
           "com.figma.scopes": [
             "TEXT_CONTENT",
@@ -4171,7 +4170,8 @@
           ],
           "com.figma.codeSyntax": {
             "WEB": "font-family-monospace"
-          }
+          },
+          "com.figma.type": "string"
         }
       }
     },
