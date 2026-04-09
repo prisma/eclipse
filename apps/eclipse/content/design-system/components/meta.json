@@ -1,0 +1,8 @@
+{
+  "title": "Components",
+  "description": "Reusable components in the Eclipse Design System",
+  "icon": "Component",
+  "pages": [
+    "button"
+  ]
+}
