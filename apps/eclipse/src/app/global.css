@@ -110,7 +110,7 @@
   p,
   li {
     code {
-      @apply -my-0.5 px-1.5 py-0.5 bg-background-neutral-strong rounded-square-low text-[0.875em];
+      @apply -my-0.5 px-1.5 py-0.5 text-sm bg-background-neutral rounded-square-low;
     }
   }
 
@@ -127,7 +127,7 @@
   }
 
   pre {
-    @apply px-4 py-4 bg-background-neutral rounded-square-low;
+    @apply px-4 py-4 text-sm bg-background-neutral border border-stroke-neutral rounded-square;
 
     code {
       @apply text-[0.875em];
