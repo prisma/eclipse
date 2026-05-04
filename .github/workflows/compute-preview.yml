@@ -1,0 +1,55 @@
+name: Deploy Compute Preview
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+concurrency:
+  group: compute-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy overview app
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/overview
+    env:
+      PRISMA_API_TOKEN: ${{ secrets.PRISMA_API_TOKEN }}
+      PRISMA_COMPUTE_SERVICE_ID: ${{ secrets.PRISMA_COMPUTE_SERVICE_ID }}
+      COMPUTE_HTTP_PORT: "3004"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Validate required secrets
+        run: |
+          test -n "$PRISMA_API_TOKEN"
+          test -n "$PRISMA_COMPUTE_SERVICE_ID"
+
+      - name: Build server bundle
+        run: bun build src/server.ts --target=bun --outdir /tmp/eclipse-overview-build
+
+      - name: Deploy branch preview
+        if: github.ref != 'refs/heads/main'
+        run: |
+          bunx @prisma/compute-cli deploy \
+            --service "$PRISMA_COMPUTE_SERVICE_ID" \
+            --http-port "$COMPUTE_HTTP_PORT" \
+            --skip-promote
+
+      - name: Deploy main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          bunx @prisma/compute-cli deploy \
+            --service "$PRISMA_COMPUTE_SERVICE_ID" \
+            --http-port "$COMPUTE_HTTP_PORT"
