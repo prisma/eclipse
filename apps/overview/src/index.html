@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eclipse</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="logo-rail" aria-label="Prisma">
+        <a class="logo-button" href="/" aria-label="Eclipse home">
+          <img src="/logo.svg" alt="" />
+        </a>
+      </aside>
+
+      <header class="topbar">
+        <div class="product-name">Eclipse</div>
+        <div class="package-meta">
+          <span>@prisma/eclipse</span>
+          <span class="version">v0.0.1</span>
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="Documentation navigation">
+        <form class="search" role="search">
+          <svg aria-hidden="true" viewBox="0 0 20 20">
+            <path d="m14.25 14.25 3 3m-1.5-8.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+          </svg>
+          <input aria-label="Search" placeholder="Search..." />
+        </form>
+
+        <nav class="nav-list" aria-label="Primary">
+          <a class="nav-item active" href="/">Home</a>
+        </nav>
+
+        <div class="nav-section">
+          <button class="section-trigger" type="button" aria-expanded="true">
+            <span>Components</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="m6 8 4 4 4-4" />
+            </svg>
+          </button>
+          <nav class="nested-list" aria-label="Components">
+            <a href="/components/avatar">Avatar</a>
+            <a href="/components/badge">Badge</a>
+            <a href="/components/banner">Banner</a>
+            <a href="/components/breadcrumbs">Breadcrumbs</a>
+            <a href="/components/button">Button</a>
+            <a href="/components/checkbox">Checkbox</a>
+            <a href="/components/code">Code</a>
+            <a href="/components/dialog">Dialog</a>
+            <a href="/components/dropdown">Dropdown</a>
+            <a href="/components/input">Input</a>
+            <a href="/components/label">Label</a>
+            <a href="/components/link">Link</a>
+            <a href="/components/menu">Menu</a>
+            <a href="/components/select">Select</a>
+            <a href="/components/switch">Switch</a>
+            <a href="/components/table">Table</a>
+            <a href="/components/tabs">Tabs</a>
+            <a href="/components/toast">Toast</a>
+            <a href="/components/tooltip">Tooltip</a>
+          </nav>
+        </div>
+
+      </aside>
+
+      <main class="content" aria-label="Overview">
+        <section class="overview-header" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Eclipse Design System</p>
+            <h1 id="page-title">Components</h1>
+          </div>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </section>
+
+        <section id="component-grid" class="component-grid" aria-label="Components"></section>
+      </main>
+    </div>
+  </body>
+</html>
