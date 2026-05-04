@@ -1,38 +1,79 @@
 const components = [
   {
-    name: "Avatar",
-    slug: "avatar",
-    group: "Identity",
     description: "User and workspace identity marks.",
+    group: "Identity",
+    name: "Avatar",
     preview: `<div class="avatar-stack"><span>SC</span><span>EV</span><span>PR</span></div>`,
+    slug: "avatar",
   },
   {
-    name: "Badge",
-    slug: "badge",
-    group: "Status",
     description: "Compact labels for state, type, or metadata.",
+    group: "Status",
+    name: "Badge",
     preview: `<div class="badge-row"><span class="badge badge-green">Stable</span><span class="badge">Beta</span></div>`,
+    slug: "badge",
   },
   {
-    name: "Banner",
-    slug: "banner",
-    group: "Feedback",
     description: "Persistent contextual messages.",
+    group: "Feedback",
+    name: "Banner",
     preview: `<div class="banner-preview"><strong>Production</strong><span>Connection healthy</span></div>`,
+    slug: "banner",
   },
   {
-    name: "Breadcrumbs",
-    slug: "breadcrumbs",
-    group: "Navigation",
     description: "Hierarchy trails for nested pages.",
+    group: "Navigation",
+    name: "Breadcrumbs",
     preview: `<div class="crumbs"><span>Docs</span><span>/</span><span>Components</span><span>/</span><strong>Button</strong></div>`,
+    slug: "breadcrumbs",
   },
   {
-    name: "Button",
-    slug: "button",
+    api: [
+      [
+        "asChild",
+        "boolean",
+        "false",
+        "Render the button styles on a child element via Radix Slot.",
+      ],
+      [
+        "variant",
+        '"ppg" | "orm" | "default" | "default-strong" | "default-weak" | "error" | "success" | "link"',
+        '"default"',
+        "Visual treatment.",
+      ],
+      [
+        "size",
+        '"lg" | "xl" | "2xl" | "3xl" | "icon-lg" | "icon-xl" | "icon-2xl" | "icon-3xl"',
+        '"lg"',
+        "Button height, padding, and icon sizing.",
+      ],
+      ["children", "ReactNode", "-", "Button content."],
+      [
+        "className",
+        "string",
+        "-",
+        "Additional class names merged into the component.",
+      ],
+      [
+        "disabled",
+        "boolean",
+        "-",
+        "Prevents interaction and applies disabled styling.",
+      ],
+      ["type", '"button" | "submit" | "reset"', "-", "Native button type."],
+      [
+        "onClick",
+        "MouseEventHandler<HTMLButtonElement>",
+        "-",
+        "Click handler.",
+      ],
+    ],
+    description:
+      "Displays an action trigger with Eclipse variants, sizing, and disabled states.",
     group: "Actions",
-    description: "Displays an action trigger with Eclipse variants, sizing, and disabled states.",
+    name: "Button",
     preview: `<div class="button-row"><button class="demo-button">Create</button><button class="demo-button ghost">Cancel</button></div>`,
+    slug: "button",
     usage: `import { Button } from "@prisma/eclipse";
 
 export function ButtonDemo() {
@@ -40,8 +81,6 @@ export function ButtonDemo() {
 }`,
     variations: [
       {
-        title: "Variants",
-        preview: `<div class="button-row wrap"><button class="demo-button">PPG</button><button class="demo-button orm">ORM</button><button class="demo-button ghost">Default</button><button class="demo-button danger">Error</button></div>`,
         code: `import { Button } from "@prisma/eclipse";
 
 export function ButtonVariants() {
@@ -54,10 +93,10 @@ export function ButtonVariants() {
     </div>
   );
 }`,
+        preview: `<div class="button-row wrap"><button class="demo-button">PPG</button><button class="demo-button orm">ORM</button><button class="demo-button ghost">Default</button><button class="demo-button danger">Error</button></div>`,
+        title: "Variants",
       },
       {
-        title: "Sizes",
-        preview: `<div class="button-row wrap"><button class="demo-button small">Small</button><button class="demo-button">Large</button><button class="demo-button wide">Extra Large</button></div>`,
         code: `import { Button } from "@prisma/eclipse";
 
 export function ButtonSizes() {
@@ -69,10 +108,10 @@ export function ButtonSizes() {
     </div>
   );
 }`,
+        preview: `<div class="button-row wrap"><button class="demo-button small">Small</button><button class="demo-button">Large</button><button class="demo-button wide">Extra Large</button></div>`,
+        title: "Sizes",
       },
       {
-        title: "Icon Only",
-        preview: `<div class="button-row"><button class="demo-button icon-only">+</button><button class="demo-button icon-only ghost">↗</button></div>`,
         code: `import { Plus, ExternalLink } from "lucide-react";
 import { Button } from "@prisma/eclipse";
 
@@ -88,125 +127,117 @@ export function IconButtons() {
     </div>
   );
 }`,
+        preview: `<div class="button-row"><button class="demo-button icon-only">+</button><button class="demo-button icon-only ghost">↗</button></div>`,
+        title: "Icon Only",
       },
       {
-        title: "Disabled",
-        preview: `<div class="button-row"><button class="demo-button disabled">Disabled</button></div>`,
         code: `import { Button } from "@prisma/eclipse";
 
 export function DisabledButton() {
   return <Button disabled>Disabled</Button>;
 }`,
+        preview: `<div class="button-row"><button class="demo-button disabled">Disabled</button></div>`,
+        title: "Disabled",
       },
     ],
-    api: [
-      ["asChild", "boolean", "false", "Render the button styles on a child element via Radix Slot."],
-      ["variant", '"ppg" | "orm" | "default" | "default-strong" | "default-weak" | "error" | "success" | "link"', '"default"', "Visual treatment."],
-      ["size", '"lg" | "xl" | "2xl" | "3xl" | "icon-lg" | "icon-xl" | "icon-2xl" | "icon-3xl"', '"lg"', "Button height, padding, and icon sizing."],
-      ["children", "ReactNode", "-", "Button content."],
-      ["className", "string", "-", "Additional class names merged into the component."],
-      ["disabled", "boolean", "-", "Prevents interaction and applies disabled styling."],
-      ["type", '"button" | "submit" | "reset"', "-", "Native button type."],
-      ["onClick", "MouseEventHandler<HTMLButtonElement>", "-", "Click handler."],
-    ],
   },
   {
-    name: "Checkbox",
-    slug: "checkbox",
-    group: "Forms",
     description: "Binary and multi-select form controls.",
+    group: "Forms",
+    name: "Checkbox",
     preview: `<label class="check-row"><span class="check-mark">✓</span><span>Enable pooling</span></label>`,
+    slug: "checkbox",
   },
   {
-    name: "Code",
-    slug: "code",
-    group: "Content",
     description: "Inline and block code treatments.",
+    group: "Content",
+    name: "Code",
     preview: `<pre class="code-preview"><code>import { Button } from "@prisma/eclipse";</code></pre>`,
+    slug: "code",
   },
   {
-    name: "Dialog",
-    slug: "dialog",
-    group: "Overlays",
     description: "Focused confirmation and task flows.",
+    group: "Overlays",
+    name: "Dialog",
     preview: `<div class="dialog-preview"><div></div><strong>Delete project?</strong><span>This action cannot be undone.</span></div>`,
+    slug: "dialog",
   },
   {
-    name: "Dropdown",
-    slug: "dropdown",
-    group: "Overlays",
     description: "Contextual menus for compact actions.",
-    preview: `<div class="dropdown-preview"><button>Options</button><div><span>Rename</span><span>Archive</span></div></div>`,
-  },
-  {
-    name: "Input",
-    slug: "input",
-    group: "Forms",
-    description: "Single-line text entry.",
-    preview: `<label class="input-preview"><span>Database URL</span><input value="postgresql://..." readonly /></label>`,
-  },
-  {
-    name: "Label",
-    slug: "label",
-    group: "Forms",
-    description: "Field labels and supporting hints.",
-    preview: `<div class="label-preview"><span>Project name</span><strong>Required</strong></div>`,
-  },
-  {
-    name: "Link",
-    slug: "link",
-    group: "Navigation",
-    description: "Inline and standalone navigation links.",
-    preview: `<div class="link-preview">View migration guide <span>→</span></div>`,
-  },
-  {
-    name: "Menu",
-    slug: "menu",
-    group: "Navigation",
-    description: "Grouped navigation and command surfaces.",
-    preview: `<div class="menu-preview"><span class="selected">Overview</span><span>Components</span><span>Tokens</span></div>`,
-  },
-  {
-    name: "Select",
-    slug: "select",
-    group: "Forms",
-    description: "Single-choice selection from known options.",
-    preview: `<div class="select-preview"><span>Region</span><strong>us-east-1</strong><span>⌄</span></div>`,
-  },
-  {
-    name: "Switch",
-    slug: "switch",
-    group: "Forms",
-    description: "Immediate on/off settings.",
-    preview: `<div class="switch-preview"><span></span><strong>Auto deploy</strong></div>`,
-  },
-  {
-    name: "Table",
-    slug: "table",
-    group: "Data Display",
-    description: "Dense rows for comparing structured records.",
-    preview: `<div class="table-preview"><span></span><span></span><span></span><span></span><span></span><span></span></div>`,
-  },
-  {
-    name: "Tabs",
-    slug: "tabs",
-    group: "Navigation",
-    description: "Peer views within one context.",
-    preview: `<div class="tabs-preview"><span class="active">Preview</span><span>Code</span><span>Props</span></div>`,
-  },
-  {
-    name: "Toast",
-    slug: "toast",
-    group: "Feedback",
-    description: "Transient feedback for completed actions.",
-    preview: `<div class="toast-preview"><strong>Saved</strong><span>Schema updated.</span></div>`,
-  },
-  {
-    name: "Tooltip",
-    slug: "tooltip",
     group: "Overlays",
+    name: "Dropdown",
+    preview: `<div class="dropdown-preview"><button>Options</button><div><span>Rename</span><span>Archive</span></div></div>`,
+    slug: "dropdown",
+  },
+  {
+    description: "Single-line text entry.",
+    group: "Forms",
+    name: "Input",
+    preview: `<label class="input-preview"><span>Database URL</span><input value="postgresql://..." readonly /></label>`,
+    slug: "input",
+  },
+  {
+    description: "Field labels and supporting hints.",
+    group: "Forms",
+    name: "Label",
+    preview: `<div class="label-preview"><span>Project name</span><strong>Required</strong></div>`,
+    slug: "label",
+  },
+  {
+    description: "Inline and standalone navigation links.",
+    group: "Navigation",
+    name: "Link",
+    preview: `<div class="link-preview">View migration guide <span>→</span></div>`,
+    slug: "link",
+  },
+  {
+    description: "Grouped navigation and command surfaces.",
+    group: "Navigation",
+    name: "Menu",
+    preview: `<div class="menu-preview"><span class="selected">Overview</span><span>Components</span><span>Tokens</span></div>`,
+    slug: "menu",
+  },
+  {
+    description: "Single-choice selection from known options.",
+    group: "Forms",
+    name: "Select",
+    preview: `<div class="select-preview"><span>Region</span><strong>us-east-1</strong><span>⌄</span></div>`,
+    slug: "select",
+  },
+  {
+    description: "Immediate on/off settings.",
+    group: "Forms",
+    name: "Switch",
+    preview: `<div class="switch-preview"><span></span><strong>Auto deploy</strong></div>`,
+    slug: "switch",
+  },
+  {
+    description: "Dense rows for comparing structured records.",
+    group: "Data Display",
+    name: "Table",
+    preview: `<div class="table-preview"><span></span><span></span><span></span><span></span><span></span><span></span></div>`,
+    slug: "table",
+  },
+  {
+    description: "Peer views within one context.",
+    group: "Navigation",
+    name: "Tabs",
+    preview: `<div class="tabs-preview"><span class="active">Preview</span><span>Code</span><span>Props</span></div>`,
+    slug: "tabs",
+  },
+  {
+    description: "Transient feedback for completed actions.",
+    group: "Feedback",
+    name: "Toast",
+    preview: `<div class="toast-preview"><strong>Saved</strong><span>Schema updated.</span></div>`,
+    slug: "toast",
+  },
+  {
     description: "Short labels for icon-only or ambiguous controls.",
+    group: "Overlays",
+    name: "Tooltip",
     preview: `<div class="tooltip-preview"><button>?</button><span>Help text</span></div>`,
+    slug: "tooltip",
   },
 ];
 
@@ -214,8 +245,10 @@ const grid = document.querySelector("#component-grid");
 const title = document.querySelector("#page-title");
 const resultCount = document.querySelector("#result-count");
 const searchInput = document.querySelector(".search input");
-const componentLinks = Array.from(document.querySelectorAll('.nested-list[aria-label="Components"] a'));
-const primaryLinks = Array.from(document.querySelectorAll(".nav-list a"));
+const componentLinks = [
+  ...document.querySelectorAll('.nested-list[aria-label="Components"] a'),
+];
+const primaryLinks = [...document.querySelectorAll(".nav-list a")];
 
 const groupApis = {
   Actions: [
@@ -224,14 +257,35 @@ const groupApis = {
     ["disabled", "boolean", "false", "Prevents interaction."],
     ["children", "ReactNode", "-", "Visible label or content."],
   ],
+  Content: [
+    ["children", "string | ReactNode", "-", "Code or text content."],
+    ["language", "string", "-", "Syntax language."],
+    ["copyable", "boolean", "false", "Shows copy affordance."],
+    ["className", "string", "-", "Additional class names."],
+  ],
   "Data Display": [
-    ["data", "Array<Record<string, unknown>>", "[]", "Rows rendered by the component."],
-    ["columns", "ColumnDefinition[]", "[]", "Column labels and cell renderers."],
+    [
+      "data",
+      "Array<Record<string, unknown>>",
+      "[]",
+      "Rows rendered by the component.",
+    ],
+    [
+      "columns",
+      "ColumnDefinition[]",
+      "[]",
+      "Column labels and cell renderers.",
+    ],
     ["rowKey", "string | function", "-", "Stable key for each row."],
     ["emptyState", "ReactNode", "-", "Content shown when no rows exist."],
   ],
   Feedback: [
-    ["variant", '"info" | "success" | "warning" | "error"', '"info"', "Semantic tone."],
+    [
+      "variant",
+      '"info" | "success" | "warning" | "error"',
+      '"info"',
+      "Semantic tone.",
+    ],
     ["title", "string", "-", "Short heading."],
     ["children", "ReactNode", "-", "Supporting content."],
     ["dismissible", "boolean", "false", "Allows users to close the message."],
@@ -258,19 +312,23 @@ const groupApis = {
   Overlays: [
     ["open", "boolean", "-", "Controlled open state."],
     ["defaultOpen", "boolean", "false", "Initial uncontrolled open state."],
-    ["onOpenChange", "(open: boolean) => void", "-", "Open state change callback."],
+    [
+      "onOpenChange",
+      "(open: boolean) => void",
+      "-",
+      "Open state change callback.",
+    ],
     ["children", "ReactNode", "-", "Trigger and overlay content."],
   ],
   Status: [
-    ["variant", '"neutral" | "success" | "warning" | "error"', '"neutral"', "Semantic tone."],
+    [
+      "variant",
+      '"neutral" | "success" | "warning" | "error"',
+      '"neutral"',
+      "Semantic tone.",
+    ],
     ["children", "ReactNode", "-", "Badge label."],
     ["icon", "ReactNode", "-", "Optional leading icon."],
-    ["className", "string", "-", "Additional class names."],
-  ],
-  Content: [
-    ["children", "string | ReactNode", "-", "Code or text content."],
-    ["language", "string", "-", "Syntax language."],
-    ["copyable", "boolean", "false", "Shows copy affordance."],
     ["className", "string", "-", "Additional class names."],
   ],
 };
@@ -425,53 +483,47 @@ export function TooltipDemo() {
 }`,
 };
 
-function routeFilter() {
+const routeFilter = () => {
   const match = window.location.pathname.match(/^\/components\/([^/]+)\/?$/);
   return match?.[1] ?? null;
-}
+};
 
-function normalize(value) {
-  return value.trim().toLowerCase();
-}
+const normalize = (value) => value.trim().toLowerCase();
 
-function escapeHtml(value) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
+const escapeHtml = (value) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 
-function componentTag(component) {
-  return component.name.replaceAll(" ", "");
-}
+const componentTag = (component) => component.name.replaceAll(" ", "");
 
-function defaultUsage(component) {
-  return usageSnippets[component.slug];
-}
+const defaultUsage = (component) => usageSnippets[component.slug];
 
-function defaultVariations(component) {
+const defaultVariations = (component) => {
   const tag = componentTag(component);
   return [
     {
-      title: "Default",
-      preview: component.preview,
       code: defaultUsage(component),
+      preview: component.preview,
+      title: "Default",
     },
     {
-      title: `${component.group} Variation`,
-      preview: component.preview,
       code: `${usageSnippets[component.slug]}
 
 export function ${tag}Variation() {
   return <${tag} className="w-full" />;
 }`,
+      preview: component.preview,
+      title: `${component.group} Variation`,
     },
   ];
-}
+};
 
-function apiRows(component) {
-  return component.api ?? groupApis[component.group] ?? groupApis.Navigation;
-}
+const apiRows = (component) =>
+  component.api ?? groupApis[component.group] ?? groupApis.Navigation;
 
-function cardFor(component) {
-  return `
+const cardFor = (component) => `
     <article class="component-card">
       <a class="card-link" href="/components/${component.slug}" aria-label="${component.name} component">
         <div class="preview-surface">${component.preview}</div>
@@ -485,13 +537,11 @@ function cardFor(component) {
       </a>
     </article>
   `;
-}
 
-function codeBlock(code) {
-  return `<pre class="snippet"><code>${escapeHtml(code)}</code></pre>`;
-}
+const codeBlock = (code) =>
+  `<pre class="snippet"><code>${escapeHtml(code)}</code></pre>`;
 
-function installMarkup(component) {
+const installMarkup = (component) => {
   const tag = componentTag(component);
   return `
     <section class="detail-section" id="installation">
@@ -512,9 +562,9 @@ function installMarkup(component) {
       </div>
     </section>
   `;
-}
+};
 
-function examplesMarkup(component) {
+const examplesMarkup = (component) => {
   const variations = component.variations ?? defaultVariations(component);
   return `
     <section class="detail-section" id="examples">
@@ -528,16 +578,15 @@ function examplesMarkup(component) {
                 <div class="example-preview">${variation.preview}</div>
                 ${codeBlock(variation.code)}
               </article>
-            `,
+            `
           )
           .join("")}
       </div>
     </section>
   `;
-}
+};
 
-function apiMarkup(component) {
-  return `
+const apiMarkup = (component) => `
     <section class="detail-section" id="api-reference">
       <h2>API Reference</h2>
       <div class="api-table-wrap">
@@ -560,7 +609,7 @@ function apiMarkup(component) {
                     <td><code>${escapeHtml(defaultValue)}</code></td>
                     <td>${description}</td>
                   </tr>
-                `,
+                `
               )
               .join("")}
           </tbody>
@@ -568,9 +617,8 @@ function apiMarkup(component) {
       </div>
     </section>
   `;
-}
 
-function detailFor(component) {
+const detailFor = (component) => {
   const usage = component.usage ?? defaultUsage(component);
   return `
     <article class="detail-page">
@@ -605,11 +653,12 @@ function detailFor(component) {
       ${apiMarkup(component)}
     </article>
   `;
-}
+};
 
-function renderOverview(query) {
+const renderOverview = (query) => {
   const filtered = components.filter((component) => {
-    const searchable = `${component.name} ${component.group} ${component.description}`.toLowerCase();
+    const searchable =
+      `${component.name} ${component.group} ${component.description}`.toLowerCase();
     return searchable.includes(query);
   });
 
@@ -618,21 +667,23 @@ function renderOverview(query) {
   grid.className = "component-grid";
   grid.innerHTML = filtered.map(cardFor).join("");
   document.title = "Eclipse";
-}
+};
 
-function renderDetail(component) {
+const renderDetail = (component) => {
   document.body.classList.add("is-detail");
   title.textContent = component.name;
   resultCount.textContent = "";
   grid.className = "detail-container";
   grid.innerHTML = detailFor(component);
   document.title = `${component.name} - Eclipse`;
-}
+};
 
-function render() {
+const render = () => {
   const slug = routeFilter();
   const query = normalize(searchInput.value);
-  const routeComponent = components.find((component) => component.slug === slug);
+  const routeComponent = components.find(
+    (component) => component.slug === slug
+  );
 
   if (routeComponent) {
     renderDetail(routeComponent);
@@ -641,14 +692,18 @@ function render() {
     renderOverview(query);
   }
 
-  primaryLinks.forEach((link) => {
-    link.classList.toggle("active", link.pathname === window.location.pathname || (!slug && link.pathname === "/"));
-  });
+  for (const link of primaryLinks) {
+    link.classList.toggle(
+      "active",
+      link.pathname === window.location.pathname ||
+        (!slug && link.pathname === "/")
+    );
+  }
 
-  componentLinks.forEach((link) => {
+  for (const link of componentLinks) {
     link.classList.toggle("active", link.pathname === window.location.pathname);
-  });
-}
+  }
+};
 
 searchInput.addEventListener("input", render);
 
