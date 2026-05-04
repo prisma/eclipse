@@ -1,6 +1,7 @@
 import appJs from "./app.js" with { type: "text" };
 import indexHtml from "./index.html" with { type: "text" };
 import logoSvg from "./logo.svg" with { type: "text" };
+
 import stylesCss from "./styles.css" with { type: "text" };
 
 const port = Number(process.env.PORT ?? 3004);
@@ -19,14 +20,8 @@ const staticFiles: Record<string, { body: string; type: string }> = {
   "/styles.css": { body: stylesCss, type: contentTypes[".css"] },
 };
 
-function contentTypeFor(pathname: string) {
-  const extension = pathname.slice(pathname.lastIndexOf("."));
-  return contentTypes[extension] ?? "application/octet-stream";
-}
-
 Bun.serve({
-  port,
-  async fetch(request) {
+  fetch(request) {
     const url = new URL(request.url);
     const pathname = url.pathname === "/" ? "/index.html" : url.pathname;
     const file = staticFiles[pathname];
@@ -52,6 +47,7 @@ Bun.serve({
 
     return new Response("Not found", { status: 404 });
   },
+  port,
 });
 
 console.log(`Eclipse overview is running at http://localhost:${port}`);

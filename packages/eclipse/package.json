@@ -2,8 +2,8 @@
   "name": "@prisma/eclipse",
   "version": "0.0.1",
   "private": true,
-  "sideEffects": false,
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
