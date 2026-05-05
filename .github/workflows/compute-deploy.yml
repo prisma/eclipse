@@ -1,0 +1,124 @@
+name: Deploy Compute Preview
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+concurrency:
+  group: compute-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    name: Deploy docs app
+    runs-on: ubuntu-latest
+    env:
+      PRISMA_API_TOKEN: ${{ secrets.PRISMA_API_TOKEN }}
+      PRISMA_COMPUTE_SERVICE_ID: ${{ secrets.PRISMA_COMPUTE_SERVICE_ID }}
+      COMPUTE_HTTP_PORT: "3004"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Validate required secrets
+        run: |
+          test -n "$PRISMA_API_TOKEN"
+          test -n "$PRISMA_COMPUTE_SERVICE_ID"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build registry artifacts
+        run: pnpm --filter eclipse build:registry
+
+      - name: Build docs
+        run: pnpm --filter docs build
+
+      - name: Deploy branch preview
+        id: deploy_preview
+        if: github.ref != 'refs/heads/main'
+        working-directory: apps/docs
+        run: |
+          pnpm dlx @prisma/compute-cli deploy \
+            --service "$PRISMA_COMPUTE_SERVICE_ID" \
+            --http-port "$COMPUTE_HTTP_PORT" \
+            --skip-promote \
+            | tee /tmp/compute-deploy-output.txt
+
+          preview_url="$(grep -Eo 'https://cv-[a-zA-Z0-9.-]+\.prisma\.build' /tmp/compute-deploy-output.txt | tail -n 1)"
+
+          if [ -z "$preview_url" ]; then
+            echo "Could not find Compute preview URL in deploy output."
+            exit 1
+          fi
+
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL on PR
+        if: github.ref != 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.deploy_preview.outputs.preview_url }}
+          COMMENT_MARKER: "<!-- eclipse-docs-compute-preview -->"
+        run: |
+          pr_number="$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --head "$GITHUB_REF_NAME" \
+            --json number \
+            --jq '.[0].number')"
+
+          if [ -z "$pr_number" ]; then
+            echo "No open PR found for $GITHUB_REF_NAME; skipping preview comment."
+            exit 0
+          fi
+
+          body="$(mktemp)"
+          {
+            echo "$COMMENT_MARKER"
+            echo "### Eclipse docs preview"
+            echo
+            echo "Preview URL: $PREVIEW_URL"
+            echo
+            echo "Commit: \`$GITHUB_SHA\`"
+          } > "$body"
+
+          comment_id="$(gh api \
+            "repos/$GITHUB_REPOSITORY/issues/$pr_number/comments" \
+            --jq ".[] | select(.body | contains(\"$COMMENT_MARKER\")) | .id" \
+            | tail -n 1)"
+
+          if [ -n "$comment_id" ]; then
+            gh api \
+              --method PATCH \
+              "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" \
+              --field "body=$(cat "$body")" \
+              >/dev/null
+          else
+            gh pr comment "$pr_number" \
+              --repo "$GITHUB_REPOSITORY" \
+              --body-file "$body"
+          fi
+
+      - name: Deploy main
+        if: github.ref == 'refs/heads/main'
+        working-directory: apps/docs
+        run: |
+          pnpm dlx @prisma/compute-cli deploy \
+            --service "$PRISMA_COMPUTE_SERVICE_ID" \
+            --http-port "$COMPUTE_HTTP_PORT"
