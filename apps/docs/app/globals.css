@@ -1,0 +1,8 @@
+@import "eclipse/styles.css";
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+}
