@@ -1,0 +1,189 @@
+name: Deploy Compute Preview
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - ready_for_review
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+concurrency:
+  group: compute-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    name: Deploy docs app
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      PRISMA_API_TOKEN: ${{ secrets.PRISMA_API_TOKEN }}
+      PRISMA_COMPUTE_SERVICE_ID: ${{ secrets.PRISMA_COMPUTE_SERVICE_ID }}
+      COMPUTE_HTTP_PORT: "3000"
+      COMPUTE_ENTRYPOINT: apps/docs/server.js
+      COMPUTE_ARTIFACT_PATH: apps/docs/.compute
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Validate required secrets
+        run: |
+          test -n "$PRISMA_API_TOKEN"
+          test -n "$PRISMA_COMPUTE_SERVICE_ID"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build docs app
+        run: pnpm --filter docs build
+
+      - name: Prepare Compute artifact
+        run: |
+          set -euo pipefail
+
+          artifact="$COMPUTE_ARTIFACT_PATH"
+          standalone="apps/docs/.next/standalone"
+          app_dir="$artifact/apps/docs"
+          next_pkg_dir="$(find "$standalone/node_modules/.pnpm" -maxdepth 1 -type d -name 'next@*' | head -n 1)"
+          semver6_dir="$(find node_modules/.pnpm -maxdepth 1 -type d -name 'semver@6.*' | head -n 1)"
+          swc_helpers_dir="$(find node_modules/.pnpm -maxdepth 1 -type d -name '@swc+helpers@*' | head -n 1)"
+
+          test -n "$next_pkg_dir"
+          test -n "$semver6_dir"
+          test -n "$swc_helpers_dir"
+
+          rm -rf "$artifact"
+          mkdir -p "$artifact"
+          cp -R "$standalone/." "$artifact/"
+
+          mkdir -p "$artifact/node_modules/.pnpm/$(basename "$semver6_dir")"
+          cp -R "$semver6_dir/node_modules" "$artifact/node_modules/.pnpm/$(basename "$semver6_dir")/"
+
+          mkdir -p "$app_dir/.next" "$app_dir/node_modules"
+          cp -R "apps/docs/.next/static" "$app_dir/.next/static"
+          cp -R "apps/docs/public" "$app_dir/public"
+
+          rm -rf \
+            "$app_dir/node_modules/next" \
+            "$app_dir/node_modules/@next" \
+            "$app_dir/node_modules/@swc" \
+            "$app_dir/node_modules/react" \
+            "$app_dir/node_modules/react-dom" \
+            "$app_dir/node_modules/sharp" \
+            "$app_dir/node_modules/styled-jsx"
+          mkdir -p "$app_dir/node_modules/@swc"
+
+          cp -R "$next_pkg_dir/node_modules/next" "$app_dir/node_modules/next"
+          cp -R -L "$next_pkg_dir/node_modules/@next" "$app_dir/node_modules/@next"
+          cp -R -L "$swc_helpers_dir/node_modules/@swc/helpers" "$app_dir/node_modules/@swc/helpers"
+          cp -R -L "$next_pkg_dir/node_modules/react" "$app_dir/node_modules/react"
+          cp -R -L "$next_pkg_dir/node_modules/react-dom" "$app_dir/node_modules/react-dom"
+          cp -R -L "$next_pkg_dir/node_modules/sharp" "$app_dir/node_modules/sharp"
+          cp -R -L "$next_pkg_dir/node_modules/styled-jsx" "$app_dir/node_modules/styled-jsx"
+
+      - name: Deploy branch preview
+        id: deploy_preview
+        if: github.ref != 'refs/heads/main'
+        run: |
+          bunx @prisma/compute-cli deploy \
+            --service "$PRISMA_COMPUTE_SERVICE_ID" \
+            --path "$COMPUTE_ARTIFACT_PATH" \
+            --skip-build \
+            --entrypoint "$COMPUTE_ENTRYPOINT" \
+            --http-port "$COMPUTE_HTTP_PORT" \
+            --skip-promote \
+            | tee /tmp/compute-deploy-output.txt
+
+          preview_url="$(grep -Eo 'https://cv-[a-zA-Z0-9.-]+\.prisma\.build' /tmp/compute-deploy-output.txt | tail -n 1)"
+
+          if [ -z "$preview_url" ]; then
+            echo "Could not find Compute preview URL in deploy output."
+            exit 1
+          fi
+
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL on PR
+        if: github.ref != 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.deploy_preview.outputs.preview_url }}
+          COMMENT_MARKER: "<!-- eclipse-compute-preview -->"
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ -z "$PR_NUMBER" ]; then
+            head_ref="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+            PR_NUMBER="$(gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --head "$head_ref" \
+              --json number \
+              --jq '.[0].number')"
+          fi
+
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open PR found for ${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}; skipping preview comment."
+            exit 0
+          fi
+
+          if [ -z "$COMMIT_SHA" ]; then
+            COMMIT_SHA="$GITHUB_SHA"
+          fi
+
+          body="$(mktemp)"
+          {
+            echo "$COMMENT_MARKER"
+            echo "### Compute preview"
+            echo
+            echo "Preview URL: $PREVIEW_URL"
+            echo
+            echo "Commit: \`$COMMIT_SHA\`"
+          } > "$body"
+
+          comment_id="$(gh api \
+            "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" \
+            --jq ".[] | select(.body | contains(\"$COMMENT_MARKER\")) | .id" \
+            | tail -n 1)"
+
+          if [ -n "$comment_id" ]; then
+            gh api \
+              --method PATCH \
+              "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" \
+              --field "body=$(cat "$body")" \
+              >/dev/null
+          else
+            gh pr comment "$PR_NUMBER" \
+              --repo "$GITHUB_REPOSITORY" \
+              --body-file "$body"
+          fi
+
+      - name: Deploy main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          bunx @prisma/compute-cli deploy \
+            --service "$PRISMA_COMPUTE_SERVICE_ID" \
+            --path "$COMPUTE_ARTIFACT_PATH" \
+            --skip-build \
+            --entrypoint "$COMPUTE_ENTRYPOINT" \
+            --http-port "$COMPUTE_HTTP_PORT"
