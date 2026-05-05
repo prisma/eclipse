@@ -6,4 +6,12 @@ import remix from "ultracite/oxlint/remix";
 
 export default defineConfig({
   extends: [core, react, next, remix],
+  overrides: [
+    {
+      files: ["packages/eclipse/src/**/*.{ts,tsx}"],
+      rules: {
+        "func-style": "off",
+      },
+    },
+  ],
 });
