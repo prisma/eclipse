@@ -1,0 +1,57 @@
+---
+title: Toggle
+description: A two-state button that stays pressed until clicked again.
+---
+
+import { Toggle } from "eclipse/components/ui/toggle";
+import { Italic } from "lucide-react";
+
+<Install item="toggle" />
+
+## Variants
+
+<Preview>
+  <Toggle aria-label="Italic">
+    <Italic />
+  </Toggle>
+  <Toggle aria-label="Italic" variant="outline">
+    <Italic />
+  </Toggle>
+</Preview>
+
+## Sizes
+
+<Preview>
+  <Toggle aria-label="Italic" size="sm" variant="outline">
+    <Italic />
+  </Toggle>
+  <Toggle aria-label="Italic" variant="outline">
+    <Italic />
+  </Toggle>
+  <Toggle aria-label="Italic" size="lg" variant="outline">
+    <Italic />
+  </Toggle>
+</Preview>
+
+## States
+
+<Preview>
+  <Toggle defaultPressed variant="outline">
+    <Italic /> Pressed
+  </Toggle>
+  <Toggle disabled variant="outline">
+    <Italic /> Disabled
+  </Toggle>
+</Preview>
+
+## Props
+
+| Prop              | Type                         | Default     |
+| ----------------- | ---------------------------- | ----------- |
+| `variant`         | `"default" \| "outline"`     | `"default"` |
+| `size`            | `"default" \| "sm" \| "lg"`  | `"default"` |
+| `pressed`         | `boolean`                    | -           |
+| `defaultPressed`  | `boolean`                    | `false`     |
+| `onPressedChange` | `(pressed: boolean) => void` | -           |
+
+All other props go to [Base UI Toggle](https://base-ui.com/react/components/toggle). `toggleVariants` is exported for styling other elements as toggles.

@@ -1,0 +1,50 @@
+---
+title: Shimmering Text
+description: Text that a highlight sweeps across, for pending states.
+---
+
+import { ShimmeringText } from "eclipse/components/ui/shimmering-text";
+
+<Install item="shimmering-text" />
+
+## Default
+
+<Preview>
+  <ShimmeringText className="text-sm" text="Thinking…" />
+</Preview>
+
+## Duration
+
+<Preview>
+  <ShimmeringText className="text-sm" duration={0.5} text="Fast shimmer" />
+  <ShimmeringText className="text-sm" duration={2} text="Slow shimmer" />
+</Preview>
+
+## Stopped
+
+The shimmer also stops when the user prefers reduced motion.
+
+<Preview>
+  <ShimmeringText className="text-sm" isStopped text="Paused" />
+</Preview>
+
+## Colors
+
+Override `--color` and `--shimmering-color` with `className`.
+
+<Preview>
+  <ShimmeringText
+    className="text-sm [--color:var(--primary)] [--shimmering-color:var(--foreground)]"
+    text="Deploying"
+  />
+</Preview>
+
+## Props
+
+| Prop        | Type      | Default |
+| ----------- | --------- | ------- |
+| `text`      | `string`  | -       |
+| `duration`  | `number`  | `1`     |
+| `isStopped` | `boolean` | `false` |
+
+All other props go to the `motion.span` from [Motion](https://motion.dev/docs/react).

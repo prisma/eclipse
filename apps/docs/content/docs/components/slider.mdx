@@ -1,0 +1,64 @@
+---
+title: Slider
+description: Picks a number, or a range of numbers, by dragging a thumb.
+---
+
+import { Slider } from "eclipse/components/ui/slider";
+
+<Install item="slider" />
+
+## Single value
+
+<Preview>
+  <Slider aria-label="Volume" className="max-w-56" defaultValue={40} />
+</Preview>
+
+## Range
+
+Pass an array to render one thumb per value.
+
+<Preview>
+  <Slider aria-label="Price" className="max-w-56" defaultValue={[20, 70]} />
+</Preview>
+
+## Steps
+
+<Preview>
+  <Slider
+    aria-label="Rating"
+    className="max-w-56"
+    defaultValue={3}
+    max={5}
+    min={1}
+    step={1}
+  />
+</Preview>
+
+## Vertical
+
+<Preview>
+  <Slider aria-label="Level" defaultValue={60} orientation="vertical" />
+</Preview>
+
+## Disabled
+
+<Preview>
+  <Slider aria-label="Volume" className="max-w-56" defaultValue={40} disabled />
+</Preview>
+
+## Props
+
+| Prop             | Type                                  | Default        |
+| ---------------- | ------------------------------------- | -------------- |
+| `value`          | `number \| number[]`                  | -              |
+| `defaultValue`   | `number \| number[]`                  | -              |
+| `onValueChange`  | `(value: number \| number[]) => void` | -              |
+| `min`            | `number`                              | `0`            |
+| `max`            | `number`                              | `100`          |
+| `step`           | `number`                              | `1`            |
+| `orientation`    | `"horizontal" \| "vertical"`          | `"horizontal"` |
+| `disabled`       | `boolean`                             | `false`        |
+| `aria-label`     | `string`                              | -              |
+| `aria-valuetext` | `string`                              | -              |
+
+`aria-label` and `aria-valuetext` are applied to every thumb. All other props go to [Base UI Slider](https://base-ui.com/react/components/slider).

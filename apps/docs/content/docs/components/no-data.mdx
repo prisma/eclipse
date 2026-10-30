@@ -1,0 +1,94 @@
+---
+title: No Data
+description: A dashed fallback for a panel or chart with no data, or whose data failed to load.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import { NoDataFallback } from "eclipse/components/ui/no-data";
+import { ChartLine } from "lucide-react";
+
+<Install item="no-data" />
+
+## Default
+
+<Preview>
+  <NoDataFallback
+    className="w-full"
+    description="Data appears once the first requests arrive."
+    height={220}
+    icon={<ChartLine aria-hidden className="size-5" />}
+    title="No requests yet"
+  />
+</Preview>
+
+## With an action
+
+<Preview>
+  <NoDataFallback
+    className="w-full"
+    description="Pick a longer time range to see older data."
+    height={220}
+    title="Nothing in this range"
+  >
+    <Button className="mt-2" size="sm" variant="outline">
+      Show last 30 days
+    </Button>
+  </NoDataFallback>
+</Preview>
+
+## Failed to load
+
+`error` swaps the content for a short failure line.
+
+<Preview>
+  <NoDataFallback className="w-full" error />
+  <NoDataFallback
+    className="w-full"
+    error
+    message="Could not load the metrics."
+  />
+</Preview>
+
+## Sizes
+
+`size` sets the inner padding: `xs` 8px, `md` 16px, `lg` 24px. Without it, the padding is 48px.
+
+<Preview>
+  <NoDataFallback
+    className="w-full"
+    description="xs"
+    height={120}
+    size="xs"
+    title="No data"
+  />
+  <NoDataFallback
+    className="w-full"
+    description="md"
+    height={120}
+    size="md"
+    title="No data"
+  />
+  <NoDataFallback
+    className="w-full"
+    description="lg"
+    height={140}
+    size="lg"
+    title="No data"
+  />
+</Preview>
+
+## Props
+
+| Prop          | Type                   | Default           |
+| ------------- | ---------------------- | ----------------- |
+| `title`       | `ReactNode`            | `"No data"`       |
+| `description` | `ReactNode`            | -                 |
+| `icon`        | `ReactNode`            | -                 |
+| `children`    | `ReactNode`            | -                 |
+| `error`       | `boolean`              | `false`           |
+| `message`     | `ReactNode`            | `"No data found"` |
+| `size`        | `"xs" \| "md" \| "lg"` | -                 |
+| `height`      | `number`               | `100`             |
+| `className`   | `string`               | -                 |
+
+`message` applies only when `error` is set; `title`, `description`, `icon` and `children` only when it is not.

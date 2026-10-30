@@ -1,0 +1,31 @@
+---
+title: Textarea with counter
+description: A textarea that shows how many characters are left.
+---
+
+import { TextareaWithCounterExample } from "@/components/examples/textarea-with-counter-example";
+
+<Install item="textarea-with-counter" />
+
+## Default
+
+The counter is linked to the textarea with `aria-describedby`, so screen readers announce it.
+
+<Preview>
+  <TextareaWithCounterExample />
+</Preview>
+
+## Short limit
+
+<Preview>
+  <TextareaWithCounterExample maxLength={40} />
+</Preview>
+
+## Props
+
+| Prop        | Type     | Default |
+| ----------- | -------- | ------- |
+| `value`     | `string` | -       |
+| `maxLength` | `number` | `240`   |
+
+All other props go to [Textarea](/docs/components/textarea). The component is controlled: pass `value` and `onChange`.

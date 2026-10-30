@@ -1,0 +1,47 @@
+---
+title: Theme Switcher
+description: Picks the light, dark or system theme. Built on Toggle Group.
+---
+
+import { ThemeSwitcherExample } from "@/components/examples/theme-switcher-example";
+
+<Install item="theme-switcher" />
+
+## Default
+
+<Preview>
+  <ThemeSwitcherExample />
+</Preview>
+
+## Icon only
+
+<Preview>
+  <ThemeSwitcherExample iconOnly />
+</Preview>
+
+## Fewer options
+
+<Preview>
+  <ThemeSwitcherExample options={["light", "dark"]} />
+</Preview>
+
+## With next-themes
+
+The switcher is controlled. Wire it to `useTheme()` under a [Theme Provider](/docs/components/theme-provider):
+
+```tsx
+const { theme = "system", setTheme } = useTheme();
+
+<ThemeSwitcher onValueChange={setTheme} value={theme as ThemeSwitcherValue} />;
+```
+
+## Props
+
+| Prop            | Type                                  | Default                       |
+| --------------- | ------------------------------------- | ----------------------------- |
+| `value`         | `"light" \| "dark" \| "system"`       | -                             |
+| `onValueChange` | `(value: ThemeSwitcherValue) => void` | -                             |
+| `options`       | `ThemeSwitcherValue[]`                | `["light", "dark", "system"]` |
+| `iconOnly`      | `boolean`                             | `false`                       |
+
+All other props go to [Toggle Group](/docs/components/toggle-group).

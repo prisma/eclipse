@@ -1,0 +1,43 @@
+---
+title: Banner
+description: A full-width strip for page-level announcements.
+---
+
+import { Banner } from "eclipse/components/ui/banner";
+import { Button } from "eclipse/components/ui/button";
+
+<Install item="banner" />
+
+## Variants
+
+<Preview>
+  <Banner className="text-sm">A new version is available.</Banner>
+  <Banner className="text-sm" variant="yellow">
+    Scheduled maintenance on Sunday.
+  </Banner>
+  <Banner className="text-sm" variant="danger">
+    Service is degraded.
+  </Banner>
+  <Banner className="text-sm" variant="brand">
+    Read the launch post.
+  </Banner>
+</Preview>
+
+## With an action
+
+<Preview>
+  <Banner className="text-sm" variant="brand">
+    Upgrade to get more projects.
+    <Button size="compact-sm" variant="secondary">
+      Upgrade
+    </Button>
+  </Banner>
+</Preview>
+
+## Props
+
+| Prop      | Type                                         | Default   |
+| --------- | -------------------------------------------- | --------- |
+| `variant` | `"green" \| "yellow" \| "danger" \| "brand"` | `"green"` |
+
+All other props go to the `<div>`.

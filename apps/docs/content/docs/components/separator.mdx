@@ -1,0 +1,38 @@
+---
+title: Separator
+description: A line that divides content, horizontally or vertically.
+---
+
+import { Separator } from "eclipse/components/ui/separator";
+
+<Install item="separator" />
+
+## Horizontal
+
+<Preview>
+  <div className="w-64 text-sm">
+    <p>Account</p>
+    <Separator className="my-3" />
+    <p>Security</p>
+  </div>
+</Preview>
+
+## Vertical
+
+<Preview>
+  <div className="flex h-5 items-center gap-3 text-sm">
+    <span>Docs</span>
+    <Separator orientation="vertical" />
+    <span>Blog</span>
+    <Separator orientation="vertical" />
+    <span>Support</span>
+  </div>
+</Preview>
+
+## Props
+
+| Prop          | Type                         | Default        |
+| ------------- | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+All other props go to [Base UI Separator](https://base-ui.com/react/components/separator).

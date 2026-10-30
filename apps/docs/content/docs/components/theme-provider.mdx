@@ -1,0 +1,57 @@
+---
+title: Theme Provider
+description: Stores the light, dark or system preference and puts the dark class on the html element.
+---
+
+<Install item="theme-provider" />
+
+## Usage
+
+Wrap your app once. Eclipse styles its dark theme with the `.dark` class, which the provider adds to `<html>` before the first paint. Add `suppressHydrationWarning` to `<html>`, because the class is set before React hydrates.
+
+```tsx
+import { ThemeProvider } from "@/components/ui/theme-provider";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+Read and change the theme with `useTheme()` from `next-themes`, for example to drive a [Theme Switcher](/docs/components/theme-switcher):
+
+```tsx
+"use client";
+
+import { useTheme } from "next-themes";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+import type { ThemeSwitcherValue } from "@/components/ui/theme-switcher";
+
+export function ThemeMenu() {
+  const { theme = "system", setTheme } = useTheme();
+
+  return (
+    <ThemeSwitcher
+      onValueChange={setTheme}
+      value={theme as ThemeSwitcherValue}
+    />
+  );
+}
+```
+
+The provider does not render a toaster. Add [Sonner](/docs/components/sonner)'s `<Toaster />` yourself.
+
+## Props
+
+The provider sets these defaults. Every prop of the [next-themes `ThemeProvider`](https://github.com/pacocoursey/next-themes#themeprovider) can override them.
+
+| Prop           | Type                | Default    |
+| -------------- | ------------------- | ---------- |
+| `attribute`    | `"class" \| string` | `"class"`  |
+| `defaultTheme` | `string`            | `"system"` |
+| `enableSystem` | `boolean`           | `true`     |

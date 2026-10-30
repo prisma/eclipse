@@ -1,0 +1,36 @@
+---
+title: Prisma Mark
+description: The Prisma prism mark, in brand colors that stay the same in both themes.
+---
+
+import { PrismaMark } from "eclipse/components/ui/prisma-mark";
+
+<Install item="prisma-mark" />
+
+## Sizes
+
+Size the mark with `className`, like an icon.
+
+<Preview>
+  <PrismaMark className="size-4" />
+  <PrismaMark className="size-6" />
+  <PrismaMark className="size-10" />
+  <PrismaMark className="size-16 rounded-md" />
+</Preview>
+
+## Accessible name
+
+The mark is decorative by default. Give it a name when it stands alone.
+
+<Preview>
+  <PrismaMark
+    aria-hidden={false}
+    aria-label="Prisma"
+    className="size-8"
+    role="img"
+  />
+</Preview>
+
+## Props
+
+`PrismaMark` accepts the props of an `<svg>`.

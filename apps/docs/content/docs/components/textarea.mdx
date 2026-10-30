@@ -1,0 +1,39 @@
+---
+title: Textarea
+description: A multi-line text field.
+---
+
+import { Textarea } from "eclipse/components/ui/textarea";
+
+<Install item="textarea" />
+
+## Default
+
+<Preview>
+  <Textarea
+    aria-label="Message"
+    className="max-w-80"
+    placeholder="Write a message"
+  />
+</Preview>
+
+## States
+
+<Preview>
+  <Textarea
+    aria-label="Disabled"
+    className="max-w-80"
+    disabled
+    placeholder="Disabled"
+  />
+  <Textarea
+    aria-invalid
+    aria-label="Invalid"
+    className="max-w-80"
+    defaultValue="Too short"
+  />
+</Preview>
+
+## Props
+
+`Textarea` takes every native `<textarea>` prop. Set `aria-invalid` to show the error state.

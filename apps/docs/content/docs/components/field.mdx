@@ -1,0 +1,135 @@
+---
+title: Field
+description: Lays out a form control with its label, description and error.
+---
+
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+} from "eclipse/components/ui/field";
+import { Input } from "eclipse/components/ui/input";
+import { Switch } from "eclipse/components/ui/switch";
+
+<Install item="field" />
+
+## Vertical
+
+<Preview>
+  <Field className="w-72">
+    <FieldLabel htmlFor="field-name">Project name</FieldLabel>
+    <Input id="field-name" placeholder="my-app" />
+    <FieldDescription>Lowercase letters, numbers and dashes.</FieldDescription>
+  </Field>
+</Preview>
+
+## Horizontal
+
+<Preview>
+  <Field className="w-72" orientation="horizontal">
+    <FieldContent>
+      <FieldLabel htmlFor="field-alerts">Email alerts</FieldLabel>
+      <FieldDescription>Get an email when a build fails.</FieldDescription>
+    </FieldContent>
+    <Switch defaultChecked id="field-alerts" />
+  </Field>
+</Preview>
+
+## Responsive
+
+Inside a `FieldGroup`, a responsive field turns horizontal when the group is at least 448px wide.
+
+<Preview>
+  <FieldGroup className="max-w-xl">
+    <Field orientation="responsive">
+      <FieldLabel htmlFor="field-region">Region</FieldLabel>
+      <Input id="field-region" placeholder="eu-central-1" />
+    </Field>
+  </FieldGroup>
+</Preview>
+
+## Invalid
+
+Set `data-invalid` on the field and `aria-invalid` on the control.
+
+<Preview>
+  <Field className="w-72" data-invalid="true">
+    <FieldLabel htmlFor="field-email">Email</FieldLabel>
+    <Input aria-invalid defaultValue="not-an-email" id="field-email" />
+    <FieldError>Enter a valid email address.</FieldError>
+  </Field>
+</Preview>
+
+`FieldError` can also show the unique messages of an `errors` array.
+
+<Preview>
+  <FieldError
+    errors={[
+      { message: "Too short." },
+      { message: "Must contain a number." },
+      { message: "Too short." },
+    ]}
+  />
+</Preview>
+
+## Disabled
+
+<Preview>
+  <Field className="w-72" data-disabled="true">
+    <FieldLabel htmlFor="field-disabled">Team name</FieldLabel>
+    <Input disabled id="field-disabled" placeholder="Locked" />
+  </Field>
+</Preview>
+
+## Choice card
+
+Wrap a field in `FieldLabel` to make the whole card clickable. A checked control highlights it.
+
+<Preview>
+  <FieldLabel className="w-72" htmlFor="field-card">
+    <Field orientation="horizontal">
+      <FieldContent>
+        <FieldTitle>Automatic backups</FieldTitle>
+        <FieldDescription>Daily snapshots, kept for 7 days.</FieldDescription>
+      </FieldContent>
+      <Switch defaultChecked id="field-card" />
+    </Field>
+  </FieldLabel>
+</Preview>
+
+## Set and group
+
+<Preview>
+  <FieldSet className="w-80">
+    <FieldLegend>Profile</FieldLegend>
+    <FieldDescription>Shown on your public page.</FieldDescription>
+    <FieldGroup>
+      <Field>
+        <FieldLabel htmlFor="field-first">First name</FieldLabel>
+        <Input id="field-first" />
+      </Field>
+      <FieldSeparator>or</FieldSeparator>
+      <Field>
+        <FieldLabel htmlFor="field-handle">Handle</FieldLabel>
+        <Input id="field-handle" />
+      </Field>
+    </FieldGroup>
+  </FieldSet>
+</Preview>
+
+## Props
+
+| Component     | Prop          | Type                                         | Default      |
+| ------------- | ------------- | -------------------------------------------- | ------------ |
+| `Field`       | `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` |
+| `FieldLegend` | `variant`     | `"legend" \| "label"`                        | `"legend"`   |
+| `FieldError`  | `errors`      | `Array<{ message?: string } \| undefined>`   | -            |
+
+Every part also accepts the props of its element: `FieldSet` a `<fieldset>`, `FieldLegend` a `<legend>`, `FieldLabel` a `<label>`, `FieldDescription` a `<p>`, the rest a `<div>`.

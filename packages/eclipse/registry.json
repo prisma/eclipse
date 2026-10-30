@@ -36,17 +36,1129 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A tinted message box that calls out information in the page flow.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area Chart",
+      "description": "A card with a smoothed area chart over time, a toggleable legend and limit lines.",
+      "dependencies": ["@visx/curve", "lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/chart",
+        "@eclipse/button",
+        "@eclipse/chart-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/area-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/area-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A round badge with a person's or team's initials.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short uppercase label for a status, a category or a count.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A full-width strip for page-level announcements.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/banner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "Daily bars for one series against a limit, or several series grouped or stacked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Shows where the current page sits in a hierarchy.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
       "description": "Button with variants, sizes, a loading state and button groups.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["base", "utils"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
       "files": [
         {
           "path": "src/components/ui/button.tsx",
           "type": "registry:ui",
           "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "Callout",
+      "description": "A one-line status message with an icon and an optional action.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/alert",
+        "@eclipse/loader"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/callout.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/callout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A raised surface that groups related content.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:component",
+      "title": "Chart",
+      "description": "Chart engine built on visx and motion: scales, axes, grid, bars, lines, areas, markers and an animated tooltip.",
+      "dependencies": [
+        "@visx/curve",
+        "@visx/event",
+        "@visx/grid",
+        "@visx/responsive",
+        "@visx/scale",
+        "@visx/shape",
+        "d3-array",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/shimmering-text"
+      ],
+      "files": [
+        {
+          "path": "src/components/charts/animation.ts",
+          "type": "registry:component",
+          "target": "components/charts/animation.ts"
+        },
+        {
+          "path": "src/components/charts/area-gradient-defs.tsx",
+          "type": "registry:component",
+          "target": "components/charts/area-gradient-defs.tsx"
+        },
+        {
+          "path": "src/components/charts/area.tsx",
+          "type": "registry:component",
+          "target": "components/charts/area.tsx"
+        },
+        {
+          "path": "src/components/charts/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/bar-chart.tsx"
+        },
+        {
+          "path": "src/components/charts/bar-depth-geometry.ts",
+          "type": "registry:component",
+          "target": "components/charts/bar-depth-geometry.ts"
+        },
+        {
+          "path": "src/components/charts/bar.tsx",
+          "type": "registry:component",
+          "target": "components/charts/bar.tsx"
+        },
+        {
+          "path": "src/components/charts/chart-child-passthrough.ts",
+          "type": "registry:component",
+          "target": "components/charts/chart-child-passthrough.ts"
+        },
+        {
+          "path": "src/components/charts/chart-config-context.tsx",
+          "type": "registry:component",
+          "target": "components/charts/chart-config-context.tsx"
+        },
+        {
+          "path": "src/components/charts/chart-context.tsx",
+          "type": "registry:component",
+          "target": "components/charts/chart-context.tsx"
+        },
+        {
+          "path": "src/components/charts/chart-defs.ts",
+          "type": "registry:component",
+          "target": "components/charts/chart-defs.ts"
+        },
+        {
+          "path": "src/components/charts/chart-formatters.ts",
+          "type": "registry:component",
+          "target": "components/charts/chart-formatters.ts"
+        },
+        {
+          "path": "src/components/charts/chart-legend-hover.tsx",
+          "type": "registry:component",
+          "target": "components/charts/chart-legend-hover.tsx"
+        },
+        {
+          "path": "src/components/charts/chart-loading-label.tsx",
+          "type": "registry:component",
+          "target": "components/charts/chart-loading-label.tsx"
+        },
+        {
+          "path": "src/components/charts/chart-phase.ts",
+          "type": "registry:component",
+          "target": "components/charts/chart-phase.ts"
+        },
+        {
+          "path": "src/components/charts/chart-reveal-clip.tsx",
+          "type": "registry:component",
+          "target": "components/charts/chart-reveal-clip.tsx"
+        },
+        {
+          "path": "src/components/charts/dash-tail-stroke.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dash-tail-stroke.tsx"
+        },
+        {
+          "path": "src/components/charts/decimate-time-series.ts",
+          "type": "registry:component",
+          "target": "components/charts/decimate-time-series.ts"
+        },
+        {
+          "path": "src/components/charts/fade-edges.ts",
+          "type": "registry:component",
+          "target": "components/charts/fade-edges.ts"
+        },
+        {
+          "path": "src/components/charts/filter-data-by-x-domain.ts",
+          "type": "registry:component",
+          "target": "components/charts/filter-data-by-x-domain.ts"
+        },
+        {
+          "path": "src/components/charts/generate-chart-skeleton-data.ts",
+          "type": "registry:component",
+          "target": "components/charts/generate-chart-skeleton-data.ts"
+        },
+        {
+          "path": "src/components/charts/grid.tsx",
+          "type": "registry:component",
+          "target": "components/charts/grid.tsx"
+        },
+        {
+          "path": "src/components/charts/highlight-segment-bounds.ts",
+          "type": "registry:component",
+          "target": "components/charts/highlight-segment-bounds.ts"
+        },
+        {
+          "path": "src/components/charts/highlight-segment.tsx",
+          "type": "registry:component",
+          "target": "components/charts/highlight-segment.tsx"
+        },
+        {
+          "path": "src/components/charts/indicator-fade.ts",
+          "type": "registry:component",
+          "target": "components/charts/indicator-fade.ts"
+        },
+        {
+          "path": "src/components/charts/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/line-chart.tsx"
+        },
+        {
+          "path": "src/components/charts/line.tsx",
+          "type": "registry:component",
+          "target": "components/charts/line.tsx"
+        },
+        {
+          "path": "src/components/charts/motion-utils.ts",
+          "type": "registry:component",
+          "target": "components/charts/motion-utils.ts"
+        },
+        {
+          "path": "src/components/charts/path-stroke-utils.ts",
+          "type": "registry:component",
+          "target": "components/charts/path-stroke-utils.ts"
+        },
+        {
+          "path": "src/components/charts/series-bar-layout.ts",
+          "type": "registry:component",
+          "target": "components/charts/series-bar-layout.ts"
+        },
+        {
+          "path": "src/components/charts/series-dash-tail-overlay.tsx",
+          "type": "registry:component",
+          "target": "components/charts/series-dash-tail-overlay.tsx"
+        },
+        {
+          "path": "src/components/charts/series-highlight-layer.tsx",
+          "type": "registry:component",
+          "target": "components/charts/series-highlight-layer.tsx"
+        },
+        {
+          "path": "src/components/charts/series-hover-dim.tsx",
+          "type": "registry:component",
+          "target": "components/charts/series-hover-dim.tsx"
+        },
+        {
+          "path": "src/components/charts/series-markers.tsx",
+          "type": "registry:component",
+          "target": "components/charts/series-markers.tsx"
+        },
+        {
+          "path": "src/components/charts/series-point-marker.tsx",
+          "type": "registry:component",
+          "target": "components/charts/series-point-marker.tsx"
+        },
+        {
+          "path": "src/components/charts/static-chart-preview-context.tsx",
+          "type": "registry:component",
+          "target": "components/charts/static-chart-preview-context.tsx"
+        },
+        {
+          "path": "src/components/charts/time-series-chart-shell.tsx",
+          "type": "registry:component",
+          "target": "components/charts/time-series-chart-shell.tsx"
+        },
+        {
+          "path": "src/components/charts/tooltip/chart-tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/charts/tooltip/chart-tooltip.tsx"
+        },
+        {
+          "path": "src/components/charts/tooltip/date-ticker.tsx",
+          "type": "registry:component",
+          "target": "components/charts/tooltip/date-ticker.tsx"
+        },
+        {
+          "path": "src/components/charts/tooltip/tooltip-box.tsx",
+          "type": "registry:component",
+          "target": "components/charts/tooltip/tooltip-box.tsx"
+        },
+        {
+          "path": "src/components/charts/tooltip/tooltip-content.tsx",
+          "type": "registry:component",
+          "target": "components/charts/tooltip/tooltip-content.tsx"
+        },
+        {
+          "path": "src/components/charts/tooltip/tooltip-dot.tsx",
+          "type": "registry:component",
+          "target": "components/charts/tooltip/tooltip-dot.tsx"
+        },
+        {
+          "path": "src/components/charts/tooltip/tooltip-indicator.tsx",
+          "type": "registry:component",
+          "target": "components/charts/tooltip/tooltip-indicator.tsx"
+        },
+        {
+          "path": "src/components/charts/use-animated-y-domains.ts",
+          "type": "registry:component",
+          "target": "components/charts/use-animated-y-domains.ts"
+        },
+        {
+          "path": "src/components/charts/use-chart-interaction.ts",
+          "type": "registry:component",
+          "target": "components/charts/use-chart-interaction.ts"
+        },
+        {
+          "path": "src/components/charts/use-chart-phase-orchestrator.ts",
+          "type": "registry:component",
+          "target": "components/charts/use-chart-phase-orchestrator.ts"
+        },
+        {
+          "path": "src/components/charts/use-grid-shimmer.ts",
+          "type": "registry:component",
+          "target": "components/charts/use-grid-shimmer.ts"
+        },
+        {
+          "path": "src/components/charts/use-highlight-segment.ts",
+          "type": "registry:component",
+          "target": "components/charts/use-highlight-segment.ts"
+        },
+        {
+          "path": "src/components/charts/use-scheduled-tooltip.ts",
+          "type": "registry:component",
+          "target": "components/charts/use-scheduled-tooltip.ts"
+        },
+        {
+          "path": "src/components/charts/x-axis.tsx",
+          "type": "registry:component",
+          "target": "components/charts/x-axis.tsx"
+        },
+        {
+          "path": "src/components/charts/y-axis-scales.ts",
+          "type": "registry:component",
+          "target": "components/charts/y-axis-scales.ts"
+        },
+        {
+          "path": "src/components/charts/y-axis.tsx",
+          "type": "registry:component",
+          "target": "components/charts/y-axis.tsx"
+        },
+        {
+          "path": "src/components/charts/y-domain-utils.ts",
+          "type": "registry:component",
+          "target": "components/charts/y-domain-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart-card",
+      "type": "registry:ui",
+      "title": "Chart Card",
+      "description": "A card around a chart with a name, a headline value and a trend.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/card",
+        "@eclipse/separator",
+        "@eclipse/tooltip",
+        "@eclipse/percentage-indicator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chart-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-empty",
+      "type": "registry:ui",
+      "title": "Chart Empty",
+      "description": "Empty state for a chart, the resting dotted grid with a message.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/line-chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart-empty.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chart-empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-legend",
+      "type": "registry:ui",
+      "title": "Chart Legend",
+      "description": "A row of colored dots and labels that names the series of a chart.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base"],
+      "files": [
+        {
+          "path": "src/components/ui/chart-legend.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chart-legend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "type": "registry:ui",
+      "title": "Code",
+      "description": "Inline code, code blocks with a copy button, and tabbed code blocks.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/copy-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/code.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "An icon button that copies a value to the clipboard.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "danger-zone",
+      "type": "registry:ui",
+      "title": "Danger Zone",
+      "description": "Groups irreversible actions, such as delete or transfer, under a red outline.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/danger-zone.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/danger-zone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window over the page for a focused task or a confirmation.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-confirmation",
+      "type": "registry:ui",
+      "title": "Confirmation Dialog",
+      "description": "A dialog that asks for confirmation before an action, with cancel and action buttons built in.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/button",
+        "@eclipse/dialog"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog-confirmation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog-confirmation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A list of actions or options that opens from a button.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-card",
+      "type": "registry:ui",
+      "title": "Empty State Card",
+      "description": "A dashed placeholder for a section that has nothing to show yet.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/empty-state-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/empty-state-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Lays out a form control with its label, description and error.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/label",
+        "@eclipse/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text field.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-copy-confirmation",
+      "type": "registry:ui",
+      "title": "Input Copy Confirmation",
+      "description": "A one-time value, such as a new secret, with a copy button and a confirmation step.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/button",
+        "@eclipse/copy-button",
+        "@eclipse/field",
+        "@eclipse/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-copy-confirmation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-copy-confirmation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Names a form control.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line Chart",
+      "description": "Daily line for one series against a limit, or several series with area fills.",
+      "dependencies": ["@visx/curve"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "A spinner for work in progress.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@eclipse/base"],
+      "files": [
+        {
+          "path": "src/components/ui/loader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown-renderer",
+      "type": "registry:ui",
+      "title": "Markdown Renderer",
+      "description": "Renders GitHub-flavored Markdown, such as generated text, with Eclipse typography.",
+      "dependencies": ["react-markdown", "remark-gfm"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/code"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/markdown-renderer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/markdown-renderer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metrics-summary-card",
+      "type": "registry:ui",
+      "title": "Metrics Summary Card",
+      "description": "A total with a distribution bar and a list of its largest parts.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/card",
+        "@eclipse/separator",
+        "@eclipse/tooltip",
+        "@eclipse/percentage-indicator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/metrics-summary-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/metrics-summary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "no-data",
+      "type": "registry:ui",
+      "title": "No Data",
+      "description": "A dashed fallback for a panel or chart with no data, or whose data failed to load.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/no-data.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/no-data.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Links to move between pages of results.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "percentage-indicator",
+      "type": "registry:ui",
+      "title": "Percentage Indicator",
+      "description": "A small badge that shows a change as a percentage, green for growth and red for decline.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/percentage-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/percentage-indicator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel anchored to its trigger.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prisma-mark",
+      "type": "registry:ui",
+      "title": "Prisma Mark",
+      "description": "The Prisma prism mark, in brand colors that stay the same in both themes.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base"],
+      "files": [
+        {
+          "path": "src/components/ui/prisma-mark.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/prisma-mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Shows how far a task has come.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Picks exactly one option from a short list.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Picks one value from a list of options.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A line that divides content, horizontally or vertically.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge of the screen.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shimmering-text",
+      "type": "registry:ui",
+      "title": "Shimmering Text",
+      "description": "Text that a highlight sweeps across, for pending states.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/shimmering-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shimmering-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A pulsing placeholder shown while content loads.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a number, or a range of numbers, by dragging a thumb.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Shows short, temporary notifications.",
+      "dependencies": ["sonner", "next-themes", "lucide-react"],
+      "registryDependencies": ["@eclipse/base"],
+      "files": [
+        {
+          "path": "src/components/ui/sonner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns a single setting on or off.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows and columns of data.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea-with-counter",
+      "type": "registry:ui",
+      "title": "Textarea with counter",
+      "description": "A textarea that shows how many characters are left.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea-with-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/textarea-with-counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-provider",
+      "type": "registry:ui",
+      "title": "Theme Provider",
+      "description": "Stores the light, dark or system preference and puts the dark class on the html element.",
+      "dependencies": ["next-themes"],
+      "registryDependencies": ["@eclipse/base"],
+      "files": [
+        {
+          "path": "src/components/ui/theme-provider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/theme-provider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:ui",
+      "title": "Theme Switcher",
+      "description": "Picks the light, dark or system theme. Built on Toggle Group.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/theme-switcher.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/theme-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A two-state button that stays pressed until clicked again.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of toggle buttons that share one pressed state.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label shown on hover or focus.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
         }
       ]
     }

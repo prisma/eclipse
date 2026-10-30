@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader",
+  "title": "Loader",
+  "description": "A spinner for work in progress.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@eclipse/base"],
+  "files": [
+    {
+      "path": "src/components/ui/loader.tsx",
+      "content": "import { cva } from \"class-variance-authority\";\nimport type { ComponentProps } from \"react\";\n\nexport type LoaderSize = \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\";\n\nexport type LoaderColor = \"primary\" | \"gray\" | \"white\";\n\nexport const loaderVariants = cva(\n  \"inline-block animate-spin rounded-full border-current border-l-transparent border-solid align-middle\",\n  {\n    defaultVariants: {\n      color: \"primary\",\n      size: \"md\",\n    },\n    variants: {\n      color: {\n        gray: \"text-muted-foreground\",\n        primary: \"text-primary\",\n        white: \"text-primary-foreground\",\n      },\n      size: {\n        lg: \"size-11 border-4\",\n        md: \"size-9 border-4\",\n        sm: \"size-5.5 border-2\",\n        xl: \"size-14.5 border-4\",\n        xs: \"size-4.5 border-2\",\n      },\n    },\n  }\n);\n\nexport type LoaderProps = Omit<ComponentProps<\"span\">, \"color\"> & {\n  size?: LoaderSize;\n  color?: LoaderColor;\n};\n\n/** Spinner. Decorative; pair it with visible or screen-reader text. */\nexport function Loader({\n  size = \"md\",\n  color = \"primary\",\n  className,\n  ...props\n}: LoaderProps) {\n  return (\n    <span\n      className={loaderVariants({ className, color, size })}\n      data-slot=\"loader\"\n      role=\"presentation\"\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/loader.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,41 @@
+---
+title: Sonner
+description: Shows short, temporary notifications.
+---
+
+import { Toaster } from "eclipse/components/ui/sonner";
+import { SonnerExample } from "@/components/examples/sonner-example";
+
+<Install item="sonner" />
+
+<Toaster />
+
+## Types
+
+<Preview>
+  <SonnerExample />
+</Preview>
+
+## Usage
+
+Render `<Toaster />` once near the root of your app, then call `toast()` from `sonner` anywhere. The toaster reads the resolved theme from [Theme Provider](/docs/components/theme-provider).
+
+```tsx
+import { Toaster } from "@/components/ui/sonner";
+import { toast } from "sonner";
+
+<Toaster />;
+
+toast.success("Project created");
+```
+
+## Props
+
+`Toaster` sets these defaults. Every prop of the [Sonner `Toaster`](https://sonner.emilkowal.ski/toaster) can override them.
+
+| Prop          | Type                                                                                              | Default        |
+| ------------- | ------------------------------------------------------------------------------------------------- | -------------- |
+| `position`    | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"top-right"`  |
+| `duration`    | `number`                                                                                          | `4000`         |
+| `closeButton` | `boolean`                                                                                         | `true`         |
+| `theme`       | `"light" \| "dark" \| "system"`                                                                   | resolved theme |

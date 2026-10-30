@@ -1,0 +1,95 @@
+---
+title: Line Chart
+description: Daily line for one series against a limit, or several series with area fills.
+---
+
+import {
+  LineChartHeroExample,
+  LineChartLinesExample,
+  LineChartProjectionExample,
+  LineChartStaticExample,
+  LineChartUsageExample,
+} from "@/components/examples/line-chart-example";
+
+<Install item="line-chart" />
+
+## Usage variant
+
+One series with an optional limit line. With `limitStatus`, the label adds how much of the limit is used. When the value is far below the limit, the line is pinned above the scale so the series keeps its height.
+
+<Preview>
+  <LineChartUsageExample />
+</Preview>
+
+## Hero variant
+
+Several series with gradient area fills. Series take `--chart-1` to `--chart-5` in order unless you pass a `color`.
+
+<Preview>
+  <LineChartHeroExample />
+</Preview>
+
+## Lines and markers
+
+<Preview>
+  <LineChartLinesExample />
+</Preview>
+
+## Projection
+
+`dashFromIndex` draws the rest of the line dashed, for example for a forecast. Set it per series or for all.
+
+<Preview>
+  <LineChartProjectionExample />
+</Preview>
+
+## Static
+
+<Preview>
+  <LineChartStaticExample />
+</Preview>
+
+## Props
+
+Shared by both variants:
+
+| Prop              | Type                        | Default                           |
+| ----------------- | --------------------------- | --------------------------------- |
+| `variant`         | `"usage" \| "hero"`         | `"usage"`                         |
+| `labels`          | `string[]`                  | `[]`                              |
+| `dates`           | `(Date \| string)[]`        | One day per point                 |
+| `width`, `height` | `number`                    | `600`, `150` (hero: `700`, `320`) |
+| `valueSuffix`     | `string`                    | `""`                              |
+| `interactive`     | `boolean`                   | `true`                            |
+| `animate`         | `boolean`                   | `true`                            |
+| `yAxis`           | `boolean`                   | `false`                           |
+| `yAxisFormatter`  | `(value: number) => string` | -                                 |
+| `yAxisTickCount`  | `number`                    | `4` (hero: `5`)                   |
+| `limit`           | `number \| null`            | `null`                            |
+| `limitLabel`      | `string \| null`            | `null`                            |
+| `limitColor`      | `string`                    | `var(--warning)`                  |
+| `limitStatus`     | `boolean`                   | `false`                           |
+
+Usage variant:
+
+| Prop          | Type       | Default          |
+| ------------- | ---------- | ---------------- |
+| `data`        | `number[]` | -                |
+| `color`       | `string`   | `var(--success)` |
+| `seriesLabel` | `string`   | `"Usage"`        |
+
+Hero variant:
+
+| Prop            | Type                                                                                | Default |
+| --------------- | ----------------------------------------------------------------------------------- | ------- |
+| `series`        | `{ label: string; values: (number \| null)[]; color?; dataKey?; dashFromIndex? }[]` | -       |
+| `area`          | `boolean`                                                                           | `true`  |
+| `line`          | `boolean`                                                                           | `true`  |
+| `fillOpacity`   | `number`                                                                            | `0.4`   |
+| `strokeWidth`   | `number`                                                                            | `2`     |
+| `fade`          | `boolean`                                                                           | `true`  |
+| `gridCount`     | `number`                                                                            | `5`     |
+| `markers`       | `boolean`                                                                           | `false` |
+| `dashFromIndex` | `number`                                                                            | -       |
+
+All other props go to the wrapping `div`.

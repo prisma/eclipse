@@ -1,0 +1,47 @@
+---
+title: Switch
+description: Turns a single setting on or off.
+---
+
+import { Switch } from "eclipse/components/ui/switch";
+
+<Install item="switch" />
+
+## Sizes
+
+<Preview>
+  <Switch aria-label="Medium switch" defaultChecked />
+  <Switch aria-label="Small switch" defaultChecked size="sm" />
+</Preview>
+
+## States
+
+<Preview>
+  <Switch aria-label="Off" />
+  <Switch aria-label="On" defaultChecked />
+  <Switch aria-label="Disabled" disabled />
+  <Switch aria-label="Disabled and on" defaultChecked disabled />
+</Preview>
+
+## With a label
+
+Wrap the switch in a `<label>` to give it an accessible name.
+
+<Preview>
+  <label className="flex items-center gap-2 text-sm">
+    <Switch defaultChecked />
+    Email notifications
+  </label>
+</Preview>
+
+## Props
+
+| Prop              | Type                         | Default |
+| ----------------- | ---------------------------- | ------- |
+| `size`            | `"sm" \| "md"`               | `"md"`  |
+| `checked`         | `boolean`                    | -       |
+| `defaultChecked`  | `boolean`                    | `false` |
+| `onCheckedChange` | `(checked: boolean) => void` | -       |
+| `disabled`        | `boolean`                    | `false` |
+
+All other props go to [Base UI Switch](https://base-ui.com/react/components/switch).

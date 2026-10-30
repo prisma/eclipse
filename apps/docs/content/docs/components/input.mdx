@@ -1,0 +1,67 @@
+---
+title: Input
+description: A single-line text field.
+---
+
+import { Input } from "eclipse/components/ui/input";
+
+<Install item="input" />
+
+## Default
+
+<Preview>
+  <Input aria-label="Name" className="max-w-64" placeholder="Ada Lovelace" />
+</Preview>
+
+## Types
+
+<Preview>
+  <Input
+    aria-label="Email"
+    className="max-w-64"
+    placeholder="ada@example.com"
+    type="email"
+  />
+  <Input
+    aria-label="Password"
+    className="max-w-64"
+    defaultValue="secret"
+    type="password"
+  />
+  <Input
+    aria-label="Quantity"
+    className="max-w-64"
+    defaultValue={3}
+    type="number"
+  />
+  <Input aria-label="Attachment" className="max-w-64" type="file" />
+</Preview>
+
+## States
+
+<Preview>
+  <Input
+    aria-label="Disabled"
+    className="max-w-64"
+    disabled
+    placeholder="Disabled"
+  />
+  <Input
+    aria-invalid
+    aria-label="Invalid"
+    className="max-w-64"
+    defaultValue="not-an-email"
+  />
+</Preview>
+
+Inside a Base UI `Field`, the input also picks up the field's label, description and validity (`data-invalid`).
+
+## Props
+
+| Prop            | Type                                    | Default |
+| --------------- | --------------------------------------- | ------- |
+| `type`          | `string`                                | -       |
+| `value`         | `string \| number \| string[]`          | -       |
+| `onValueChange` | `(value: string, eventDetails) => void` | -       |
+
+All other props go to [Base UI Input](https://base-ui.com/react/components/input).

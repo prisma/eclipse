@@ -1,0 +1,92 @@
+---
+title: Breadcrumb
+description: Shows where the current page sits in a hierarchy.
+---
+
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "eclipse/components/ui/breadcrumb";
+import { Slash } from "lucide-react";
+
+<Install item="breadcrumb" />
+
+## Default
+
+<Preview>
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink href="#default">Home</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem>
+        <BreadcrumbLink href="#default">Projects</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem>
+        <BreadcrumbPage>Settings</BreadcrumbPage>
+      </BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</Preview>
+
+## Collapsed
+
+<Preview>
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink href="#collapsed">Home</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem>
+        <BreadcrumbEllipsis />
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem>
+        <BreadcrumbPage>Settings</BreadcrumbPage>
+      </BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</Preview>
+
+## Custom separator
+
+<Preview>
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink href="#custom-separator">Docs</BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbSeparator>
+        <Slash />
+      </BreadcrumbSeparator>
+      <BreadcrumbItem>
+        <BreadcrumbPage>Components</BreadcrumbPage>
+      </BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</Preview>
+
+## As a router link
+
+`BreadcrumbLink` takes a `render` prop, like Base UI components do.
+
+```tsx
+<BreadcrumbLink render={<Link to="/projects" />}>Projects</BreadcrumbLink>
+```
+
+## Props
+
+| Component             | Prop       | Type           | Default      |
+| --------------------- | ---------- | -------------- | ------------ |
+| `BreadcrumbLink`      | `render`   | `ReactElement` | `<a>`        |
+| `BreadcrumbSeparator` | `children` | `ReactNode`    | chevron icon |
+
+The other parts take the props of the element they render: `nav`, `ol`, `li` and `span`.

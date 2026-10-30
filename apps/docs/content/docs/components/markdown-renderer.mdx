@@ -1,0 +1,89 @@
+---
+title: Markdown Renderer
+description: Renders GitHub-flavored Markdown, such as generated text, with Eclipse typography.
+---
+
+import { Badge } from "eclipse/components/ui/badge";
+import { MarkdownRenderer } from "eclipse/components/ui/markdown-renderer";
+
+export const sample = [
+  "# Slow query report",
+  "",
+  "The `orders` query takes **2.4 s** at the 95th percentile.",
+  "",
+  "## Findings",
+  "",
+  "1. The query scans the whole table.",
+  "2. The filter column has no index.",
+  "   - `status` is filtered in every request.",
+  "   - `created_at` sorts the results.",
+  "",
+  "## Suggested fix",
+  "",
+  "```sql",
+  "CREATE INDEX orders_status_created_at_idx",
+  "  ON orders (status, created_at);",
+  "```",
+  "",
+  "| Metric | Before | After |",
+  "| ------ | ------ | ----- |",
+  "| p50    | 0.8 s  | 12 ms |",
+  "| p95    | 2.4 s  | 40 ms |",
+  "",
+  "> Run the migration outside peak hours.",
+  "",
+  "---",
+  "",
+  "See the [query guide](https://example.com) for more.",
+].join("\n");
+
+<Install item="markdown-renderer" />
+
+Links keep their text but lose their target, so untrusted content cannot send the reader elsewhere. Fenced code renders as a [Code Block](/docs/components/code).
+
+## Default
+
+<Preview>
+  <div className="w-full">
+    <MarkdownRenderer>{sample}</MarkdownRenderer>
+  </div>
+</Preview>
+
+## After the first heading
+
+`afterFirstHeading` renders a node right after the h1, for example a status badge.
+
+<Preview>
+  <div className="w-full">
+    <MarkdownRenderer
+      afterFirstHeading={<Badge variant="warning">Needs attention</Badge>}
+    >
+      {"# Slow query report\n\nThe query takes 2.4 s at the 95th percentile."}
+    </MarkdownRenderer>
+  </div>
+</Preview>
+
+## Labeled heading
+
+`h1Label` shows the label as the heading and the h1 text below it as body copy.
+
+<Preview>
+  <div className="w-full">
+    <MarkdownRenderer h1Label="Summary">
+      {
+        "# Adding a composite index cuts the p95 latency from 2.4 s to 40 ms.\n\nDetails follow below."
+      }
+    </MarkdownRenderer>
+  </div>
+</Preview>
+
+## Props
+
+| Prop                | Type        | Default |
+| ------------------- | ----------- | ------- |
+| `children`          | `string`    | -       |
+| `afterFirstHeading` | `ReactNode` | -       |
+| `h1Label`           | `string`    | -       |
+| `className`         | `string`    | -       |
+
+Built on [react-markdown](https://github.com/remarkjs/react-markdown) with [remark-gfm](https://github.com/remarkjs/remark-gfm).

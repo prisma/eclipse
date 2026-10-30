@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-empty",
+  "title": "Chart Empty",
+  "description": "Empty state for a chart, the resting dotted grid with a message.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@eclipse/base",
+    "@eclipse/utils",
+    "@eclipse/line-chart"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/chart-empty.tsx",
+      "content": "import { LineChart } from \"@/components/ui/line-chart\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ChartEmptyProps {\n  className?: string;\n  /** Height passed to the underlying chart; sets its aspect ratio. */\n  height?: number;\n  /** Centered message over the empty grid. Pass `null` to hide it. */\n  message?: string | null;\n}\n\n// A gentle wave so the dotted grid spaces evenly; the line itself is never drawn.\nconst PLACEHOLDER_SERIES = Array.from({ length: 30 }, (_, index) =>\n  Math.round(24 + 16 * Math.sin(index / 3))\n);\n\n/** Empty state for a chart: the resting dotted grid with an optional message. */\nexport function ChartEmpty({\n  className,\n  height = 220,\n  message = \"No data yet\",\n}: ChartEmptyProps) {\n  return (\n    <div className={cn(\"relative w-full\", className)} data-slot=\"chart-empty\">\n      <LineChart\n        animate={false}\n        area={false}\n        className=\"h-full min-h-full\"\n        fade={false}\n        height={height}\n        interactive={false}\n        line={false}\n        series={[{ label: \"\", values: PLACEHOLDER_SERIES }]}\n        variant=\"hero\"\n      />\n      {message ? (\n        <div className=\"pointer-events-none absolute inset-0 flex items-center justify-center\">\n          <span className=\"font-medium text-muted-foreground text-sm\">\n            {message}\n          </span>\n        </div>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/chart-empty.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

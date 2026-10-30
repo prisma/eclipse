@@ -1,0 +1,58 @@
+---
+title: Alert
+description: A tinted message box that calls out information in the page flow.
+---
+
+import { Alert } from "eclipse/components/ui/alert";
+import { AlertDismissibleExample } from "@/components/examples/alert-example";
+import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
+
+<Install item="alert" />
+
+## Variants
+
+<Preview>
+  <Alert icon={<Info />} title="Heads up">
+    Your changes are saved as a draft.
+  </Alert>
+  <Alert icon={<CircleCheck />} title="Deployed" variant="success">
+    The new version is live.
+  </Alert>
+  <Alert
+    icon={<TriangleAlert />}
+    title="Approaching the limit"
+    variant="warning"
+  >
+    You have used 90% of your quota.
+  </Alert>
+  <Alert icon={<CircleAlert />} title="Deployment failed" variant="destructive">
+    Check the build log for details.
+  </Alert>
+</Preview>
+
+## Title or body only
+
+<Preview>
+  <Alert title="Title only" />
+  <Alert>Body text without a title.</Alert>
+</Preview>
+
+## Dismissible
+
+Set `withCloseButton` and handle `onClose`.
+
+<Preview>
+  <AlertDismissibleExample />
+</Preview>
+
+## Props
+
+| Prop              | Type                                                   | Default     |
+| ----------------- | ------------------------------------------------------ | ----------- |
+| `variant`         | `"default" \| "success" \| "warning" \| "destructive"` | `"default"` |
+| `icon`            | `ReactNode`                                            | -           |
+| `title`           | `ReactNode`                                            | -           |
+| `withCloseButton` | `boolean`                                              | `false`     |
+| `onClose`         | `() => void`, required with `withCloseButton`          | -           |
+
+All other props go to the `<div role="alert">`.

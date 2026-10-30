@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-with-counter",
+  "title": "Textarea with counter",
+  "description": "A textarea that shows how many characters are left.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@eclipse/base",
+    "@eclipse/utils",
+    "@eclipse/textarea"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/textarea-with-counter.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\nimport type { ComponentProps } from \"react\";\n\nimport { Textarea } from \"@/components/ui/textarea\";\nimport { cn } from \"@/lib/utils\";\n\nexport type TextareaWithCounterProps = ComponentProps<typeof Textarea> & {\n  value: string;\n};\n\n/** Textarea that shows how many of `maxLength` characters are used. */\nfunction TextareaWithCounter({\n  value,\n  maxLength = 240,\n  className,\n  \"aria-describedby\": describedBy,\n  ...props\n}: TextareaWithCounterProps) {\n  const counterId = useId();\n\n  return (\n    <div className=\"relative\" data-slot=\"textarea-with-counter\">\n      <Textarea\n        {...props}\n        aria-describedby={\n          describedBy ? `${describedBy} ${counterId}` : counterId\n        }\n        className={cn(\"pb-8\", className)}\n        maxLength={maxLength}\n        value={value}\n      />\n      <span\n        className=\"pointer-events-none absolute right-3 bottom-2 rounded-sm bg-muted px-2 py-1 text-muted-foreground text-xs\"\n        id={counterId}\n      >\n        {value.length} / {maxLength}\n      </span>\n    </div>\n  );\n}\n\nexport { TextareaWithCounter };\n",
+      "type": "registry:ui",
+      "target": "components/ui/textarea-with-counter.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

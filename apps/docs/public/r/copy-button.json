@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "An icon button that copies a value to the clipboard.",
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+  "files": [
+    {
+      "path": "src/components/ui/copy-button.tsx",
+      "content": "\"use client\";\n\nimport { Check, Copy } from \"lucide-react\";\nimport { useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface CopyButtonProps {\n  value: string;\n  label?: string;\n  copiedLabel?: string;\n  timeout?: number;\n  disabled?: boolean;\n  onCopy?: () => void;\n  className?: string;\n}\n\n/** Icon button that copies `value` to the clipboard and briefly confirms. */\nfunction CopyButton({\n  value,\n  label = \"Copy\",\n  copiedLabel = \"Copied\",\n  timeout = 1500,\n  disabled = false,\n  onCopy,\n  className,\n}: CopyButtonProps) {\n  const [copied, setCopied] = useState(false);\n  const timeoutRef = useRef<number | null>(null);\n\n  async function handleCopy() {\n    try {\n      await navigator.clipboard.writeText(value);\n    } catch {\n      return;\n    }\n\n    setCopied(true);\n    onCopy?.();\n\n    if (timeoutRef.current) {\n      window.clearTimeout(timeoutRef.current);\n    }\n\n    timeoutRef.current = window.setTimeout(() => {\n      setCopied(false);\n      timeoutRef.current = null;\n    }, timeout);\n  }\n\n  useEffect(\n    () => () => {\n      if (timeoutRef.current) {\n        window.clearTimeout(timeoutRef.current);\n      }\n    },\n    []\n  );\n\n  const text = copied ? copiedLabel : label;\n\n  return (\n    <button\n      aria-label={text}\n      className={cn(\n        \"inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50\",\n        className\n      )}\n      data-copied={copied || undefined}\n      data-slot=\"copy-button\"\n      disabled={disabled}\n      onClick={handleCopy}\n      title={text}\n      type=\"button\"\n    >\n      {copied ? (\n        <Check aria-hidden className=\"size-3.5 text-success\" />\n      ) : (\n        <Copy aria-hidden className=\"size-3.5\" />\n      )}\n    </button>\n  );\n}\n\nexport { CopyButton };\n",
+      "type": "registry:ui",
+      "target": "components/ui/copy-button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

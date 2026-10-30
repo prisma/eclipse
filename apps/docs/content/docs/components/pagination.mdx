@@ -1,0 +1,118 @@
+---
+title: Pagination
+description: Links to move between pages of results.
+---
+
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "eclipse/components/ui/pagination";
+
+<Install item="pagination" />
+
+## Default
+
+<Preview>
+  <Pagination>
+    <PaginationContent>
+      <PaginationItem>
+        <PaginationPrevious href="#default" />
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#default">1</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#default" isActive>
+          2
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#default">3</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationEllipsis />
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationNext href="#default" />
+      </PaginationItem>
+    </PaginationContent>
+  </Pagination>
+</Preview>
+
+## Disabled
+
+Disable `Previous` on the first page and `Next` on the last.
+
+<Preview>
+  <Pagination>
+    <PaginationContent>
+      <PaginationItem>
+        <PaginationPrevious disabled />
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#disabled" isActive>
+          1
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#disabled">2</PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationNext href="#disabled" />
+      </PaginationItem>
+    </PaginationContent>
+  </Pagination>
+</Preview>
+
+## Sizes
+
+`PaginationLink` takes any [Button](/docs/components/button) size.
+
+<Preview>
+  <Pagination>
+    <PaginationContent>
+      <PaginationItem>
+        <PaginationLink href="#sizes" size="compact-xs">
+          1
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#sizes" isActive size="compact-sm">
+          2
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#sizes" size="sm">
+          3
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationLink href="#sizes" size="md">
+          4
+        </PaginationLink>
+      </PaginationItem>
+    </PaginationContent>
+  </Pagination>
+</Preview>
+
+## As a router link
+
+```tsx
+<PaginationLink render={<Link to="?page=2" />}>2</PaginationLink>
+```
+
+## Props
+
+| Component        | Prop       | Type           | Default        |
+| ---------------- | ---------- | -------------- | -------------- |
+| `PaginationLink` | `isActive` | `boolean`      | `false`        |
+| `PaginationLink` | `disabled` | `boolean`      | `false`        |
+| `PaginationLink` | `size`     | `ButtonSize`   | `"compact-sm"` |
+| `PaginationLink` | `render`   | `ReactElement` | `<a>`          |
+
+`PaginationPrevious` and `PaginationNext` take the same props as `PaginationLink`.

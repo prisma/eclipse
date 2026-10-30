@@ -15,22 +15,32 @@ You do not install Eclipse as a package. The shadcn CLI copies each component's 
 
 Eclipse needs React 19 and Tailwind CSS 4.
 
-1. Install the base item. It adds `styles/eclipse.css` with the tokens, fonts and base styles.
+1. Add Eclipse's registry to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@eclipse": "https://eclipse.prisma.build/r/{name}.json"
+  }
+}
+```
+
+2. Install the base item. It adds `styles/eclipse.css` with the tokens, fonts and base styles.
 
 <Install item="base" />
 
-2. Import it once, after Tailwind, in your main stylesheet:
+3. Import it once, after Tailwind, in your main stylesheet:
 
 ```css
 @import "tailwindcss";
 @import "./styles/eclipse.css";
 ```
 
-3. Add components:
+4. Add components:
 
 <Install item="button" />
 
-Each component installs the items it depends on, such as `utils`.
+Each component installs the Eclipse items it depends on, such as `utils`.
 
 ## Dark mode
 
@@ -38,4 +48,4 @@ Add the `dark` class to `<html>` for the dark theme. The `theme-provider` compon
 
 ## Change a component
 
-Change Eclipse first, in [prisma/eclipse](https://github.com/prisma/eclipse). Each pull request deploys a preview of these docs with its own registry. Install from the preview registry to try the change in your app, then install it again from the main registry once the Eclipse change merges.
+Change Eclipse first, in [prisma/eclipse](https://github.com/prisma/eclipse). Each pull request deploys a preview of these docs with its own registry. To try the change in your app, point `@eclipse` in `components.json` at the preview's `/r/{name}.json` and install. Once the Eclipse change merges, point it back at the main registry and install again.

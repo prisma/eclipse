@@ -3,8 +3,8 @@
 Eclipse is Prisma's design system: design tokens, React components built on [Base UI](https://base-ui.com) and Tailwind CSS, and the rules for using them. Apps install components with the shadcn CLI and own the installed source.
 
 ```bash
-npx shadcn@latest add https://eclipse.prisma.build/r/base.json
-npx shadcn@latest add https://eclipse.prisma.build/r/button.json
+# components.json: "registries": { "@eclipse": "https://eclipse.prisma.build/r/{name}.json" }
+npx shadcn@latest add @eclipse/base @eclipse/button
 ```
 
 This repository holds the components, the docs site, and the registry the docs site serves.

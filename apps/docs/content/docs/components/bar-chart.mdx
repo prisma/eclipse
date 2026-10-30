@@ -1,0 +1,97 @@
+---
+title: Bar Chart
+description: Daily bars for one series against a limit, or several series grouped or stacked.
+---
+
+import {
+  BarChartHeroExample,
+  BarChartStackedExample,
+  BarChartStaticExample,
+  BarChartUsageExample,
+  BarChartYAxisExample,
+} from "@/components/examples/bar-chart-example";
+
+<Install item="bar-chart" />
+
+## Usage variant
+
+One series with an optional dashed limit line. Hover a bar to see its value.
+
+<Preview>
+  <BarChartUsageExample />
+</Preview>
+
+## Hero variant
+
+Several series side by side over a dotted background. Series take `--chart-1` to `--chart-5` in order unless you pass a `color`.
+
+<Preview>
+  <BarChartHeroExample />
+</Preview>
+
+## Stacked
+
+<Preview>
+  <BarChartStackedExample />
+</Preview>
+
+## Y axis
+
+<Preview>
+  <BarChartYAxisExample />
+</Preview>
+
+## Static
+
+Turn off the entry animation and the tooltip for thumbnails and print.
+
+<Preview>
+  <BarChartStaticExample />
+</Preview>
+
+## Props
+
+Shared by both variants:
+
+| Prop              | Type                        | Default                           |
+| ----------------- | --------------------------- | --------------------------------- |
+| `variant`         | `"usage" \| "hero"`         | `"usage"`                         |
+| `labels`          | `string[]`                  | `[]`                              |
+| `dates`           | `(Date \| string)[]`        | One day per point from today      |
+| `width`, `height` | `number`                    | `600`, `150` (hero: `700`, `320`) |
+| `valueSuffix`     | `string`                    | `""`                              |
+| `interactive`     | `boolean`                   | `true`                            |
+| `animate`         | `boolean`                   | `true`                            |
+| `yAxis`           | `boolean`                   | `false`                           |
+| `yAxisFormatter`  | `(value: number) => string` | -                                 |
+| `yAxisTickCount`  | `number`                    | `4` (hero: `5`)                   |
+
+`width` and `height` set the aspect ratio; the chart fills its container's width.
+
+Usage variant:
+
+| Prop          | Type             | Default          |
+| ------------- | ---------------- | ---------------- |
+| `data`        | `number[]`       | -                |
+| `color`       | `string`         | `var(--chart-2)` |
+| `fill`        | `string`         | `color`          |
+| `seriesLabel` | `string`         | `"Usage"`        |
+| `limit`       | `number \| null` | `null`           |
+| `limitLabel`  | `string \| null` | `null`           |
+| `limitColor`  | `string`         | `var(--warning)` |
+
+Hero variant:
+
+| Prop        | Type                                                             | Default |
+| ----------- | ---------------------------------------------------------------- | ------- |
+| `series`    | `{ label: string; values: number[]; color?; fill?; dataKey? }[]` | -       |
+| `stacked`   | `boolean`                                                        | `false` |
+| `stackGap`  | `number`                                                         | `2`     |
+| `barGap`    | `number`                                                         | `0.32`  |
+| `barWidth`  | `number`                                                         | -       |
+| `groupGap`  | `number`                                                         | `2`     |
+| `lineCap`   | `number \| "round" \| "butt"`                                    | `3`     |
+| `gridCount` | `number`                                                         | `5`     |
+| `fade`      | `boolean`                                                        | `true`  |
+
+All other props go to the wrapping `div`.

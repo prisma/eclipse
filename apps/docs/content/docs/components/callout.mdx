@@ -1,0 +1,56 @@
+---
+title: Callout
+description: A one-line status message with an icon and an optional action.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import { Callout } from "eclipse/components/ui/callout";
+import { Sparkles } from "lucide-react";
+
+<Install item="callout" />
+
+Callout builds on [Alert](/docs/components/alert). Each variant picks an Alert color and a default icon.
+
+## Variants
+
+<Preview>
+  <Callout variant="info">
+    This setting is managed by your organization.
+  </Callout>
+  <Callout variant="positive">Your changes have been saved.</Callout>
+  <Callout variant="negative">The connection failed. Try again.</Callout>
+  <Callout variant="loading">Checking the connection…</Callout>
+</Preview>
+
+## With an action
+
+<Preview>
+  <Callout
+    action={
+      <Button size="sm" variant="outline">
+        Retry
+      </Button>
+    }
+    variant="negative"
+  >
+    The deployment failed.
+  </Callout>
+</Preview>
+
+## Custom icon
+
+<Preview>
+  <Callout icon={<Sparkles aria-hidden />} variant="positive">
+    A new version is ready.
+  </Callout>
+</Preview>
+
+## Props
+
+| Prop      | Type                                              | Default         |
+| --------- | ------------------------------------------------- | --------------- |
+| `variant` | `"info" \| "positive" \| "negative" \| "loading"` | -               |
+| `icon`    | `ReactNode`                                       | Variant default |
+| `action`  | `ReactNode`                                       | -               |
+
+Other props go to the root `div`.

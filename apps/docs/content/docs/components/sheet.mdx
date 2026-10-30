@@ -1,0 +1,135 @@
+---
+title: Sheet
+description: A panel that slides in from an edge of the screen.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "eclipse/components/ui/sheet";
+import { DockedSheetExample } from "@/components/examples/sheet-example";
+
+<Install item="sheet" />
+
+## Default
+
+<Preview>
+  <Sheet>
+    <SheetTrigger render={<Button variant="outline" />}>
+      Open sheet
+    </SheetTrigger>
+    <SheetContent>
+      <SheetHeader>
+        <SheetTitle>Edit profile</SheetTitle>
+        <SheetDescription>
+          Changes are saved when you press Save.
+        </SheetDescription>
+      </SheetHeader>
+      <div className="px-4 text-muted-foreground text-sm">
+        Form fields go here.
+      </div>
+      <SheetFooter>
+        <SheetClose render={<Button />}>Save</SheetClose>
+        <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
+      </SheetFooter>
+    </SheetContent>
+  </Sheet>
+</Preview>
+
+## Sides
+
+<Preview>
+  <Sheet>
+    <SheetTrigger render={<Button variant="outline" />}>Top</SheetTrigger>
+    <SheetContent side="top">
+      <SheetHeader>
+        <SheetTitle>Top sheet</SheetTitle>
+        <SheetDescription>Slides down from the top edge.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger render={<Button variant="outline" />}>Right</SheetTrigger>
+    <SheetContent side="right">
+      <SheetHeader>
+        <SheetTitle>Right sheet</SheetTitle>
+        <SheetDescription>Slides in from the right edge.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger render={<Button variant="outline" />}>Bottom</SheetTrigger>
+    <SheetContent side="bottom">
+      <SheetHeader>
+        <SheetTitle>Bottom sheet</SheetTitle>
+        <SheetDescription>Slides up from the bottom edge.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+  <Sheet>
+    <SheetTrigger render={<Button variant="outline" />}>Left</SheetTrigger>
+    <SheetContent side="left">
+      <SheetHeader>
+        <SheetTitle>Left sheet</SheetTitle>
+        <SheetDescription>Slides in from the left edge.</SheetDescription>
+      </SheetHeader>
+    </SheetContent>
+  </Sheet>
+</Preview>
+
+## Without close button
+
+<Preview>
+  <Sheet>
+    <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
+    <SheetContent showCloseButton={false}>
+      <SheetHeader>
+        <SheetTitle>No close button</SheetTitle>
+        <SheetDescription>
+          Close it with Escape, a click outside or the button below.
+        </SheetDescription>
+      </SheetHeader>
+      <SheetFooter>
+        <SheetClose render={<Button />}>Done</SheetClose>
+      </SheetFooter>
+    </SheetContent>
+  </Sheet>
+</Preview>
+
+## Docked sheet
+
+`DockedSheet` sits at the left below a 52px top bar and has no backdrop, so the page beside it stays usable. Only Escape and the close button close it.
+
+<Preview>
+  <DockedSheetExample />
+</Preview>
+
+## Props
+
+### SheetContent
+
+| Prop              | Type                                     | Default   |
+| ----------------- | ---------------------------------------- | --------- |
+| `side`            | `"top" \| "right" \| "bottom" \| "left"` | `"right"` |
+| `showCloseButton` | `boolean`                                | `true`    |
+
+Other props go to Base UI `Dialog.Popup`.
+
+### DockedSheet
+
+| Prop          | Type         | Default |
+| ------------- | ------------ | ------- |
+| `open`        | `boolean`    | -       |
+| `onClose`     | `() => void` | -       |
+| `title`       | `string`     | -       |
+| `description` | `ReactNode`  | -       |
+| `footer`      | `ReactNode`  | -       |
+
+`Sheet` is a [Base UI Dialog](https://base-ui.com/react/components/dialog) positioned at an edge and takes its root props, such as `open`, `onOpenChange` and `modal`.

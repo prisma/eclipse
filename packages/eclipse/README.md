@@ -9,8 +9,8 @@ Eclipse is built on [Base UI](https://base-ui.com) primitives and uses the [shad
 The recommended way to use Eclipse in your project:
 
 ```bash
-npx shadcn@latest add https://eclipse.prisma.build/r/base.json
-npx shadcn@latest add https://eclipse.prisma.build/r/button.json
+# components.json: "registries": { "@eclipse": "https://eclipse.prisma.build/r/{name}.json" }
+npx shadcn@latest add @eclipse/base @eclipse/button
 ```
 
 Components land in your project's `components/ui/` directory and become source you control.

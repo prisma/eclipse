@@ -1,0 +1,59 @@
+---
+title: Input Copy Confirmation
+description: A one-time value, such as a new secret, with a copy button and a confirmation step.
+---
+
+import { TextInputWithActionAndConfirmation } from "eclipse/components/ui/input-copy-confirmation";
+import { InputCopyConfirmationExample } from "@/components/examples/input-copy-confirmation-example";
+
+<Install item="input-copy-confirmation" />
+
+## Generate and confirm
+
+Before a `value` exists, the input shows `defaultValue` next to the action button. Once `value` is set, the input gets a copy button, the description appears, and the confirmation button replaces the action. Clicking the confirmation turns it into a check mark.
+
+<Preview>
+  <InputCopyConfirmationExample />
+</Preview>
+
+## With a value
+
+<Preview>
+  <div className="w-full max-w-md">
+    <TextInputWithActionAndConfirmation
+      confirmationButton={{ text: "Done" }}
+      description="Store this token somewhere safe."
+      label="Access token"
+      readOnly
+      value="token_93b1e0c57a2d"
+    />
+  </div>
+</Preview>
+
+## Disabled
+
+<Preview>
+  <div className="w-full max-w-md">
+    <TextInputWithActionAndConfirmation
+      actionButton={{ text: "Generate", variant: "outline" }}
+      defaultValue="No key yet"
+      disabled
+      label="API key"
+    />
+  </div>
+</Preview>
+
+## Props
+
+| Prop                 | Type                                                               | Default   |
+| -------------------- | ------------------------------------------------------------------ | --------- |
+| `label`              | `ReactNode`                                                        | -         |
+| `value`              | `string`                                                           | -         |
+| `defaultValue`       | `string`                                                           | -         |
+| `description`        | `ReactNode`                                                        | -         |
+| `actionButton`       | `{ text: ReactNode; onClick?; variant?: ButtonVariant; loading? }` | -         |
+| `confirmationButton` | `{ text: string; onClick?; variant?: ButtonVariant }`              | -         |
+| `copyTimeout`        | `number`                                                           | `2000`    |
+| `disabled`           | `boolean`                                                          | `false`   |
+| `readOnly`           | `boolean`                                                          | `false`   |
+| `id`                 | `string`                                                           | Generated |

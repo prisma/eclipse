@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout",
+  "title": "Callout",
+  "description": "A one-line status message with an icon and an optional action.",
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@eclipse/base",
+    "@eclipse/utils",
+    "@eclipse/alert",
+    "@eclipse/loader"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/callout.tsx",
+      "content": "import { CircleAlert, CircleCheck, Info } from \"lucide-react\";\nimport type { ComponentProps, ReactNode } from \"react\";\n\nimport { Alert } from \"@/components/ui/alert\";\nimport type { AlertVariant } from \"@/components/ui/alert\";\nimport { Loader } from \"@/components/ui/loader\";\nimport { cn } from \"@/lib/utils\";\n\nexport type CalloutVariant = \"positive\" | \"negative\" | \"info\" | \"loading\";\n\nexport type CalloutProps = Omit<ComponentProps<\"div\">, \"title\"> & {\n  variant: CalloutVariant;\n  /** Replaces the variant's default icon. */\n  icon?: ReactNode;\n  /** Rendered at the end of the row, for example a button. */\n  action?: ReactNode;\n};\n\nconst alertVariants: Record<CalloutVariant, AlertVariant> = {\n  info: \"default\",\n  loading: \"default\",\n  negative: \"destructive\",\n  positive: \"success\",\n};\n\nconst defaultIcons: Record<CalloutVariant, ReactNode> = {\n  info: <Info aria-hidden />,\n  loading: <Loader color=\"gray\" size=\"xs\" />,\n  negative: <CircleAlert aria-hidden />,\n  positive: <CircleCheck aria-hidden />,\n};\n\n/** A one-line status message with an icon and an optional action. */\nexport function Callout({\n  variant,\n  icon,\n  action,\n  className,\n  children,\n  ...props\n}: CalloutProps) {\n  return (\n    <Alert\n      className={cn(\n        variant === \"loading\" && \"bg-muted text-muted-foreground\",\n        className\n      )}\n      data-slot=\"callout\"\n      icon={icon ?? defaultIcons[variant]}\n      variant={alertVariants[variant]}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-4\">\n        <div className=\"font-medium text-sm\">{children}</div>\n        {action ? <div className=\"shrink-0\">{action}</div> : null}\n      </div>\n    </Alert>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/callout.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

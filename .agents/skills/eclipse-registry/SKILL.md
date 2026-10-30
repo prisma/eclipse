@@ -51,7 +51,11 @@ For each missing or changed component, add or update an entry in `packages/eclip
   "title": "<Component Title>",
   "description": "<one-line description>",
   "dependencies": ["<npm-package>", "..."],
-  "registryDependencies": ["base", "utils", "<other-eclipse-items>"],
+  "registryDependencies": [
+    "@eclipse/base",
+    "@eclipse/utils",
+    "@eclipse/<other-item>"
+  ],
   "files": [
     {
       "path": "src/components/ui/<component-name>.tsx",
@@ -65,7 +69,7 @@ For each missing or changed component, add or update an entry in `packages/eclip
 **Resolving dependencies:**
 
 - **`dependencies`** — read the component's `import` statements. List every npm package it imports from (e.g. `@base-ui/react`, `class-variance-authority`, `lucide-react`). Skip imports from `@/` aliases (those are registry deps, not npm deps).
-- **`registryDependencies`** — list any other eclipse registry items the component depends on. If it imports `@/lib/utils` (the `cn` helper), include `"utils"`. If it composes another eclipse component, include that name too.
+- **`registryDependencies`** — list any other eclipse registry items the component depends on. Use the `@eclipse/` namespace: bare names resolve to shadcn's own registry. Every item depends on `"@eclipse/base"`. If it imports `@/lib/utils` (the `cn` helper), include `"@eclipse/utils"`. If it composes another Eclipse component, include `"@eclipse/<name>"`.
 
 ### 3. Rebuild registry artifacts
 
@@ -98,7 +102,7 @@ After running `pnpm --filter eclipse shadcn add dialog`, the file `packages/ecli
     "lucide-react",
     "class-variance-authority"
   ],
-  "registryDependencies": ["base", "utils"],
+  "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
   "files": [
     {
       "path": "src/components/ui/dialog.tsx",

@@ -1,0 +1,35 @@
+---
+title: Avatar
+description: A round badge with a person's or team's initials.
+---
+
+import { Avatar } from "eclipse/components/ui/avatar";
+
+<Install item="avatar" />
+
+## Sizes
+
+<Preview>
+  <Avatar initials="AL" size="sm" />
+  <Avatar initials="AL" size="md" />
+  <Avatar initials="AL" size="lg" />
+</Preview>
+
+## Group
+
+<Preview>
+  <div className="flex -space-x-2">
+    <Avatar className="bg-background" initials="AL" />
+    <Avatar className="bg-background" initials="GH" />
+    <Avatar className="bg-background" initials="+3" />
+  </div>
+</Preview>
+
+## Props
+
+| Prop       | Type                   | Default |
+| ---------- | ---------------------- | ------- |
+| `initials` | `string`               | -       |
+| `size`     | `"sm" \| "md" \| "lg"` | `"md"`  |
+
+All other props go to the `<span>`.

@@ -1,0 +1,84 @@
+---
+title: Card
+description: A raised surface that groups related content.
+---
+
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "eclipse/components/ui/card";
+import { Button } from "eclipse/components/ui/button";
+
+<Install item="card" />
+
+## Composition
+
+The card pads its content. The parts add no padding of their own.
+
+<Preview>
+  <Card className="w-80 gap-4">
+    <CardHeader>
+      <CardTitle>Notifications</CardTitle>
+      <CardDescription>Choose what you hear about.</CardDescription>
+    </CardHeader>
+    <CardContent className="text-sm">
+      You get an email when a deployment fails.
+    </CardContent>
+    <CardFooter className="justify-end gap-2">
+      <Button size="sm" variant="ghost">
+        Cancel
+      </Button>
+      <Button size="sm">Save</Button>
+    </CardFooter>
+  </Card>
+</Preview>
+
+## Header action
+
+<Preview>
+  <Card className="w-80">
+    <div className="flex items-start justify-between gap-4">
+      <CardHeader>
+        <CardTitle>API keys</CardTitle>
+        <CardDescription>Two active keys.</CardDescription>
+      </CardHeader>
+      <CardAction>
+        <Button size="sm" variant="outline">
+          New key
+        </Button>
+      </CardAction>
+    </div>
+  </Card>
+</Preview>
+
+## Padding and radius
+
+Override them with `className`.
+
+<Preview>
+  <Card className="w-48 p-4">
+    <p className="text-sm">Compact</p>
+  </Card>
+  <Card className="w-48 rounded-sm">
+    <p className="text-sm">Low radius</p>
+  </Card>
+</Preview>
+
+## Props
+
+`Card` and every part accept the props of a `<div>`.
+
+| Part              | Purpose                                      |
+| ----------------- | -------------------------------------------- |
+| `Card`            | Surface with padding, radius and a hairline. |
+| `CardHeader`      | Stacks title and description.                |
+| `CardTitle`       | Heading text.                                |
+| `CardDescription` | Muted supporting text.                       |
+| `CardAction`      | Control aligned to the top of the header.    |
+| `CardContent`     | Body.                                        |
+| `CardFooter`      | Row of actions.                              |

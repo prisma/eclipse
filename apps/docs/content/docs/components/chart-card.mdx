@@ -1,0 +1,71 @@
+---
+title: Chart Card
+description: A card around a chart with a name, a headline value and a trend.
+---
+
+import { ChartCard } from "eclipse/components/ui/chart-card";
+import {
+  ChartCardExample,
+  ChartCardGraphHeaderExample,
+} from "@/components/examples/chart-card-example";
+
+<Install item="chart-card" />
+
+## With a chart
+
+The name sits on the left, the value on the right. `tooltip` adds help on the name.
+
+<Preview>
+  <ChartCardExample />
+</Preview>
+
+## Graph header
+
+`headerVariant="graph"` puts the value first, on one line with the name.
+
+<Preview>
+  <ChartCardGraphHeaderExample />
+</Preview>
+
+## Metric tile
+
+Without children the card shows only the value.
+
+<Preview>
+  <div className="w-56">
+    <ChartCard name="Active users" percentageChange={4.6} value="1,284" />
+  </div>
+  <div className="w-56">
+    <ChartCard name="Storage" value={2.4} valueUnit="GiB" />
+  </div>
+</Preview>
+
+## States
+
+<Preview>
+  <div className="w-64">
+    <ChartCard height={120} loading />
+  </div>
+  <div className="w-64">
+    <ChartCard error />
+  </div>
+</Preview>
+
+## Props
+
+| Prop                      | Type                   | Default     |
+| ------------------------- | ---------------------- | ----------- |
+| `name`                    | `string`               | -           |
+| `value`                   | `number \| string`     | -           |
+| `valueHelper`             | `string`               | -           |
+| `valueUnit`               | `string`               | -           |
+| `headerVariant`           | `"default" \| "graph"` | `"default"` |
+| `percentageChange`        | `number \| null`       | -           |
+| `percentageChangeTooltip` | `string`               | -           |
+| `tooltip`                 | `string`               | -           |
+| `showDivider`             | `boolean`              | `false`     |
+| `loading`                 | `boolean`              | `false`     |
+| `error`                   | `boolean`              | `false`     |
+| `height`                  | `number`               | `385`       |
+
+`height` applies to the loading placeholder only.

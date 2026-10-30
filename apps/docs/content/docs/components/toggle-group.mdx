@@ -1,0 +1,110 @@
+---
+title: Toggle Group
+description: A set of toggle buttons that share one pressed state.
+---
+
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "eclipse/components/ui/toggle-group";
+import {
+  Italic,
+  Strikethrough,
+  TextAlignCenter,
+  TextAlignEnd,
+  TextAlignStart,
+  Underline,
+} from "lucide-react";
+
+<Install item="toggle-group" />
+
+## Single
+
+By default one item is pressed at a time. `value` and `defaultValue` are arrays of item values.
+
+<Preview>
+  <ToggleGroup aria-label="Text alignment" defaultValue={["start"]}>
+    <ToggleGroupItem aria-label="Align start" value="start">
+      <TextAlignStart />
+    </ToggleGroupItem>
+    <ToggleGroupItem aria-label="Align center" value="center">
+      <TextAlignCenter />
+    </ToggleGroupItem>
+    <ToggleGroupItem aria-label="Align end" value="end">
+      <TextAlignEnd />
+    </ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+## Multiple
+
+<Preview>
+  <ToggleGroup aria-label="Text style" defaultValue={["italic"]} multiple>
+    <ToggleGroupItem aria-label="Italic" value="italic">
+      <Italic />
+    </ToggleGroupItem>
+    <ToggleGroupItem aria-label="Underline" value="underline">
+      <Underline />
+    </ToggleGroupItem>
+    <ToggleGroupItem aria-label="Strikethrough" value="strikethrough">
+      <Strikethrough />
+    </ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+## With labels
+
+<Preview>
+  <ToggleGroup aria-label="Range" defaultValue={["week"]}>
+    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+    <ToggleGroupItem value="week">Week</ToggleGroupItem>
+    <ToggleGroupItem value="month">Month</ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+## States
+
+<Preview>
+  <ToggleGroup aria-label="Range" defaultValue={["day"]}>
+    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+    <ToggleGroupItem disabled value="week">
+      Week
+    </ToggleGroupItem>
+  </ToggleGroup>
+  <ToggleGroup aria-label="Range" defaultValue={["day"]} disabled>
+    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+    <ToggleGroupItem value="week">Week</ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+## Vertical
+
+<Preview>
+  <ToggleGroup aria-label="Range" defaultValue={["day"]} orientation="vertical">
+    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+    <ToggleGroupItem value="week">Week</ToggleGroupItem>
+    <ToggleGroupItem value="month">Month</ToggleGroupItem>
+  </ToggleGroup>
+</Preview>
+
+## Props
+
+### ToggleGroup
+
+| Prop            | Type                         | Default        |
+| --------------- | ---------------------------- | -------------- |
+| `value`         | `string[]`                   | -              |
+| `defaultValue`  | `string[]`                   | -              |
+| `onValueChange` | `(value: string[]) => void`  | -              |
+| `multiple`      | `boolean`                    | `false`        |
+| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` |
+| `disabled`      | `boolean`                    | `false`        |
+
+### ToggleGroupItem
+
+| Prop       | Type      | Default |
+| ---------- | --------- | ------- |
+| `value`    | `string`  | -       |
+| `disabled` | `boolean` | `false` |
+
+All other props go to [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group) and [Toggle](https://base-ui.com/react/components/toggle).
