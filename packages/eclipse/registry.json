@@ -4,6 +4,24 @@
   "homepage": "https://github.com/prisma/eclipse",
   "items": [
     {
+      "name": "base",
+      "type": "registry:file",
+      "title": "Eclipse base",
+      "description": "Design tokens, Tailwind theme, DM Sans and DM Mono fonts, and base styles. Import it once after Tailwind.",
+      "dependencies": [
+        "@fontsource/dm-mono",
+        "@fontsource/dm-sans",
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "src/styles/eclipse.css",
+          "type": "registry:file",
+          "target": "styles/eclipse.css"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",
@@ -21,9 +39,9 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Button component built on Base UI with the Eclipse lyra preset.",
+      "description": "Button with variants, sizes, a loading state and button groups.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["base", "utils"],
       "files": [
         {
           "path": "src/components/ui/button.tsx",

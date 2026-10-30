@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { Install } from "@/components/install";
+import { Preview } from "@/components/preview";
 import { source } from "@/lib/source";
 
 interface PageProps {
@@ -38,13 +40,13 @@ const DocsPage = async ({ params }: PageProps) => {
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-6">
       <header className="flex flex-col gap-2 border-border border-b pb-6">
-        <h1 className="text-3xl tracking-tight">{page.data.title}</h1>
+        <h1 className="text-3xl font-semibold">{page.data.title}</h1>
         {page.data.description ? (
           <p className="text-muted-foreground">{page.data.description}</p>
         ) : null}
       </header>
       <div className="prose-eclipse flex flex-col gap-4">
-        <MDX />
+        <MDX components={{ Install, Preview }} />
       </div>
     </article>
   );
