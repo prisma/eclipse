@@ -51,7 +51,7 @@ For each missing or changed component, add or update an entry in `packages/eclip
   "title": "<Component Title>",
   "description": "<one-line description>",
   "dependencies": ["<npm-package>", "..."],
-  "registryDependencies": ["utils", "<other-eclipse-items>"],
+  "registryDependencies": ["base", "utils", "<other-eclipse-items>"],
   "files": [
     {
       "path": "src/components/ui/<component-name>.tsx",
@@ -64,7 +64,7 @@ For each missing or changed component, add or update an entry in `packages/eclip
 
 **Resolving dependencies:**
 
-- **`dependencies`** — read the component's `import` statements. List every npm package it imports from (e.g. `@base-ui/react`, `class-variance-authority`, `@phosphor-icons/react`). Skip imports from `@/` aliases (those are registry deps, not npm deps).
+- **`dependencies`** — read the component's `import` statements. List every npm package it imports from (e.g. `@base-ui/react`, `class-variance-authority`, `lucide-react`). Skip imports from `@/` aliases (those are registry deps, not npm deps).
 - **`registryDependencies`** — list any other eclipse registry items the component depends on. If it imports `@/lib/utils` (the `cn` helper), include `"utils"`. If it composes another eclipse component, include that name too.
 
 ### 3. Rebuild registry artifacts
@@ -85,20 +85,20 @@ This regenerates `apps/docs/public/r/{registry,utils,<component>}.json`.
 
 ### Adding a Dialog component
 
-After running `pnpm --filter eclipse shadcn add dialog`, the file `packages/eclipse/src/components/ui/dialog.tsx` exists but is missing from `registry.json`. Read its imports — likely `@base-ui/react/dialog`, `@phosphor-icons/react`, `class-variance-authority`, plus `@/lib/utils`. Add this item:
+After running `pnpm --filter eclipse shadcn add dialog`, the file `packages/eclipse/src/components/ui/dialog.tsx` exists but is missing from `registry.json`. Read its imports — likely `@base-ui/react/dialog`, `lucide-react`, `class-variance-authority`, plus `@/lib/utils`. Add this item:
 
 ```json
 {
   "name": "dialog",
   "type": "registry:ui",
   "title": "Dialog",
-  "description": "Modal dialog built on Base UI with the Eclipse lyra preset.",
+  "description": "Modal dialog built on Base UI.",
   "dependencies": [
     "@base-ui/react",
-    "@phosphor-icons/react",
+    "lucide-react",
     "class-variance-authority"
   ],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["base", "utils"],
   "files": [
     {
       "path": "src/components/ui/dialog.tsx",

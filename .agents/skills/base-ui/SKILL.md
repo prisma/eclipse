@@ -145,4 +145,4 @@ Fetch on demand — do not paste into context preemptively:
 ## Notes
 
 - Imports use the subpath form: `import { Button } from "@base-ui/react/button"`. Never use `@base-ui/react` root import.
-- Eclipse's `components.json` has `"iconLibrary": "phosphor"`, so generated components use `@phosphor-icons/react`. When the Base UI docs show lucide icons in examples, mentally swap the icon name.
+- Eclipse uses `lucide-react` icons (`"iconLibrary": "lucide"` in `components.json`), the same set Base UI examples use.
