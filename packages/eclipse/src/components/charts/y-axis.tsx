@@ -38,7 +38,7 @@ export function YAxis({
           <text
             dominantBaseline="middle"
             fill="var(--muted-foreground)"
-            fontFamily="var(--font-family-monospace)"
+            fontFamily="var(--font-mono)"
             fontSize={10}
             fontWeight={500}
             key={tick}

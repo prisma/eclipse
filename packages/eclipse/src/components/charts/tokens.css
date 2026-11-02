@@ -1,0 +1,24 @@
+/* Loaded by chart components; the base theme does not require a chart palette. */
+@theme inline {
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+:root {
+  --chart-1: #4f46e5;
+  --chart-2: #6366f1;
+  --chart-3: var(--primary);
+  --chart-4: var(--warning);
+  --chart-5: var(--muted-foreground);
+}
+
+.dark {
+  --chart-1: #a5b4fc;
+  --chart-2: #818cf8;
+  --chart-3: #5eead4;
+  --chart-4: #fdba74;
+  --chart-5: #7c828e;
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import "./tokens.css";
 import type { scaleBand, scaleLinear, scaleTime } from "@visx/scale";
 import type { Transition } from "motion/react";
 import { createContext, useContext, useMemo } from "react";

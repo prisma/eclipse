@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-tokens",
+  "title": "Chart tokens",
+  "description": "Five light and dark chart colors, loaded automatically by chart components.",
+  "registryDependencies": ["@eclipse/base"],
+  "files": [
+    {
+      "path": "src/components/charts/tokens.css",
+      "content": "/* Loaded by chart components; the base theme does not require a chart palette. */\n@theme inline {\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n}\n\n:root {\n  --chart-1: #4f46e5;\n  --chart-2: #6366f1;\n  --chart-3: var(--primary);\n  --chart-4: var(--warning);\n  --chart-5: var(--muted-foreground);\n}\n\n.dark {\n  --chart-1: #a5b4fc;\n  --chart-2: #818cf8;\n  --chart-3: #5eead4;\n  --chart-4: #fdba74;\n  --chart-5: #7c828e;\n}\n",
+      "type": "registry:file",
+      "target": "components/charts/tokens.css"
+    }
+  ],
+  "type": "registry:file"
+}
