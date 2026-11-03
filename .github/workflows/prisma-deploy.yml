@@ -28,7 +28,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-          cache: pnpm
       - uses: oven-sh/setup-bun@v2
       - name: Build and deploy docs
         id: deploy
