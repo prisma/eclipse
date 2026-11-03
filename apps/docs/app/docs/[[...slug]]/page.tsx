@@ -37,13 +37,19 @@ const DocsPage = async ({ params }: PageProps) => {
   }
 
   const MDX = page.data.body;
+  const section = slug?.[0] === "components" ? "Components" : "Getting started";
 
   return (
-    <article className="mx-auto flex max-w-3xl flex-col gap-6">
+    <article className="mx-auto flex w-full max-w-[820px] flex-col gap-8 px-6 pt-11 pb-8">
       <header className="flex flex-col gap-2 border-border border-b pb-6">
-        <h1 className="text-3xl font-semibold">{page.data.title}</h1>
+        <div className="font-mono text-2xs text-muted-foreground uppercase tracking-loose">
+          {section}
+        </div>
+        <h1 className="font-semibold text-2xl">{page.data.title}</h1>
         {page.data.description ? (
-          <p className="text-muted-foreground">{page.data.description}</p>
+          <p className="max-w-[620px] text-pretty text-muted-foreground text-base">
+            {page.data.description}
+          </p>
         ) : null}
       </header>
       <div className="prose-eclipse flex flex-col gap-4">
