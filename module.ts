@@ -8,6 +8,6 @@ const docs = compute({
   name: "docs",
 });
 
-export default module("eclipse", ({ provision }) => {
+export default module("docs", ({ provision }) => {
   provision(docs);
 });

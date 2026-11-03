@@ -9,7 +9,7 @@ import { definePrismaConfig } from "prisma/config";
 export default definePrismaConfig({
   composer: composer({
     entry: "./module.ts",
-    extensions: [prismaCloud(), nextjsBuild()],
+    extensions: [prismaCloud({ region: "eu-central-1" }), nextjsBuild()],
     state: prismaState(),
   }),
 });
