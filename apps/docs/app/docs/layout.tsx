@@ -1,23 +1,23 @@
+import { PrismaMark } from "eclipse/components/ui/prisma-mark";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { DocsSidebar } from "@/components/docs-sidebar";
+import { source } from "@/lib/source";
 
 const DocsLayout = ({ children }: { children: ReactNode }) => (
-  <div className="flex min-h-full flex-col">
-    <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-border border-b bg-background px-6">
-      <Link className="text-sm font-medium" href="/">
-        eclipse
+  <div className="flex h-dvh flex-col overflow-hidden bg-canvas">
+    <header className="flex h-11 shrink-0 items-center pr-3 pl-4">
+      <Link className="flex items-center gap-2" href="/">
+        <PrismaMark className="size-4.5" />
+        <span className="font-semibold text-sm">eclipse</span>
       </Link>
-      <nav className="flex items-center gap-4 text-muted-foreground text-sm">
-        <Link className="text-foreground transition-colors" href="/docs">
-          Docs
-        </Link>
-      </nav>
     </header>
-    <div className="flex flex-1">
-      <DocsSidebar />
-      <main className="flex-1 px-6 py-10">{children}</main>
+    <div className="flex min-h-0 flex-1">
+      <DocsSidebar tree={source.getPageTree()} />
+      <main className="docs-panel relative mx-3 mb-3 min-w-0 flex-1 overflow-hidden md:ml-0">
+        <div className="h-full overflow-y-auto">{children}</div>
+      </main>
     </div>
   </div>
 );
