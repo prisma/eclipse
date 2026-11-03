@@ -14,8 +14,28 @@
     "husky": "^9.1.7",
     "oxfmt": "^0.47.0",
     "oxlint": "^1.62.0",
+    "prisma": "8.0.0-rc.27",
     "turbo": "^2",
     "ultracite": "7.6.3"
   },
-  "packageManager": "pnpm@9.15.4"
+  "packageManager": "pnpm@9.15.4",
+  "dependencies": {
+    "@prisma/composer": "0.34.0",
+    "@prisma/composer-prisma-cloud": "0.34.0",
+    "@prisma/orm-postgres": "8.0.0-rc.20",
+    "effect": "4.0.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@effect/platform-bun": "4.0.3",
+      "@effect/platform-node": "4.0.3",
+      "@effect/platform-node-shared": "4.0.3",
+      "@effect/sql-d1": "4.0.3",
+      "@effect/sql-mysql2": "4.0.3",
+      "@effect/sql-pg": "4.0.3",
+      "@effect/sql-sqlite-do": "4.0.3",
+      "@effect/vitest": "4.0.3",
+      "effect": "4.0.3"
+    }
+  }
 }
