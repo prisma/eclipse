@@ -1,5 +1,5 @@
-/* Eclipse base: design tokens, Tailwind theme, fonts and base styles.
-   Import it once, after Tailwind: `@import "tailwindcss"; @import "./eclipse.css";` */
+/* Eclipse base: 25 semantic colors and 31 typography, radius and shadow tokens.
+   Import once after Tailwind. Chart colors are installed with chart components. */
 
 @import "tw-animate-css";
 @import "@fontsource/dm-sans/400.css";
@@ -11,8 +11,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The `initial` resets drop Tailwind's default palette, type scale and radii,
-   so utilities can only reference Eclipse tokens. */
 @theme inline {
   --color-*: initial;
   --color-background: var(--background);
@@ -40,67 +38,68 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-prism-cyan: var(--prism-cyan);
-  --color-prism-yellow: var(--prism-yellow);
-  --color-prism-red: var(--prism-red);
 
+  /* Keep shadows dynamic: Tailwind otherwise embeds their light values. */
+  --shadow-*: initial;
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-hairline: var(--shadow-hairline);
+}
+
+/* Foundations use their Tailwind names directly, including in custom CSS. */
+@theme {
   --text-*: initial;
-  --text-2xs: var(--font-size-2xs);
-  --text-2xs--line-height: var(--line-height-2xs);
-  --text-xs: var(--font-size-xs);
-  --text-xs--line-height: var(--line-height-xs);
-  --text-sm: var(--font-size-sm);
-  --text-sm--line-height: var(--line-height-sm);
-  --text-base: var(--font-size-md);
-  --text-base--line-height: var(--line-height-md);
-  --text-lg: var(--font-size-lg);
-  --text-lg--line-height: var(--line-height-lg);
-  --text-xl: var(--font-size-xl);
-  --text-xl--line-height: var(--line-height-xl);
-  --text-2xl: var(--font-size-2xl);
-  --text-2xl--line-height: var(--line-height-2xl);
-  --text-3xl: var(--font-size-3xl);
-  --text-3xl--line-height: var(--line-height-3xl);
+  --text-2xs: 11.66px;
+  --text-2xs--line-height: 16px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
 
   --tracking-*: initial;
-  --tracking-loose: var(--letter-spacing-loose);
+  --tracking-loose: 0.06875rem;
 
   --font-*: initial;
-  --font-sans: var(--font-family-sans);
-  --font-mono: var(--font-family-monospace);
+  --font-sans:
+    "DM Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans",
+    Arial, sans-serif;
+  --font-mono:
+    "DM Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
+    Consolas, "DejaVu Sans Mono", monospace;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
   --radius-*: initial;
-  --radius-sm: var(--radius-square-low);
-  --radius-md: var(--radius-square);
-  --radius-lg: var(--radius-square-high);
-  --radius-full: var(--radius-circle);
-
-  --shadow-*: initial;
-  --shadow-sm: var(--shadow-lower);
-  --shadow-md: var(--shadow);
-  --shadow-lg: var(--shadow-higher);
-  --shadow-hairline: var(--card-hairline);
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
 }
 
 @utility font-feature-sans {
-  font-feature-settings: var(--font-feature-settings-sans);
+  font-feature-settings:
+    "cv01" on,
+    "cv02" on,
+    "cv06" on,
+    "cv07" on,
+    "cv08" on,
+    "cv10" on;
 }
 
 :root {
-  --radius-circle: 999px;
-  --radius-square-low: 3px;
-  --radius-square: 6px;
-  --radius-square-high: 12px;
-
   --background: #ffffff;
   --canvas: oklch(0.97 0.0029 264.54);
   --foreground: #1a1a19;
@@ -127,57 +126,14 @@
   --warning-foreground: #ffffff;
   --info: #2563eb;
 
-  --chart-1: #4f46e5;
-  --chart-2: #6366f1;
-  --chart-3: var(--primary);
-  --chart-4: var(--warning);
-  --chart-5: var(--muted-foreground);
-
-  /* Brand anchors of the Prisma mark; identical in both themes. */
-  --prism-cyan: #04d5e7;
-  --prism-yellow: #febe29;
-  --prism-red: #fe4352;
-  --prism-tile: #ffffff;
-
-  --font-family-sans:
-    "DM Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans",
-    Arial, sans-serif;
-  --font-family-monospace:
-    "DM Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
-    Consolas, "DejaVu Sans Mono", monospace;
-  --font-feature-settings-sans:
-    "cv01" on, "cv02" on, "cv06" on, "cv07" on, "cv08" on, "cv10" on;
-
-  --font-size-2xs: 11.66px;
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 18px;
-  --font-size-xl: 20px;
-  --font-size-2xl: 24px;
-  --font-size-3xl: 30px;
-  --line-height-2xs: 16px;
-  --line-height-xs: 16px;
-  --line-height-sm: 20px;
-  --line-height-md: 24px;
-  --line-height-lg: 28px;
-  --line-height-xl: 28px;
-  --line-height-2xl: 32px;
-  --line-height-3xl: 36px;
-  --letter-spacing-loose: 0.06875rem;
-
-  /* Card edge ring; replaces the border so it can stay sub-pixel on retina. */
-  --card-hairline: 0 0 0 0.5px rgb(0 0 0 / 0.42);
-  --shadow-lower: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-higher:
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --blur-background-lower: 4px;
-  --overlay-backdrop-weak: rgb(0 0 0 / 0.04);
+  --shadow-hairline: 0 0 0 0.5px rgb(0 0 0 / 0.42);
 }
 
-/* Dark surfaces express elevation by luminance: canvas is the desk,
-   background the main sheet, card raised. Omitted tokens keep their light value. */
+/* Dark surfaces express elevation by luminance. Omitted colors keep their light value. */
 .dark {
   color-scheme: dark;
 
@@ -198,23 +154,17 @@
   --border: #34343a;
   --border-weak: #29292d;
   --input-background: #171717;
-  --ring: var(--prism-cyan);
+  --ring: #04d5e7;
   --success: #2dd4bf;
   --warning: #fb923c;
   --info: #60a5fa;
 
-  --chart-1: #a5b4fc;
-  --chart-2: #818cf8;
-  --chart-3: #5eead4;
-  --chart-4: #fdba74;
-  --chart-5: #7c828e;
-
-  --card-hairline: 0 0 0 0.5px
-    color-mix(in srgb, var(--foreground) 40%, transparent);
-  --shadow-lower: 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
-  --shadow-higher:
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
+  --shadow-lg:
     0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.6);
+  --shadow-hairline: 0 0 0 0.5px
+    color-mix(in srgb, var(--foreground) 40%, transparent);
 }
 
 @layer base {
@@ -227,9 +177,9 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-family-sans);
-    font-size: var(--font-size-md);
-    line-height: var(--line-height-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

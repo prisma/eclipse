@@ -33,7 +33,8 @@ export const badgeVariants = cva(
         sm: "gap-1 px-1.5 py-px text-[10px] leading-none",
       },
       variant: {
-        default: "bg-chart-1/10 text-chart-1",
+        default:
+          "bg-(--badge-color)/10 text-(--badge-color) [--badge-color:#4f46e5] dark:[--badge-color:#a5b4fc]",
         destructive: "bg-destructive/15 text-destructive",
         ghost: "bg-transparent text-foreground",
         info: "bg-info/15 text-info",

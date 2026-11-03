@@ -5,7 +5,9 @@ description: How to use Eclipse's tokens and components together.
 
 ## 1. Tokens are the only styling vocabulary
 
-Style with Tailwind utilities on Eclipse tokens: `bg-background`, `text-muted-foreground`, `border-input`, `rounded-md`. Do not use raw colors, arbitrary values such as `p-[13px]`, or local CSS variables that copy a token. If a token is missing, add it to Eclipse.
+Style app UI with Tailwind utilities on Eclipse tokens: `bg-background`, `text-muted-foreground`, `border-input`, `rounded-md`. Reuse the existing color roles and spacing scale rather than copying them into local variables or arbitrary values.
+
+A new public token needs a shared design role or a deliberate theming requirement, a real consumer, and documented light/dark behavior. Fixed artwork colors, optical adjustments, and one-off effects belong inside the owning Eclipse component. Component-local constants and runtime CSS variables are implementation details, not additions to the public theme.
 
 Inline styles are for values that change at runtime, such as a chart's width.
 

@@ -1,3 +1,5 @@
+import "@/components/charts/tokens.css";
+
 export interface ChartLegendItem {
   color?: string;
   label: string;

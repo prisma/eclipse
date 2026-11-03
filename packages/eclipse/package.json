@@ -12,6 +12,7 @@
       "default": "./src/index.ts"
     },
     "./styles.css": "./src/styles/eclipse.css",
+    "./chart-tokens.css": "./src/components/charts/tokens.css",
     "./lib/utils": {
       "types": "./src/lib/utils.ts",
       "default": "./src/lib/utils.ts"
