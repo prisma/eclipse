@@ -47,7 +47,7 @@ const DocsPage = async ({ params }: PageProps) => {
         </div>
         <h1 className="font-semibold text-2xl">{page.data.title}</h1>
         {page.data.description ? (
-          <p className="max-w-[620px] text-pretty text-muted-foreground text-sm">
+          <p className="max-w-[620px] text-pretty text-muted-foreground text-base">
             {page.data.description}
           </p>
         ) : null}
