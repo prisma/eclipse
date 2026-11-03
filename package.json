@@ -10,6 +10,12 @@
     "fix": "ultracite fix",
     "prepare": "husky"
   },
+  "dependencies": {
+    "@prisma/composer": "0.34.0",
+    "@prisma/composer-prisma-cloud": "0.34.0",
+    "@prisma/orm-postgres": "8.0.0-rc.20",
+    "effect": "4.0.3"
+  },
   "devDependencies": {
     "husky": "^9.1.7",
     "oxfmt": "^0.47.0",
@@ -19,12 +25,6 @@
     "ultracite": "7.6.3"
   },
   "packageManager": "pnpm@9.15.4",
-  "dependencies": {
-    "@prisma/composer": "0.34.0",
-    "@prisma/composer-prisma-cloud": "0.34.0",
-    "@prisma/orm-postgres": "8.0.0-rc.20",
-    "effect": "4.0.3"
-  },
   "pnpm": {
     "overrides": {
       "@effect/platform-bun": "4.0.3",

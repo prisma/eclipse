@@ -1,9 +1,9 @@
 // @ts-check
-import nextjs from "@prisma/composer/nextjs";
 import { compute } from "@prisma/composer-prisma-cloud";
+import nextjs from "@prisma/composer/nextjs";
 
 export default compute({
-  name: "docs",
+  build: nextjs({ appDir: ".", module: import.meta.url }),
   deps: {},
-  build: nextjs({ module: import.meta.url, appDir: "." }),
+  name: "docs",
 });

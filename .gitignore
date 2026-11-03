@@ -13,8 +13,6 @@ build/
 **/.turbo/
 .cache/
 **/.cache/
-.compute/
-**/.compute/
 coverage/
 **/coverage/
 .source/
