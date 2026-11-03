@@ -1,0 +1,207 @@
+"use client";
+
+import { curveNatural } from "@visx/curve";
+import { LinePath } from "@visx/shape";
+import { useCallback, useId, useMemo, useRef } from "react";
+
+import { chartCssVars, useChartStable, useYScale } from "./chart-context";
+import {
+  fadeGradientStops,
+  resolveFadeSides,
+  viewportFadeGradientAttrs,
+} from "./fade-edges";
+import type { FadeEdges } from "./fade-edges";
+import {
+  resolveDashTailBounds,
+  usePathStrokeMetrics,
+} from "./path-stroke-utils";
+import { SeriesDashTailOverlay } from "./series-dash-tail-overlay";
+import { SeriesHighlightLayer } from "./series-highlight-layer";
+import { SeriesHoverDim } from "./series-hover-dim";
+import { SeriesMarkers } from "./series-markers";
+import type { SeriesPointMarkerStyle } from "./series-point-marker";
+
+type CurveFactory = typeof curveNatural;
+
+export interface LineProps {
+  /** Key in data to use for y values */
+  dataKey: string;
+  /** Y-scale group id (Recharts `yAxisId`). Default: `"left"`. */
+  yAxisId?: string | number;
+  /** Stroke color. Default: var(--chart-1) */
+  stroke?: string;
+  /** Stroke width. Default: 2.5 */
+  strokeWidth?: number;
+  /** Curve function. Default: curveNatural */
+  curve?: CurveFactory;
+  /** Whether to animate the line. Default: true */
+  animate?: boolean;
+  /**
+   * Fade the line stroke toward transparent at the chart edges.
+   * - `true` fades both edges, `false` disables the fade entirely.
+   * - `"left"` / `"right"` fades only that side.
+   * Default: true
+   */
+  fadeEdges?: FadeEdges;
+  /** Whether to show highlight segment on hover. Default: true */
+  showHighlight?: boolean;
+  /** Render scatter-style circle markers at each data point. Default: false */
+  showMarkers?: boolean;
+  /** Marker styling (same options as Scatter). */
+  markers?: SeriesPointMarkerStyle;
+  /**
+   * Data index from which the line stroke becomes dashed (inclusive).
+   * Useful for projecting incomplete periods, e.g. dashed from yesterday through today.
+   */
+  dashFromIndex?: number;
+  /** Dash pattern for the tail segment when `dashFromIndex` is set. Default: "6,4" */
+  dashArray?: string;
+}
+
+// oxlint-disable-next-line eslint/complexity -- branches mirror the many optional props
+export function Line({
+  dataKey,
+  yAxisId,
+  stroke = chartCssVars.linePrimary,
+  strokeWidth = 2.5,
+  curve = curveNatural,
+  animate = true,
+  fadeEdges = true,
+  showHighlight = true,
+  showMarkers = false,
+  markers,
+  dashFromIndex,
+  dashArray = "6,4",
+}: LineProps) {
+  // Stable slice only: hover state lives inside `<SeriesHoverDim>` and
+  // `<SeriesHighlightLayer>` so this component (and its expensive
+  // <SeriesDashTailOverlay> child) does not re-render on cursor motion.
+  // The reveal-clip is now a single shared clipPath at the chart-shell
+  // level (`time-series-chart-shell.tsx`); we no longer render a per-line
+  // `<ChartRevealClip>` or read `revealEpoch` here.
+  const {
+    data,
+    renderData,
+    xScale,
+    innerHeight,
+    innerWidth,
+    xAccessor,
+    lines,
+    chartPhase,
+  } = useChartStable();
+  const yScale = useYScale(yAxisId);
+
+  const seriesIndex = useMemo(() => {
+    const index = lines.findIndex((line) => line.dataKey === dataKey);
+    return Math.max(index, 0);
+  }, [lines, dataKey]);
+
+  const pathRef = useRef<SVGPathElement>(null);
+  const { pathLength, pathD } = usePathStrokeMetrics(pathRef, [
+    renderData,
+    innerWidth,
+    dashFromIndex,
+    animate,
+  ]);
+
+  const reactId = useId();
+  const gradientId = `line-gradient-${dataKey}-${reactId}`;
+
+  const getY = useCallback(
+    (d: Record<string, unknown>) => {
+      const value = d[dataKey];
+      return typeof value === "number" ? (yScale(value) ?? 0) : 0;
+    },
+    [dataKey, yScale]
+  );
+  const isDefined = useCallback(
+    (d: Record<string, unknown>) => typeof d[dataKey] === "number",
+    [dataKey]
+  );
+
+  const hasDashTail = resolveDashTailBounds(dashFromIndex, data.length);
+  const fadeSides = resolveFadeSides(fadeEdges);
+  const lineStroke = fadeSides.any ? `url(#${gradientId})` : stroke;
+  const fadeStops = fadeSides.any ? fadeGradientStops(fadeSides) : null;
+  const showSeriesStroke =
+    chartPhase === "revealing" ||
+    chartPhase === "ready" ||
+    chartPhase === "exitingReady";
+  let visibleStroke = "transparent";
+  if (showSeriesStroke && !hasDashTail) {
+    visibleStroke = lineStroke;
+  }
+
+  return (
+    <>
+      {fadeStops ? (
+        <defs>
+          <linearGradient
+            id={gradientId}
+            {...viewportFadeGradientAttrs(innerWidth)}
+          >
+            {fadeStops.map((stop) => (
+              <stop
+                key={stop.offset}
+                offset={stop.offset}
+                style={{ stopColor: stroke, stopOpacity: stop.opacity }}
+              />
+            ))}
+          </linearGradient>
+        </defs>
+      ) : null}
+
+      <SeriesHoverDim
+        dimOpacity={0.3}
+        enabled={showHighlight}
+        seriesIndex={seriesIndex}
+      >
+        <LinePath
+          curve={curve}
+          data={renderData}
+          innerRef={pathRef}
+          stroke={visibleStroke}
+          strokeLinecap="round"
+          strokeWidth={strokeWidth}
+          defined={isDefined}
+          x={(d) => xScale(xAccessor(d)) ?? 0}
+          y={getY}
+        />
+
+        <SeriesDashTailOverlay
+          dashArray={dashArray}
+          dashFromIndex={dashFromIndex}
+          data={data}
+          innerHeight={innerHeight}
+          innerWidth={innerWidth}
+          pathD={pathD}
+          pathLength={pathLength}
+          stroke={lineStroke}
+          strokeWidth={strokeWidth}
+          xAccessor={xAccessor}
+          xScale={xScale}
+        />
+      </SeriesHoverDim>
+
+      {showMarkers ? (
+        <SeriesMarkers
+          animate={animate}
+          dataKey={dataKey}
+          {...markers}
+          fill={markers?.fill ?? stroke}
+          stroke={markers?.stroke ?? markers?.fill ?? stroke}
+        />
+      ) : null}
+
+      <SeriesHighlightLayer
+        enabled={showHighlight}
+        height={innerHeight}
+        pathRef={pathRef}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+      />
+    </>
+  );
+}
+
+Line.displayName = "Line";

@@ -1,0 +1,33 @@
+---
+title: Label
+description: Names a form control.
+---
+
+import { Label } from "eclipse/components/ui/label";
+import { Input } from "eclipse/components/ui/input";
+
+<Install item="label" />
+
+## With a control
+
+<Preview>
+  <div className="flex w-64 flex-col gap-2">
+    <Label htmlFor="label-email">Email</Label>
+    <Input id="label-email" placeholder="you@example.com" />
+  </div>
+</Preview>
+
+## Disabled
+
+A label after a disabled `peer` control, or inside an element with `data-disabled="true"`, dims.
+
+<Preview>
+  <div className="flex items-center gap-2" data-disabled="true">
+    <input className="peer" disabled id="label-disabled" type="checkbox" />
+    <Label htmlFor="label-disabled">Unavailable option</Label>
+  </div>
+</Preview>
+
+## Props
+
+`Label` accepts the props of a `<label>`.

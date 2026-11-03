@@ -21,6 +21,10 @@
       }
     ],
     "paths": {
+      "@/components/ui/*": ["../../packages/eclipse/src/components/ui/*"],
+      "@/components/charts/*": [
+        "../../packages/eclipse/src/components/charts/*"
+      ],
       "@/*": ["./*"],
       "collections/*": ["./.source/*"]
     }

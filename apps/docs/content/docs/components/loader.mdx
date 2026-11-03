@@ -1,0 +1,48 @@
+---
+title: Loader
+description: A spinner for work in progress.
+---
+
+import { Loader } from "eclipse/components/ui/loader";
+
+<Install item="loader" />
+
+## Sizes
+
+<Preview>
+  <Loader size="xs" />
+  <Loader size="sm" />
+  <Loader size="md" />
+  <Loader size="lg" />
+  <Loader size="xl" />
+</Preview>
+
+## Colors
+
+<Preview>
+  <Loader color="primary" size="sm" />
+  <Loader color="gray" size="sm" />
+  <span className="inline-flex rounded-md bg-primary p-2">
+    <Loader color="white" size="sm" />
+  </span>
+</Preview>
+
+## With text
+
+The loader is decorative. Pair it with text.
+
+<Preview>
+  <span className="inline-flex items-center gap-2 text-muted-foreground text-sm">
+    <Loader color="gray" size="xs" />
+    Loading
+  </span>
+</Preview>
+
+## Props
+
+| Prop    | Type                                   | Default     |
+| ------- | -------------------------------------- | ----------- |
+| `size`  | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      |
+| `color` | `"primary" \| "gray" \| "white"`       | `"primary"` |
+
+All other props go to the `<span>`.

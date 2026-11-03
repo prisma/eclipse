@@ -7,7 +7,7 @@ const renderNode = (node: Node, key: string) => {
   if (node.type === "separator") {
     return (
       <li
-        className="mt-4 mb-1 px-2 font-medium text-muted-foreground text-xs uppercase tracking-wider first:mt-0"
+        className="mt-4 mb-1 px-2 font-medium text-muted-foreground text-xs uppercase first:mt-0"
         key={key}
       >
         {node.name}

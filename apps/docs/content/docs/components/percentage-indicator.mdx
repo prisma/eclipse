@@ -1,0 +1,34 @@
+---
+title: Percentage Indicator
+description: A small badge that shows a change as a percentage, green for growth and red for decline.
+---
+
+import { PercentageIndicator } from "eclipse/components/ui/percentage-indicator";
+
+<Install item="percentage-indicator" />
+
+## Direction
+
+<Preview>
+  <PercentageIndicator percentageChange={12.4} />
+  <PercentageIndicator percentageChange={0} />
+  <PercentageIndicator percentageChange={-3.1} />
+</Preview>
+
+## With a tooltip
+
+<Preview>
+  <PercentageIndicator
+    percentageChange={8.2}
+    tooltip="Compared with the previous 30 days"
+  />
+</Preview>
+
+## Props
+
+| Prop               | Type                          | Default |
+| ------------------ | ----------------------------- | ------- |
+| `percentageChange` | `number \| null \| undefined` | -       |
+| `tooltip`          | `string`                      | -       |
+
+Renders nothing when `percentageChange` is `null` or `undefined`. The tooltip uses [Tooltip](/docs/components/tooltip).

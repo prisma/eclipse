@@ -1,0 +1,56 @@
+---
+title: Confirmation Dialog
+description: A dialog that asks for confirmation before an action, with cancel and action buttons built in.
+---
+
+import {
+  ConfirmationDialogDefaultExample,
+  ConfirmationDialogDestructiveExample,
+  ConfirmationDialogFormExample,
+} from "@/components/examples/dialog-confirmation-example";
+
+<Install item="dialog-confirmation" />
+
+`ConfirmationDialog` is a controlled [Dialog](/docs/components/dialog). Pass `opened` and `onClose`, and either `onAction` or `formId`.
+
+## Dangerous actions
+
+A dangerous action needs two confirmations: the dialog, then typing the resource name. Keep the action disabled with `actionDisabled` until the name matches. `actionVariant="destructive"` colors the action and tints the dialog border.
+
+<Preview>
+  <ConfirmationDialogDestructiveExample />
+</Preview>
+
+## Default
+
+<Preview>
+  <ConfirmationDialogDefaultExample />
+</Preview>
+
+## Submitting a form
+
+With `formId`, the action button submits the form with that id, which goes in `children`. `hideCancel` removes the cancel button and `size="lg"` widens the dialog.
+
+<Preview>
+  <ConfirmationDialogFormExample />
+</Preview>
+
+## Props
+
+| Prop             | Type                         | Default     |
+| ---------------- | ---------------------------- | ----------- |
+| `opened`         | `boolean`                    | -           |
+| `onClose`        | `() => void`                 | -           |
+| `title`          | `ReactNode`                  | -           |
+| `description`    | `ReactNode`                  | -           |
+| `actionText`     | `ReactNode`                  | -           |
+| `onAction`       | `() => void`                 | -           |
+| `formId`         | `string`                     | -           |
+| `actionVariant`  | `"default" \| "destructive"` | `"default"` |
+| `actionDisabled` | `boolean`                    | `false`     |
+| `isLoading`      | `boolean`                    | `false`     |
+| `cancelText`     | `ReactNode`                  | `"Cancel"`  |
+| `hideCancel`     | `boolean`                    | `false`     |
+| `size`           | `"md" \| "lg"`               | `"md"`      |
+
+Pass either `onAction` or `formId`, not both. Built on [Base UI Dialog](https://base-ui.com/react/components/dialog).

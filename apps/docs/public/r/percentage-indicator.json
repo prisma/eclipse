@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "percentage-indicator",
+  "title": "Percentage Indicator",
+  "description": "A small badge that shows a change as a percentage, green for growth and red for decline.",
+  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "@eclipse/base",
+    "@eclipse/utils",
+    "@eclipse/tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/percentage-indicator.tsx",
+      "content": "import { TrendingDown, TrendingUp } from \"lucide-react\";\n\nimport { Tooltip } from \"@/components/ui/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface PercentageIndicatorProps {\n  percentageChange: number | null | undefined;\n  /** Explains what the change compares; shown on hover. */\n  tooltip?: string;\n}\n\n/** Trend badge: green and up for growth, red and down for decline. */\nexport function PercentageIndicator({\n  percentageChange,\n  tooltip,\n}: PercentageIndicatorProps) {\n  if (percentageChange === null || percentageChange === undefined) {\n    return null;\n  }\n\n  const isPositive = percentageChange >= 0;\n  const Icon = isPositive ? TrendingUp : TrendingDown;\n  const indicator = (\n    <span\n      className={cn(\n        \"inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 font-medium text-xs\",\n        isPositive\n          ? \"bg-success/10 text-success\"\n          : \"bg-destructive/10 text-destructive\",\n        tooltip && \"cursor-help\"\n      )}\n      data-slot=\"percentage-indicator\"\n    >\n      <Icon aria-hidden className=\"size-3\" />\n      {Math.abs(percentageChange).toFixed(1)}%\n    </span>\n  );\n\n  if (tooltip) {\n    return (\n      <Tooltip label={tooltip} multiline>\n        {indicator}\n      </Tooltip>\n    );\n  }\n\n  return indicator;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/percentage-indicator.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

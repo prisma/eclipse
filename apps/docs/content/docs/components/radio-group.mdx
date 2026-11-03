@@ -1,0 +1,79 @@
+---
+title: Radio Group
+description: Picks exactly one option from a short list.
+---
+
+import { RadioGroup, RadioGroupItem } from "eclipse/components/ui/radio-group";
+
+<Install item="radio-group" />
+
+## Default
+
+Wrap each item in a `<label>` to give it an accessible name.
+
+<Preview>
+  <RadioGroup aria-label="Region" defaultValue="eu">
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem value="eu" />
+      Europe
+    </label>
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem value="us" />
+      United States
+    </label>
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem value="ap" />
+      Asia Pacific
+    </label>
+  </RadioGroup>
+</Preview>
+
+## States
+
+<Preview>
+  <RadioGroup aria-label="Plan" defaultValue="monthly">
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem value="monthly" />
+      Monthly
+    </label>
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem disabled value="yearly" />
+      Yearly (disabled item)
+    </label>
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem aria-invalid value="custom" />
+      Custom (invalid item)
+    </label>
+  </RadioGroup>
+  <RadioGroup aria-label="Size" defaultValue="small" disabled>
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem value="small" />
+      Small
+    </label>
+    <label className="flex items-center gap-2 text-sm">
+      <RadioGroupItem value="large" />
+      Large (disabled group)
+    </label>
+  </RadioGroup>
+</Preview>
+
+## Props
+
+### RadioGroup
+
+| Prop            | Type                       | Default |
+| --------------- | -------------------------- | ------- |
+| `value`         | `unknown`                  | -       |
+| `defaultValue`  | `unknown`                  | -       |
+| `onValueChange` | `(value: unknown) => void` | -       |
+| `disabled`      | `boolean`                  | `false` |
+| `name`          | `string`                   | -       |
+
+### RadioGroupItem
+
+| Prop       | Type      | Default |
+| ---------- | --------- | ------- |
+| `value`    | `unknown` | -       |
+| `disabled` | `boolean` | -       |
+
+All other props go to [Base UI Radio Group](https://base-ui.com/react/components/radio-group) and [Radio](https://base-ui.com/react/components/radio).

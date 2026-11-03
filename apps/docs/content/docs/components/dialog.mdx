@@ -1,0 +1,172 @@
+---
+title: Dialog
+description: A modal window over the page for a focused task or a confirmation.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogConfirmField,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "eclipse/components/ui/dialog";
+import { DialogControlledExample } from "@/components/examples/dialog-example";
+
+<Install item="dialog" />
+
+## Default
+
+`DialogContent` centers the popup and adds the backdrop and a close button. `DialogBody` gives it the standard surface: title, description, scrolling content and footer.
+
+<Preview>
+  <Dialog>
+    <DialogTrigger render={<Button variant="outline" />}>
+      Open dialog
+    </DialogTrigger>
+    <DialogContent>
+      <DialogBody
+        description="Changes apply to every environment."
+        footer={
+          <>
+            <DialogClose render={<Button variant="ghost" />}>
+              Cancel
+            </DialogClose>
+            <DialogClose render={<Button />}>Save</DialogClose>
+          </>
+        }
+        title="Project settings"
+      >
+        <p className="text-muted-foreground text-sm">
+          The content area scrolls when it is taller than the window.
+        </p>
+      </DialogBody>
+    </DialogContent>
+  </Dialog>
+</Preview>
+
+## Sizes
+
+`size="default"` is 460px wide and `size="large"` is 500px. Both shrink to fit narrow windows.
+
+<Preview>
+  <Dialog>
+    <DialogTrigger render={<Button variant="outline" />}>Default</DialogTrigger>
+    <DialogContent>
+      <DialogBody title="Default size">
+        <p className="text-muted-foreground text-sm">460px wide.</p>
+      </DialogBody>
+    </DialogContent>
+  </Dialog>
+  <Dialog>
+    <DialogTrigger render={<Button variant="outline" />}>Large</DialogTrigger>
+    <DialogContent>
+      <DialogBody size="large" title="Large size">
+        <p className="text-muted-foreground text-sm">500px wide.</p>
+      </DialogBody>
+    </DialogContent>
+  </Dialog>
+</Preview>
+
+## Destructive confirmation
+
+`tone="destructive"` tints the border. `DialogConfirmField` asks the person to type a value before a risky action.
+
+<Preview>
+  <Dialog>
+    <DialogTrigger render={<Button variant="destructive" />}>
+      Delete project
+    </DialogTrigger>
+    <DialogContent showCloseButton={false}>
+      <DialogBody
+        description="This removes the project and all of its data. You cannot undo it."
+        footer={
+          <>
+            <DialogClose render={<Button variant="ghost" />}>
+              Cancel
+            </DialogClose>
+            <DialogClose render={<Button variant="destructive" />}>
+              Delete
+            </DialogClose>
+          </>
+        }
+        title="Delete project"
+        tone="destructive"
+      >
+        <DialogConfirmField expectedValue="my-project" label="Project name" />
+      </DialogBody>
+    </DialogContent>
+  </Dialog>
+</Preview>
+
+## Controlled
+
+Control `open` with `onOpenChange`. `disablePointerDismissal` keeps the dialog open when the person clicks outside. `onClose` on `DialogBody` adds a close button to its header.
+
+<Preview>
+  <DialogControlledExample />
+</Preview>
+
+## Composition
+
+Build a custom surface from `DialogHeader`, `DialogTitle`, `DialogDescription` and `DialogFooter`.
+
+<Preview>
+  <Dialog>
+    <DialogTrigger render={<Button variant="outline" />}>
+      Custom surface
+    </DialogTrigger>
+    <DialogContent className="w-[calc(100vw-2rem)] max-w-96 rounded-lg border border-border bg-popover text-popover-foreground shadow-lg">
+      <DialogHeader>
+        <div className="flex flex-col gap-2">
+          <DialogTitle>Keyboard shortcuts</DialogTitle>
+          <DialogDescription>
+            Press ? anywhere to open this list.
+          </DialogDescription>
+        </div>
+      </DialogHeader>
+      <DialogFooter>
+        <DialogClose render={<Button />}>Got it</DialogClose>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+</Preview>
+
+## Props
+
+### DialogContent
+
+| Prop               | Type                        | Default |
+| ------------------ | --------------------------- | ------- |
+| `showCloseButton`  | `boolean`                   | `true`  |
+| `overlayClassName` | `string`                    | -       |
+| `portalContainer`  | `HTMLElement \| ShadowRoot` | `body`  |
+
+Other props go to Base UI `Dialog.Popup`.
+
+### DialogBody
+
+| Prop                   | Type                         | Default     |
+| ---------------------- | ---------------------------- | ----------- |
+| `title`                | `ReactNode`                  | -           |
+| `description`          | `ReactNode`                  | -           |
+| `footer`               | `ReactNode`                  | -           |
+| `onClose`              | `() => void`                 | -           |
+| `closeButtonClassName` | `string`                     | -           |
+| `size`                 | `"default" \| "large"`       | `"default"` |
+| `tone`                 | `"default" \| "destructive"` | `"default"` |
+
+### DialogConfirmField
+
+| Prop            | Type        | Default |
+| --------------- | ----------- | ------- |
+| `label`         | `ReactNode` | -       |
+| `expectedValue` | `string`    | -       |
+| `helperText`    | `ReactNode` | -       |
+
+Other props go to the input.

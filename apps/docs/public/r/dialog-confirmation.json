@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-confirmation",
+  "title": "Confirmation Dialog",
+  "description": "A dialog that asks for confirmation before an action, with cancel and action buttons built in.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@eclipse/base",
+    "@eclipse/utils",
+    "@eclipse/button",
+    "@eclipse/dialog"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/dialog-confirmation.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { Dialog, DialogBody, DialogContent } from \"@/components/ui/dialog\";\nimport { cn } from \"@/lib/utils\";\n\nexport type ConfirmationDialogProps = {\n  actionVariant?: \"default\" | \"destructive\";\n  /** Keep the action disabled until the person has confirmed, for example by typing the resource name. */\n  actionDisabled?: boolean;\n  actionText: ReactNode;\n  cancelText?: ReactNode;\n  children: ReactNode;\n  hideCancel?: boolean;\n  isLoading?: boolean;\n  onClose: () => void;\n  opened: boolean;\n  title: ReactNode;\n  description?: ReactNode;\n  size?: \"md\" | \"lg\";\n} & (\n  | {\n      /** The action button submits this form, which should be in `children`. */\n      formId: string;\n      onAction?: never;\n    }\n  | {\n      formId?: never;\n      onAction: () => void;\n    }\n);\n\n/** A dialog that asks the person to confirm an action, with cancel and action buttons. */\nexport function ConfirmationDialog({\n  actionVariant = \"default\",\n  actionDisabled,\n  actionText,\n  cancelText = \"Cancel\",\n  children,\n  hideCancel = false,\n  formId,\n  isLoading = false,\n  onAction,\n  onClose,\n  opened,\n  title,\n  description,\n  size = \"md\",\n}: ConfirmationDialogProps) {\n  return (\n    <Dialog\n      onOpenChange={(open) => {\n        if (!open) {\n          onClose();\n        }\n      }}\n      open={opened}\n    >\n      <DialogContent showCloseButton={false}>\n        <DialogBody\n          description={description}\n          footer={\n            <div\n              className={cn(\n                \"flex w-full gap-2\",\n                hideCancel ? \"justify-end\" : \"justify-between\"\n              )}\n            >\n              {hideCancel ? null : (\n                <Button onClick={onClose} type=\"button\" variant=\"ghost\">\n                  {cancelText}\n                </Button>\n              )}\n              <Button\n                disabled={actionDisabled}\n                loading={isLoading}\n                type=\"submit\"\n                variant={actionVariant}\n                {...(formId ? { form: formId } : { onClick: onAction })}\n              >\n                {actionText}\n              </Button>\n            </div>\n          }\n          size={size === \"lg\" ? \"large\" : \"default\"}\n          title={title}\n          tone={actionVariant === \"destructive\" ? \"destructive\" : \"default\"}\n        >\n          {children}\n        </DialogBody>\n      </DialogContent>\n    </Dialog>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/dialog-confirmation.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

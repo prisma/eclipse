@@ -36,6 +36,13 @@ for (const file of componentFiles) {
 }
 
 for (const item of sourceRegistry.items ?? []) {
+  for (const dep of item.registryDependencies ?? []) {
+    if (!dep.startsWith("@eclipse/")) {
+      fail(
+        `Registry item '${item.name}' depends on '${dep}'. Use '@eclipse/${dep}': the shadcn CLI resolves bare names against shadcn's own registry.`
+      );
+    }
+  }
   for (const file of item.files ?? []) {
     const fullPath = join(PKG_DIR, file.path);
     if (!existsSync(fullPath)) {

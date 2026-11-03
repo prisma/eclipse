@@ -6,7 +6,7 @@ import { DocsSidebar } from "@/components/docs-sidebar";
 const DocsLayout = ({ children }: { children: ReactNode }) => (
   <div className="flex min-h-full flex-col">
     <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-border border-b bg-background px-6">
-      <Link className="text-sm font-medium tracking-tight" href="/">
+      <Link className="text-sm font-medium" href="/">
         eclipse
       </Link>
       <nav className="flex items-center gap-4 text-muted-foreground text-sm">

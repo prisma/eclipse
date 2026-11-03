@@ -1,0 +1,54 @@
+---
+title: Area Chart
+description: A card with a smoothed area chart over time, a toggleable legend and limit lines.
+---
+
+import {
+  AreaChartEmptyExample,
+  AreaChartExample,
+  AreaChartGroupedExample,
+} from "@/components/examples/area-chart-example";
+
+<Install item="area-chart" />
+
+## Default
+
+Click a legend entry to show only that series; click it again to show all. `limit.included` draws a muted reference line, `limit.hardLimit` a destructive one.
+
+<Preview>
+  <AreaChartExample />
+</Preview>
+
+## Grouped legend
+
+Groups toggle several series at once. Hovering a group previews it.
+
+<Preview>
+  <AreaChartGroupedExample />
+</Preview>
+
+## Empty
+
+Without a `value`, the card shows an empty state. Change its copy with `emptyState`.
+
+<Preview>
+  <AreaChartEmptyExample />
+</Preview>
+
+## Props
+
+| Prop                      | Type                                                  | Default          |
+| ------------------------- | ----------------------------------------------------- | ---------------- |
+| `name`                    | `string`                                              | -                |
+| `data`                    | `Record<string, string \| number \| null>[]`          | -                |
+| `series`                  | `{ name: string; label?: string; color?: string }[]`  | -                |
+| `value`                   | `number`                                              | -                |
+| `limit`                   | `{ included?: number; hardLimit?: number }`           | -                |
+| `groupedLegend`           | `{ enabled: boolean; groups: { id; label; keys }[] }` | -                |
+| `percentageChange`        | `number`                                              | -                |
+| `percentageChangeTooltip` | `string`                                              | -                |
+| `formatValue`             | `(value: number) => string`                           | `toLocaleString` |
+| `emptyState`              | `{ title: string; description: string }`              | -                |
+| `height`                  | `number`                                              | `385`            |
+
+Each row of `data` needs a `timestamp` (ISO string or epoch milliseconds) and one numeric field per series `name`. Gaps repeat the last known value.

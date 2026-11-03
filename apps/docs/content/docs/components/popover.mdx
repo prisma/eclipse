@@ -1,0 +1,96 @@
+---
+title: Popover
+description: A floating panel anchored to its trigger, for extra details or a small form.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "eclipse/components/ui/popover";
+
+<Install item="popover" />
+
+## Default
+
+<Preview>
+  <Popover>
+    <PopoverTrigger render={<Button variant="outline" />}>
+      Open popover
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverHeader>
+        <PopoverTitle>Dimensions</PopoverTitle>
+        <PopoverDescription>Set the size of the layer.</PopoverDescription>
+      </PopoverHeader>
+    </PopoverContent>
+  </Popover>
+</Preview>
+
+## Side and alignment
+
+<Preview>
+  <Popover>
+    <PopoverTrigger render={<Button variant="outline" />}>Top</PopoverTrigger>
+    <PopoverContent className="w-48" side="top">
+      <PopoverDescription>Opens above the trigger.</PopoverDescription>
+    </PopoverContent>
+  </Popover>
+  <Popover>
+    <PopoverTrigger render={<Button variant="outline" />}>Right</PopoverTrigger>
+    <PopoverContent className="w-48" side="right">
+      <PopoverDescription>Opens to the right.</PopoverDescription>
+    </PopoverContent>
+  </Popover>
+  <Popover>
+    <PopoverTrigger render={<Button variant="outline" />}>
+      Bottom start
+    </PopoverTrigger>
+    <PopoverContent align="start" className="w-48">
+      <PopoverDescription>Aligned to the start edge.</PopoverDescription>
+    </PopoverContent>
+  </Popover>
+  <Popover>
+    <PopoverTrigger render={<Button variant="outline" />}>
+      Bottom end
+    </PopoverTrigger>
+    <PopoverContent align="end" className="w-48">
+      <PopoverDescription>Aligned to the end edge.</PopoverDescription>
+    </PopoverContent>
+  </Popover>
+</Preview>
+
+## Open on hover
+
+Use `openOnHover` on the trigger for an infotip that touch and screen reader users can still open.
+
+<Preview>
+  <Popover>
+    <PopoverTrigger openOnHover render={<Button variant="ghost" />}>
+      What is this?
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverDescription>
+        Hover or press the trigger to read more.
+      </PopoverDescription>
+    </PopoverContent>
+  </Popover>
+</Preview>
+
+## Props
+
+### PopoverContent
+
+| Prop          | Type                                               | Default    |
+| ------------- | -------------------------------------------------- | ---------- |
+| `side`        | `"top" \| "right" \| "bottom" \| "left"`           | `"bottom"` |
+| `align`       | `"start" \| "center" \| "end"`                     | `"center"` |
+| `sideOffset`  | `number`                                           | `4`        |
+| `alignOffset` | `number`                                           | `0`        |
+| `anchor`      | `Element \| RefObject<Element> \| (() => Element)` | trigger    |
+
+Other props go to Base UI `Popover.Popup`. `Popover` and `PopoverTrigger` take the [Base UI Popover](https://base-ui.com/react/components/popover) props.

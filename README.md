@@ -1,6 +1,13 @@
-# eclipse-design-system
+# Eclipse
 
-The monorepo that houses **Eclipse**, Prisma's design system, alongside the docs site that documents and serves it as a shadcn registry.
+Eclipse is Prisma's design system: design tokens, React components built on [Base UI](https://base-ui.com) and Tailwind CSS, and the rules for using them. Apps install components with the shadcn CLI and own the installed source.
+
+```bash
+# components.json: "registries": { "@eclipse": "https://eclipse.prisma.build/r/{name}.json" }
+npx shadcn@latest add @eclipse/base @eclipse/button
+```
+
+This repository holds the components, the docs site, and the registry the docs site serves.
 
 ## Directory layout
 
@@ -9,7 +16,7 @@ The monorepo that houses **Eclipse**, Prisma's design system, alongside the docs
 ├── apps/
 │   └── docs/             # Next.js docs site (Fumadocs Core, no UI preset)
 ├── packages/
-│   └── eclipse/          # Eclipse design system (shadcn + Base UI, lyra preset)
+│   └── eclipse/          # Eclipse design system (Base UI + Tailwind)
 ├── scripts/              # Repo-wide tooling (registry checks, etc.)
 ├── .agents/skills/       # Project-scoped agent skills
 ├── .claude/skills/       # Symlinks into .agents/skills/ (Claude discovery)
@@ -52,7 +59,8 @@ pnpm fix                             # auto-fix lint + format
 
 ### Eclipse design system
 
-- **`@base-ui/react`** primitives (not Radix), `lyra` preset, Phosphor icons.
+- **`@base-ui/react`** primitives and **Lucide** icons.
+- **Tokens, fonts and base styles** live in `packages/eclipse/src/styles/eclipse.css` and ship as the `base` registry item.
 - **shadcn CLI** for adding new components: `pnpm --filter eclipse shadcn add <component>`.
 - **shadcn registry**: components are published as a registry from `packages/eclipse/registry.json`, built into `apps/docs/public/r/*.json`. External consumers install via `npx shadcn@latest add <url>/r/<name>.json`.
 
@@ -60,7 +68,7 @@ pnpm fix                             # auto-fix lint + format
 
 - **Fumadocs Core** (no Fumadocs UI preset themes) — the layout, sidebar, and MDX renderer are built from scratch using Eclipse components.
 - Routes: `/` (home), `/docs` (docs index), `/docs/[[...slug]]` (any MDX file under `apps/docs/content/docs/`).
-- Theme tokens come from `eclipse/styles.css`, imported in `apps/docs/app/globals.css`.
+- Theme tokens come from `eclipse/styles.css`, imported in `apps/docs/app/globals.css`. Each example renders in the light and the dark theme.
 
 ## Agent skills
 
@@ -83,6 +91,10 @@ The `base-ui` skill chains into `eclipse-registry` — when adding a component, 
 
 GitHub rulesets enforce these checks plus PR review on `main`. Repo admins can bypass for emergencies via the merge-box "Merge without waiting for requirements to be met" option.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
-Internal — Prisma.
+[Apache License 2.0](LICENSE).

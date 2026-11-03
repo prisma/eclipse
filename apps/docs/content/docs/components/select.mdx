@@ -1,0 +1,148 @@
+---
+title: Select
+description: Picks one value from a list of options.
+---
+
+import { Select } from "eclipse/components/ui/select";
+import { Calendar, Filter } from "lucide-react";
+import {
+  SelectControlledExample,
+  SelectRenderOptionExample,
+} from "@/components/examples/select-example";
+
+export const periods = [
+  { value: "current", label: "Current month" },
+  { value: "last", label: "Last month" },
+  { value: "", label: "All time" },
+];
+
+<Install item="select" />
+
+## States
+
+<Preview>
+  <Select
+    aria-label="Period"
+    data={periods}
+    defaultValue="current"
+    width={200}
+  />
+  <Select
+    aria-label="Period"
+    data={periods}
+    placeholder="Pick a period"
+    width={200}
+  />
+  <Select
+    aria-label="Period"
+    data={periods}
+    defaultValue="current"
+    disabled
+    width={200}
+  />
+  <Select
+    aria-label="Period"
+    data={periods}
+    error="This field is required"
+    placeholder="Pick a period"
+    width={200}
+  />
+</Preview>
+
+## Label and description
+
+<Preview>
+  <Select
+    data={[
+      { value: "us-east-1", label: "US East (N. Virginia)" },
+      { value: "eu-central-1", label: "EU Central (Frankfurt)" },
+      {
+        value: "ap-southeast-1",
+        label: "AP Southeast (Singapore)",
+        disabled: true,
+      },
+    ]}
+    defaultValue="us-east-1"
+    description="Choose the region closest to your users."
+    label="Region"
+    required
+    width={280}
+  />
+</Preview>
+
+## Left section
+
+<Preview>
+  <Select
+    aria-label="Period"
+    data={periods}
+    defaultValue="current"
+    leftSection={<Filter aria-hidden className="size-3.5" />}
+    width={200}
+  />
+  <Select
+    aria-label="Period"
+    data={periods}
+    defaultValue="last"
+    leftSection={<Calendar aria-hidden className="size-3.5" />}
+    width={200}
+  />
+</Preview>
+
+## Searchable
+
+`searchable` adds a text field that filters the options by label. For long lists or free text, use a combobox instead.
+
+<Preview>
+  <Select
+    data={[
+      { value: "react", label: "React" },
+      { value: "vue", label: "Vue" },
+      { value: "svelte", label: "Svelte" },
+      { value: "solid", label: "Solid" },
+    ]}
+    label="Framework"
+    placeholder="Select a framework"
+    searchable
+    width={260}
+  />
+</Preview>
+
+## Custom option rendering
+
+`renderOption` decorates each row in the list. The trigger still shows the plain label.
+
+<Preview>
+  <SelectRenderOptionExample />
+</Preview>
+
+## Controlled
+
+Pass `value` and `onChange`. `null` means no value; an empty string is a normal value, like "All time" above.
+
+<Preview>
+  <SelectControlledExample />
+</Preview>
+
+## Props
+
+| Prop           | Type                                                      | Default |
+| -------------- | --------------------------------------------------------- | ------- |
+| `data`         | `{ value: string; label?: string; disabled?: boolean }[]` | -       |
+| `value`        | `string \| null`                                          | -       |
+| `defaultValue` | `string \| null`                                          | -       |
+| `onChange`     | `(value: string \| null) => void`                         | -       |
+| `label`        | `ReactNode`                                               | -       |
+| `description`  | `ReactNode`                                               | -       |
+| `error`        | `ReactNode`                                               | -       |
+| `placeholder`  | `string`                                                  | -       |
+| `required`     | `boolean`                                                 | `false` |
+| `disabled`     | `boolean`                                                 | `false` |
+| `searchable`   | `boolean`                                                 | `false` |
+| `leftSection`  | `ReactNode`                                               | -       |
+| `width`        | `number`                                                  | -       |
+| `renderOption` | `({ option, checked }) => ReactNode`                      | -       |
+| `name`, `id`   | `string`                                                  | -       |
+| `ref`          | `Ref<HTMLButtonElement>`                                  | -       |
+
+Built on [Base UI Select](https://base-ui.com/react/components/select).

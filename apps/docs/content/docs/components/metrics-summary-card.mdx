@@ -1,0 +1,94 @@
+---
+title: Metrics Summary Card
+description: A total with a distribution bar and a list of its largest parts.
+---
+
+import {
+  MetricsSummaryCard,
+  MetricsSummaryCardError,
+  MetricsSummaryCardLoading,
+} from "eclipse/components/ui/metrics-summary-card";
+
+<Install item="metrics-summary-card" />
+
+## Default
+
+Hover a segment of the bar to see its name.
+
+<Preview>
+  <div className="w-80">
+    <MetricsSummaryCard
+      data={{
+        limit: { included: 500_000 },
+        percentageChange: {
+          comparisonDescription: "Compared with the previous 30 days",
+          value: 6.8,
+        },
+        topGroupings: [
+          {
+            label: { color: "var(--chart-1)", displayName: "api", id: "api" },
+            percentage: 52,
+            value: 214_300,
+          },
+          {
+            label: { color: "var(--chart-2)", displayName: "web", id: "web" },
+            percentage: 31,
+            value: 127_900,
+          },
+          {
+            label: {
+              color: "var(--chart-3)",
+              displayName: "worker",
+              id: "worker",
+            },
+            percentage: 12,
+            value: 49_500,
+          },
+          {
+            label: {
+              color: "var(--chart-5)",
+              displayName: "other",
+              id: "other",
+            },
+            percentage: 5,
+            value: 20_600,
+          },
+        ],
+        total: 412_300,
+      }}
+      title="Requests by service"
+    />
+  </div>
+</Preview>
+
+## States
+
+<Preview>
+  <div className="w-72">
+    <MetricsSummaryCardLoading height={120} title="Requests by service" />
+  </div>
+  <div className="w-72">
+    <MetricsSummaryCardError title="Requests by service" />
+  </div>
+</Preview>
+
+## Props
+
+`MetricsSummaryCard`:
+
+| Prop          | Type                        | Default          |
+| ------------- | --------------------------- | ---------------- |
+| `title`       | `string`                    | -                |
+| `data`        | `MetricsSummaryData`        | -                |
+| `formatValue` | `(value: number) => string` | `toLocaleString` |
+
+`MetricsSummaryData`:
+
+| Field              | Type                                                                         |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `total`            | `number`                                                                     |
+| `limit`            | `{ included?: number; hardLimit?: number }`                                  |
+| `percentageChange` | `{ value: number; comparisonDescription: string }`                           |
+| `topGroupings`     | `{ label: { id; displayName; color }; value: number; percentage: number }[]` |
+
+`MetricsSummaryCardLoading` takes `title` and `height` (default `280`). `MetricsSummaryCardError` takes `title`.

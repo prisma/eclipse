@@ -1,0 +1,97 @@
+---
+title: Tooltip
+description: A short label that appears when the pointer rests on or focus reaches an element.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import { Tooltip } from "eclipse/components/ui/tooltip";
+import { Info } from "lucide-react";
+
+<Install item="tooltip" />
+
+## Default
+
+<Preview>
+  <Tooltip label="Copy to clipboard">
+    <Button variant="outline">Hover me</Button>
+  </Tooltip>
+</Preview>
+
+## Positions
+
+`position` is a side, optionally followed by `-start` or `-end`.
+
+<Preview>
+  <Tooltip label="top" position="top">
+    <Button variant="outline">top</Button>
+  </Tooltip>
+  <Tooltip label="right" position="right">
+    <Button variant="outline">right</Button>
+  </Tooltip>
+  <Tooltip label="bottom" position="bottom">
+    <Button variant="outline">bottom</Button>
+  </Tooltip>
+  <Tooltip label="left" position="left">
+    <Button variant="outline">left</Button>
+  </Tooltip>
+  <Tooltip label="top-start" position="top-start">
+    <Button variant="outline">top-start</Button>
+  </Tooltip>
+  <Tooltip label="bottom-end" position="bottom-end">
+    <Button variant="outline">bottom-end</Button>
+  </Tooltip>
+</Preview>
+
+## Multiline
+
+<Preview>
+  <Tooltip
+    label="Requests per second, averaged over the selected time range and rounded to the nearest whole number."
+    maw={260}
+    multiline
+  >
+    <Info
+      aria-label="About this metric"
+      className="size-4 text-muted-foreground"
+    />
+  </Tooltip>
+</Preview>
+
+## Trigger element
+
+By default the tooltip wraps `children` in an inline span. With `wrapTrigger={false}` it passes the trigger props to the child, which must accept a ref and props.
+
+<Preview>
+  <Tooltip label="Passed straight to the button" wrapTrigger={false}>
+    <Button variant="outline">No wrapper</Button>
+  </Tooltip>
+</Preview>
+
+## Disabled
+
+With `disabled` or no `label`, the tooltip renders only its children.
+
+<Preview>
+  <Tooltip disabled label="Never shown">
+    <Button variant="outline">No tooltip</Button>
+  </Tooltip>
+</Preview>
+
+## Props
+
+| Prop           | Type                                                          | Default |
+| -------------- | ------------------------------------------------------------- | ------- |
+| `label`        | `ReactNode`                                                   | -       |
+| `position`     | `"top" \| "right" \| "bottom" \| "left"` plus `-start`/`-end` | `"top"` |
+| `offset`       | `number`                                                      | `5`     |
+| `openDelay`    | `number`                                                      | `300`   |
+| `maw`          | `number \| string`                                            | -       |
+| `multiline`    | `boolean`                                                     | `false` |
+| `wrapTrigger`  | `boolean`                                                     | `true`  |
+| `disabled`     | `boolean`                                                     | `false` |
+| `open`         | `boolean`                                                     | -       |
+| `defaultOpen`  | `boolean`                                                     | -       |
+| `onOpenChange` | `(open: boolean) => void`                                     | -       |
+| `className`    | `string`                                                      | -       |
+
+Built on [Base UI Tooltip](https://base-ui.com/react/components/tooltip). Tooltips do not open on touch; put essential information in the page or a popover.

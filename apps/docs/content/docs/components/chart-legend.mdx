@@ -1,0 +1,29 @@
+---
+title: Chart Legend
+description: A row of colored dots and labels that names the series of a chart.
+---
+
+import { ChartLegend } from "eclipse/components/ui/chart-legend";
+
+<Install item="chart-legend" />
+
+## Default
+
+<Preview>
+  <ChartLegend
+    items={[
+      { color: "var(--chart-1)", label: "Reads" },
+      { color: "var(--chart-2)", label: "Writes" },
+      { color: "var(--chart-3)", label: "Cached" },
+      { color: "var(--chart-4)", label: "Errors" },
+    ]}
+  />
+</Preview>
+
+## Props
+
+| Prop    | Type                                                    | Default |
+| ------- | ------------------------------------------------------- | ------- |
+| `items` | `{ label: string; color?: string; dataKey?: string }[]` | -       |
+
+Renders nothing when `items` is empty.

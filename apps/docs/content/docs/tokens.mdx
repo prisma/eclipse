@@ -1,0 +1,57 @@
+---
+title: Tokens
+description: The CSS variables every Eclipse component is styled with.
+---
+
+Tokens are CSS variables in `styles/eclipse.css`. Each one has a Tailwind utility: `--muted-foreground` is `text-muted-foreground`, `bg-muted-foreground` and so on. Eclipse removes Tailwind's default color palette, type scale, radii and shadows, so these tokens are the only values utilities can use.
+
+## Colors
+
+<ColorTokens />
+
+Use opacity for tints: `bg-destructive/10` for an error background, `bg-primary/10` for a success background.
+
+## Type
+
+The font is DM Sans for text and DM Mono for code. Each size sets its line height.
+
+| Utility     | Size    | Line height |
+| ----------- | ------- | ----------- |
+| `text-2xs`  | 11.66px | 16px        |
+| `text-xs`   | 12px    | 16px        |
+| `text-sm`   | 14px    | 20px        |
+| `text-base` | 16px    | 24px        |
+| `text-lg`   | 18px    | 28px        |
+| `text-xl`   | 20px    | 28px        |
+| `text-2xl`  | 24px    | 32px        |
+| `text-3xl`  | 30px    | 36px        |
+
+Weights are `font-normal` (400), `font-medium` (500), `font-semibold` (600) and `font-bold` (700). `tracking-loose` is for small uppercase labels. `font-feature-sans` turns on DM Sans's alternate glyphs.
+
+## Radius
+
+| Utility        | Value |
+| -------------- | ----- |
+| `rounded-sm`   | 3px   |
+| `rounded-md`   | 6px   |
+| `rounded-lg`   | 12px  |
+| `rounded-full` | 999px |
+
+## Shadows
+
+| Utility           | Use                                                                         |
+| ----------------- | --------------------------------------------------------------------------- |
+| `shadow-hairline` | A half-pixel edge for cards, sharper than a border on high-density screens. |
+| `shadow-sm`       | Slight lift.                                                                |
+| `shadow-md`       | Menus and popovers.                                                         |
+| `shadow-lg`       | Dialogs.                                                                    |
+
+Dark mode uses deeper shadows, and shows elevation mostly by surface color: `canvas`, then `background`, then `card`, then `popover`.
+
+## Spacing
+
+Spacing uses Tailwind's 4px scale: `p-2` is 8px, `gap-3` is 12px, `h-8` is 32px.
+
+## Adding a token
+
+A missing token is a design-system change. Add it to `eclipse.css` in both themes, with a real use case, in its own pull request.

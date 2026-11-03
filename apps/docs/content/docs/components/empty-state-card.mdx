@@ -1,0 +1,61 @@
+---
+title: Empty State Card
+description: A dashed placeholder for a section that has nothing to show yet.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import { EmptyStateCard } from "eclipse/components/ui/empty-state-card";
+import { FolderPlus, Inbox } from "lucide-react";
+
+<Install item="empty-state-card" />
+
+## Default
+
+<Preview>
+  <EmptyStateCard
+    className="w-full"
+    description="Projects you create appear here."
+    icon={<FolderPlus aria-hidden className="size-5" />}
+    title="No projects yet"
+  />
+</Preview>
+
+## With an action
+
+<Preview>
+  <EmptyStateCard
+    actionButton={
+      <Button className="mt-2" size="sm">
+        Create project
+      </Button>
+    }
+    className="w-full"
+    description="Create a project to get started."
+    icon={<FolderPlus aria-hidden className="size-5" />}
+    title="No projects yet"
+  />
+</Preview>
+
+## Custom size
+
+The card pads its content generously. Set the height or padding with `className`.
+
+<Preview>
+  <EmptyStateCard
+    className="h-60 w-full p-6"
+    description="New messages appear here."
+    icon={<Inbox aria-hidden className="size-5" />}
+    title="Inbox is empty"
+  />
+</Preview>
+
+## Props
+
+| Prop           | Type        | Default |
+| -------------- | ----------- | ------- |
+| `title`        | `ReactNode` | -       |
+| `description`  | `ReactNode` | -       |
+| `icon`         | `ReactNode` | -       |
+| `actionButton` | `ReactNode` | -       |
+
+Other props go to the root `div`.

@@ -1,0 +1,45 @@
+---
+title: Progress
+description: Shows how far a task has come.
+---
+
+import { Progress } from "eclipse/components/ui/progress";
+
+<Install item="progress" />
+
+## Values
+
+<Preview>
+  <div className="flex w-64 flex-col gap-4">
+    <Progress aria-label="Not started" value={0} />
+    <Progress aria-label="Uploading" value={40} />
+    <Progress aria-label="Done" value={100} />
+  </div>
+</Preview>
+
+## Indeterminate
+
+Pass `null` when the amount of work is unknown.
+
+<Preview>
+  <Progress aria-label="Preparing" className="w-64" value={null} />
+</Preview>
+
+## Height
+
+<Preview>
+  <div className="flex w-64 flex-col gap-4">
+    <Progress aria-label="Thin" className="h-1" value={60} />
+    <Progress aria-label="Thick" className="h-3" value={60} />
+  </div>
+</Preview>
+
+## Props
+
+| Prop    | Type             | Default |
+| ------- | ---------------- | ------- |
+| `value` | `number \| null` | -       |
+| `min`   | `number`         | `0`     |
+| `max`   | `number`         | `100`   |
+
+All other props go to [Base UI Progress](https://base-ui.com/react/components/progress) `Root`.

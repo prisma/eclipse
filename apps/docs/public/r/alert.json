@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alert",
+  "description": "A tinted message box that calls out information in the page flow.",
+  "dependencies": ["class-variance-authority", "lucide-react"],
+  "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+  "files": [
+    {
+      "path": "src/components/ui/alert.tsx",
+      "content": "import { cva } from \"class-variance-authority\";\nimport { XIcon } from \"lucide-react\";\nimport type { ComponentProps, ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport type AlertVariant = \"default\" | \"destructive\" | \"success\" | \"warning\";\n\nexport const alertVariants = cva(\n  \"flex w-full items-start gap-3 rounded-md p-4 text-sm\",\n  {\n    defaultVariants: {\n      variant: \"default\",\n    },\n    variants: {\n      variant: {\n        default: \"bg-primary/10 text-primary\",\n        destructive: \"bg-destructive/10 text-destructive\",\n        success: \"bg-success/10 text-success\",\n        warning: \"bg-warning/10 text-warning\",\n      },\n    },\n  }\n);\n\ntype AlertCloseButtonProps =\n  | {\n      withCloseButton?: false;\n      onClose?: never;\n    }\n  | {\n      withCloseButton: true;\n      onClose: () => void;\n    };\n\nexport type AlertProps = Omit<ComponentProps<\"div\">, \"title\"> & {\n  variant?: AlertVariant;\n  icon?: ReactNode;\n  title?: ReactNode;\n} & AlertCloseButtonProps;\n\nexport function Alert({\n  variant = \"default\",\n  icon,\n  title,\n  withCloseButton,\n  onClose,\n  className,\n  children,\n  ...props\n}: AlertProps) {\n  return (\n    <div\n      className={cn(alertVariants({ variant }), className)}\n      data-slot=\"alert\"\n      data-variant={variant}\n      role=\"alert\"\n      {...props}\n    >\n      {icon ? (\n        <span className=\"mt-0.5 shrink-0 leading-none [&_svg]:size-4\">\n          {icon}\n        </span>\n      ) : null}\n      <div className=\"min-w-0 flex-1\">\n        {title ? <div className=\"font-medium\">{title}</div> : null}\n        {children ? (\n          <div className={cn(title && \"mt-1\", \"text-foreground\")}>\n            {children}\n          </div>\n        ) : null}\n      </div>\n      {withCloseButton ? (\n        <button\n          aria-label=\"Close\"\n          className=\"shrink-0 cursor-pointer rounded-sm p-0.5 text-inherit outline-none hover:bg-current/10 focus-visible:ring-2 focus-visible:ring-ring/50\"\n          onClick={onClose}\n          type=\"button\"\n        >\n          <XIcon aria-hidden className=\"size-4\" />\n        </button>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/alert.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

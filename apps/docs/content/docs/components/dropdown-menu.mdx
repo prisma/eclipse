@@ -1,0 +1,147 @@
+---
+title: Dropdown menu
+description: A list of actions or options that opens from a button.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "eclipse/components/ui/dropdown-menu";
+import { ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";
+
+<Install item="dropdown-menu" />
+
+## Default
+
+<Preview>
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<Button variant="outline" />}>
+      Actions <ChevronDown className="size-4" />
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="start">
+      <DropdownMenuLabel>File</DropdownMenuLabel>
+      <DropdownMenuGroup>
+        <DropdownMenuItem>
+          <Pencil className="size-4" /> Rename{" "}
+          <DropdownMenuShortcut>F2</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          <Copy className="size-4" /> Duplicate{" "}
+          <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled>Move to folder</DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem className="text-destructive data-highlighted:text-destructive">
+        <Trash2 className="size-4" /> Delete
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</Preview>
+
+## Checkbox items
+
+<Preview>
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<Button variant="outline" />}>
+      Columns
+    </DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuCheckboxItem defaultChecked>Name</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem defaultChecked>Status</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem>Created</DropdownMenuCheckboxItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</Preview>
+
+## Radio items
+
+<Preview>
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<Button variant="outline" />}>
+      Sort by
+    </DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuRadioGroup defaultValue="newest">
+        <DropdownMenuRadioItem value="newest">
+          Newest first
+        </DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="oldest">
+          Oldest first
+        </DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</Preview>
+
+## Submenu
+
+<Preview>
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<Button variant="outline" />}>
+      More
+    </DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuItem>Open</DropdownMenuItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem>Copy link</DropdownMenuItem>
+          <DropdownMenuItem>Email</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</Preview>
+
+## Inset and links
+
+`inset` lines an item or label up with checkbox and radio items. Render an item as a link with `render`.
+
+<Preview>
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<Button variant="outline" />}>
+      Help
+    </DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuLabel inset>Resources</DropdownMenuLabel>
+      <DropdownMenuItem inset render={<a href="#inset-and-links" />}>
+        Documentation
+      </DropdownMenuItem>
+      <DropdownMenuItem inset>Keyboard shortcuts</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</Preview>
+
+## Props
+
+### DropdownMenuContent and DropdownMenuSubContent
+
+| Prop          | Type                                     | Default                     |
+| ------------- | ---------------------------------------- | --------------------------- |
+| `side`        | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` (sub: `"right"`) |
+| `align`       | `"start" \| "center" \| "end"`           | `"center"` (sub: `"start"`) |
+| `sideOffset`  | `number`                                 | `4` (sub: `0`)              |
+| `alignOffset` | `number`                                 | `0` (sub: `-5`)             |
+
+### DropdownMenuItem and DropdownMenuLabel
+
+| Prop    | Type      | Default |
+| ------- | --------- | ------- |
+| `inset` | `boolean` | `false` |
+
+Handle a chosen item with `onClick`. Items close the menu unless `closeOnClick={false}`. All parts take the [Base UI Menu](https://base-ui.com/react/components/menu) props.

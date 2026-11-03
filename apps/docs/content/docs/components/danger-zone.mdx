@@ -1,0 +1,44 @@
+---
+title: Danger Zone
+description: Groups irreversible actions, such as delete or transfer, under a red outline.
+---
+
+import { Button } from "eclipse/components/ui/button";
+import { DangerZone } from "eclipse/components/ui/danger-zone";
+import { DangerZoneExample } from "@/components/examples/danger-zone-example";
+
+<Install item="danger-zone" />
+
+## With confirmation
+
+Each action opens a [Confirmation Dialog](/docs/components/dialog-confirmation) and asks for the resource name before it runs. Never run a dangerous action straight from the button.
+
+<Preview>
+  <DangerZoneExample />
+</Preview>
+
+## Custom label
+
+<Preview>
+  <div className="w-full max-w-2xl">
+    <DangerZone
+      items={[
+        {
+          action: <Button variant="destructive">Reset data</Button>,
+          description: "Remove every record but keep the schema.",
+          title: "Reset data",
+        },
+      ]}
+      label="Irreversible actions"
+    />
+  </div>
+</Preview>
+
+## Props
+
+| Prop    | Type                                                                | Default         |
+| ------- | ------------------------------------------------------------------- | --------------- |
+| `items` | `{ title: ReactNode; description: ReactNode; action: ReactNode }[]` | -               |
+| `label` | `ReactNode`                                                         | `"Danger zone"` |
+
+Other props go to the root `section`. Below the `sm` breakpoint, each row stacks its action under the text.

@@ -1,0 +1,81 @@
+---
+title: Badge
+description: A short uppercase label for a status, a category or a count.
+---
+
+import { Badge } from "eclipse/components/ui/badge";
+import { ArrowUpRight, Check } from "lucide-react";
+
+<Install item="badge" />
+
+## Variants
+
+<Preview>
+  <Badge>Default</Badge>
+  <Badge variant="secondary">Secondary</Badge>
+  <Badge variant="outline">Outline</Badge>
+  <Badge variant="destructive">Destructive</Badge>
+  <Badge variant="success">Success</Badge>
+  <Badge variant="warning">Warning</Badge>
+  <Badge variant="info">Info</Badge>
+  <Badge variant="ghost">Ghost</Badge>
+  <Badge variant="link">Link</Badge>
+</Preview>
+
+## Sizes
+
+<Preview>
+  <Badge size="sm">Small</Badge>
+  <Badge size="md">Medium</Badge>
+  <Badge size="lg">Large</Badge>
+</Preview>
+
+## Status dot
+
+Use `dot` for a live status.
+
+<Preview>
+  <Badge dot variant="success">
+    Live
+  </Badge>
+  <Badge dot variant="warning">
+    Degraded
+  </Badge>
+  <Badge dot variant="destructive">
+    Down
+  </Badge>
+  <Badge dot size="sm" variant="secondary">
+    Idle
+  </Badge>
+</Preview>
+
+## With an icon
+
+<Preview>
+  <Badge variant="success">
+    <Check />
+    Verified
+  </Badge>
+</Preview>
+
+## As a link
+
+Pass the element to render.
+
+<Preview>
+  <Badge render={<a href="#as-a-link" />} variant="outline">
+    Changelog
+    <ArrowUpRight />
+  </Badge>
+</Preview>
+
+## Props
+
+| Prop      | Type                                                                                                              | Default     |
+| --------- | ----------------------------------------------------------------------------------------------------------------- | ----------- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| "ghost" \| "link"` | `"default"` |
+| `size`    | `"sm" \| "md" \| "lg"`                                                                                            | `"md"`      |
+| `dot`     | `boolean`                                                                                                         | `false`     |
+| `render`  | `ReactElement`                                                                                                    | `<span>`    |
+
+All other props go to the rendered element. `render` follows [Base UI useRender](https://base-ui.com/react/utils/use-render).

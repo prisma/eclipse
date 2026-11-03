@@ -1,0 +1,179 @@
+---
+title: Code
+description: Inline code, code blocks with a copy button, and tabbed code blocks.
+---
+
+import { Code, CodeBlock, TabbedCodeBlock } from "eclipse/components/ui/code";
+
+<Install item="code" />
+
+## Inline
+
+<Preview>
+  <p className="text-sm">
+    Call <Code>formatDate(new Date())</Code> to get an ISO date.
+  </p>
+</Preview>
+
+## Code block
+
+<Preview>
+  <CodeBlock language="ts">
+    {`function greet(name: string): string {
+  return \`Hello, \${name}!\`;
+}
+
+console.log(greet("world"));`}
+
+  </CodeBlock>
+</Preview>
+
+## Variants
+
+`standalone` has its own border. `embedded` drops it for use inside another surface. `ghost` drops the background and padding.
+
+<Preview>
+  <div className="grid w-full gap-3">
+    <CodeBlock>{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
+    <CodeBlock variant="embedded">{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
+    <CodeBlock variant="ghost">{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
+  </div>
+</Preview>
+
+## File name, prefix, header and footer
+
+<Preview>
+  <div className="grid w-full gap-3">
+    <CodeBlock
+      fileName="src/sum.ts"
+      language="ts"
+    >{`export const sum = (a: number, b: number) => a + b;`}</CodeBlock>
+    <CodeBlock language="sh" prefix="$">{`npm install eclipse`}</CodeBlock>
+    <CodeBlock
+      footer="Run this from the project root."
+      header={<span className="font-medium text-sm">Install</span>}
+      language="sh"
+    >
+      {`npm install eclipse`}
+    </CodeBlock>
+  </div>
+</Preview>
+
+## Highlight and line clamp
+
+`highlightPattern` marks every match of a string or regular expression. `lineClamp` shortens long snippets.
+
+<Preview>
+  <div className="grid w-full gap-3">
+    <CodeBlock
+      highlightPattern="API_KEY"
+      language="sh"
+    >{`export API_KEY="your-key"`}</CodeBlock>
+    <CodeBlock
+      highlightColor="success"
+      highlightPattern="retries"
+      language="ts"
+    >
+      {`const retries = 3;
+for (let attempt = 0; attempt < retries; attempt++) {}`}
+    </CodeBlock>
+    <CodeBlock
+      highlightColor="warning"
+      lineClamp={2}
+      highlightPattern="TODO"
+      language="ts"
+    >
+      {`// TODO: cache the result
+const result = compute();
+console.log(result);
+export { result };`}
+    </CodeBlock>
+  </div>
+</Preview>
+
+## Tabbed code block
+
+<Preview>
+  <TabbedCodeBlock
+    files={[
+      {
+        code: "npm install eclipse",
+        label: "npm",
+        language: "sh",
+        prefix: "$",
+      },
+      { code: "pnpm add eclipse", label: "pnpm", language: "sh", prefix: "$" },
+      { code: "yarn add eclipse", label: "yarn", language: "sh", prefix: "$" },
+      {
+        code: "bun add eclipse",
+        disabled: true,
+        label: "bun",
+        language: "sh",
+        prefix: "$",
+      },
+    ]}
+  />
+</Preview>
+
+## Tab sizes
+
+<Preview>
+  <div className="grid w-full gap-3">
+    <TabbedCodeBlock
+      files={[
+        { code: "const a = 1;", label: "a.ts" },
+        { code: "const b = 2;", label: "b.ts" },
+      ]}
+      size="md"
+    />
+    <TabbedCodeBlock
+      files={[
+        { code: "const a = 1;", label: "a.ts" },
+        { code: "const b = 2;", label: "b.ts" },
+      ]}
+      fullWidth
+      size="lg"
+    />
+  </div>
+</Preview>
+
+## Props
+
+### Code
+
+| Prop    | Type      | Default |
+| ------- | --------- | ------- |
+| `block` | `boolean` | `false` |
+
+### CodeBlock
+
+| Prop                 | Type                                       | Default        |
+| -------------------- | ------------------------------------------ | -------------- |
+| `children`           | `string`                                   | -              |
+| `language`           | `"tsx" \| "ts" \| "sh" \| "sql" \| "none"` | `"none"`       |
+| `variant`            | `"standalone" \| "embedded" \| "ghost"`    | `"standalone"` |
+| `fileName`           | `string`                                   | -              |
+| `prefix`             | `string`                                   | -              |
+| `header`             | `ReactNode`                                | -              |
+| `footer`             | `ReactNode`                                | -              |
+| `highlightPattern`   | `string \| RegExp`                         | -              |
+| `highlightColor`     | `"primary" \| "success" \| "warning"`      | `"primary"`    |
+| `lineClamp`          | `number`                                   | -              |
+| `trimLeadingNewline` | `boolean`                                  | `true`         |
+| `copyValue`          | `string`                                   | `children`     |
+| `onCopy`             | `() => void`                               | -              |
+
+### TabbedCodeBlock
+
+| Prop          | Type                              | Default    |
+| ------------- | --------------------------------- | ---------- |
+| `files`       | `CodeFile[]`                      | -          |
+| `defaultFile` | `string`                          | first file |
+| `value`       | `string`                          | -          |
+| `onChange`    | `(value: string \| null) => void` | -          |
+| `headerRight` | `ReactNode`                       | -          |
+| `size`        | `"sm" \| "md" \| "lg"`            | `"sm"`     |
+| `fullWidth`   | `boolean`                         | `false`    |
+| `keepMounted` | `boolean`                         | `true`     |
+
+A `CodeFile` has a `label`, `code`, an optional `value` (defaults to `label`), `disabled`, and the `CodeBlock` props `language`, `prefix`, `fileName`, `footer`, `highlightPattern`, `highlightColor`, `copyValue` and `onCopy`. The tabs use [Base UI Tabs](https://base-ui.com/react/components/tabs).

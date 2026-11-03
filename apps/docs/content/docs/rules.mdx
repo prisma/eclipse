@@ -1,0 +1,42 @@
+---
+title: Rules
+description: How to use Eclipse's tokens and components together.
+---
+
+## 1. Tokens are the only styling vocabulary
+
+Style with Tailwind utilities on Eclipse tokens: `bg-background`, `text-muted-foreground`, `border-input`, `rounded-md`. Do not use raw colors, arbitrary values such as `p-[13px]`, or local CSS variables that copy a token. If a token is missing, add it to Eclipse.
+
+Inline styles are for values that change at runtime, such as a chart's width.
+
+## 2. Use the component that exists
+
+Components are the building blocks. Rebuilding a button, dialog or table from plain markup is a violation even when the tokens are right. When a pattern of several components repeats across screens, make it a composition. When a primitive is missing, add it to Eclipse.
+
+## 3. Components take props, apps own data
+
+Components and compositions receive typed props and callbacks. They do not fetch data, read the URL or call APIs. The app maps its data to props.
+
+## 4. Variants, not styling props
+
+Expose a component's looks as variants built with `cva`, and merge classes with `cn`. Do not add props such as `color` or `radius` that pass styles through.
+
+## 5. Action order
+
+Buttons that act on the same thing sit together. The primary action is rightmost; the secondary action (Cancel, Back) sits just left of it. In a card or form, the group sits under the last control, aligned to its left edge. In a dialog footer, it sits on the right. A destructive confirmation is the primary action.
+
+## 6. Dangerous actions need two confirmations
+
+Delete, disconnect, revoke, reset and other actions that cannot be undone open a dialog that explains the effect. The destructive button stays disabled until the user types the resource's name or gives an equally explicit acknowledgement. Never put such an action behind one click, a menu item alone, or an undo toast.
+
+## 7. Dense by default
+
+Eclipse is for tools people use every day. Use tables for lists of comparable things. Use cards for summaries, mixed objects, dangerous actions and empty states. Avoid hero sections, decorative gradients and oversized type in product screens.
+
+## 8. One icon set
+
+Use [Lucide](https://lucide.dev) icons. Size every icon with a class such as `size-4`. Do not add inline SVGs for actions Lucide already has.
+
+## 9. Writing
+
+Use present tense and sentence case. Keep labels short. No emoji, no exclamation marks, and no full stop at the end of a label, heading or button. Dense table cells use compact units: `15ms`, `2.4M`, `12:32 UTC`.

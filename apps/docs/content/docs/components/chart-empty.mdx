@@ -1,0 +1,34 @@
+---
+title: Chart Empty
+description: Empty state for a chart, the resting dotted grid with a message.
+---
+
+import { ChartEmpty } from "eclipse/components/ui/chart-empty";
+
+<Install item="chart-empty" />
+
+## Default
+
+<Preview>
+  <ChartEmpty />
+</Preview>
+
+## Custom message
+
+<Preview>
+  <ChartEmpty height={160} message="No requests in this period" />
+</Preview>
+
+## Without a message
+
+<Preview>
+  <ChartEmpty height={160} message={null} />
+</Preview>
+
+## Props
+
+| Prop        | Type             | Default         |
+| ----------- | ---------------- | --------------- |
+| `message`   | `string \| null` | `"No data yet"` |
+| `height`    | `number`         | `220`           |
+| `className` | `string`         | -               |

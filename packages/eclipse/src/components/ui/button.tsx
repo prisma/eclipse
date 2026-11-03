@@ -1,57 +1,148 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-xs font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+export type ButtonVariant =
+  | "default"
+  | "destructive"
+  | "outline"
+  | "secondary"
+  | "ghost";
+
+export type ButtonSize =
+  | "xs"
+  | "sm"
+  | "md"
+  | "compact-xs"
+  | "compact-sm"
+  | "compact-lg"
+  | "compact-xl";
+
+// Disabled colors skip aria-busy so a loading button keeps its variant colors under the spinner.
+export const buttonVariants = cva(
+  "relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border-0 align-middle font-medium font-feature-sans text-sm whitespace-nowrap select-none transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px disabled:pointer-events-none data-disabled:pointer-events-none not-aria-busy:disabled:bg-muted not-aria-busy:disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     defaultVariants: {
-      size: "default",
+      size: "md",
       variant: "default",
     },
     variants: {
       size: {
-        default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-lg": "size-9",
-        "icon-sm": "size-7 rounded-none",
-        "icon-xs": "size-6 rounded-none [&_svg:not([class*='size-'])]:size-3",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        sm: "h-7 gap-1 rounded-none px-2.5 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        xs: "h-6 gap-1 rounded-none px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        "compact-lg": "h-6 px-3",
+        "compact-sm": "h-6.5 px-2",
+        "compact-xl": "h-7 px-3.5",
+        "compact-xs": "h-5.5 px-1.75",
+        md: "h-8 px-3",
+        sm: "h-7 px-2.5",
+        xs: "h-7.5 px-3.5",
       },
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        default:
+          "bg-foreground text-background hover:bg-foreground/85 active:bg-foreground/70",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+          "bg-destructive/90 text-destructive-foreground hover:bg-destructive",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-transparent text-foreground hover:bg-secondary not-aria-busy:disabled:bg-transparent",
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border border-input bg-background text-foreground hover:bg-secondary not-aria-busy:disabled:border-0",
+        secondary: "bg-secondary text-foreground hover:bg-accent",
       },
     },
   }
 );
 
-function Button({
-  className,
+// Spinner diameter tracks the button height.
+const spinnerSizeClasses: Record<ButtonSize, string> = {
+  "compact-lg": "size-3.5",
+  "compact-sm": "size-3.5",
+  "compact-xl": "size-4",
+  "compact-xs": "size-3",
+  md: "size-4.5",
+  sm: "size-4",
+  xs: "size-4",
+};
+
+export type ButtonProps = ButtonPrimitive.Props & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  /** Shows a spinner and blocks interaction while a pending action resolves. */
+  loading?: boolean;
+};
+
+function ButtonRoot({
   variant = "default",
-  size = "default",
+  size = "md",
+  loading = false,
+  disabled,
+  className,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ className, size, variant }))}
+      {...props}
+      aria-busy={loading || undefined}
+      className={cn(buttonVariants({ size, variant }), className)}
+      disabled={disabled || loading}
+    >
+      {loading ? (
+        <>
+          <span
+            aria-hidden
+            className="absolute inset-0 flex items-center justify-center rounded-md bg-background/15"
+          >
+            <span
+              className={cn(
+                "animate-spin rounded-full border-2 border-current border-l-transparent",
+                spinnerSizeClasses[size]
+              )}
+            />
+          </span>
+          <span className="invisible inline-flex items-center gap-2">
+            {children}
+          </span>
+        </>
+      ) : (
+        children
+      )}
+    </ButtonPrimitive>
+  );
+}
+
+function ButtonGroup({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "inline-flex align-middle *:relative *:rounded-none *:first:rounded-l-md *:last:rounded-r-md *:not-first:-ml-px *:focus-visible:z-10",
+        className
+      )}
+      data-slot="button-group"
       {...props}
     />
   );
 }
 
-export { Button, buttonVariants };
+function ButtonGroupSection({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "inline-flex h-8 items-center justify-center border border-input bg-background px-3 font-medium text-foreground text-sm",
+        className
+      )}
+      data-slot="button-group-section"
+      {...props}
+    />
+  );
+}
+
+/**
+ * Eclipse button. Render it as a link or router link with
+ * `render={<a href="…" />}` and `nativeButton={false}`.
+ */
+export const Button = Object.assign(ButtonRoot, {
+  Group: ButtonGroup,
+  GroupSection: ButtonGroupSection,
+});

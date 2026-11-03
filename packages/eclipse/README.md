@@ -9,7 +9,8 @@ Eclipse is built on [Base UI](https://base-ui.com) primitives and uses the [shad
 The recommended way to use Eclipse in your project:
 
 ```bash
-npx shadcn@latest add https://eclipse.prisma.build/r/button.json
+# components.json: "registries": { "@eclipse": "https://eclipse.prisma.build/r/{name}.json" }
+npx shadcn@latest add @eclipse/base @eclipse/button
 ```
 
 Components land in your project's `components/ui/` directory and become source you control.
@@ -17,9 +18,9 @@ Components land in your project's `components/ui/` directory and become source y
 ## Stack
 
 - **Primitives**: `@base-ui/react`
-- **Preset**: `lyra` (sharp, monospace-friendly — JetBrains Mono Variable)
-- **Icons**: `@phosphor-icons/react`
-- **Tailwind**: v4 (theme tokens defined inline via `@theme inline` in `src/styles/globals.css`)
+- **Icons**: `lucide-react`
+- **Fonts**: DM Sans and DM Mono, from `@fontsource`
+- **Tailwind**: v4. Tokens, the Tailwind theme and base styles are in `src/styles/eclipse.css`, shipped as the `base` registry item.
 
 ## Workspace consumption
 

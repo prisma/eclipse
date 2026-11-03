@@ -1,0 +1,236 @@
+/* Eclipse base: design tokens, Tailwind theme, fonts and base styles.
+   Import it once, after Tailwind: `@import "tailwindcss"; @import "./eclipse.css";` */
+
+@import "tw-animate-css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The `initial` resets drop Tailwind's default palette, type scale and radii,
+   so utilities can only reference Eclipse tokens. */
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-canvas: var(--canvas);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-weak: var(--border-weak);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-prism-cyan: var(--prism-cyan);
+  --color-prism-yellow: var(--prism-yellow);
+  --color-prism-red: var(--prism-red);
+
+  --text-*: initial;
+  --text-2xs: var(--font-size-2xs);
+  --text-2xs--line-height: var(--line-height-2xs);
+  --text-xs: var(--font-size-xs);
+  --text-xs--line-height: var(--line-height-xs);
+  --text-sm: var(--font-size-sm);
+  --text-sm--line-height: var(--line-height-sm);
+  --text-base: var(--font-size-md);
+  --text-base--line-height: var(--line-height-md);
+  --text-lg: var(--font-size-lg);
+  --text-lg--line-height: var(--line-height-lg);
+  --text-xl: var(--font-size-xl);
+  --text-xl--line-height: var(--line-height-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-2xl--line-height: var(--line-height-2xl);
+  --text-3xl: var(--font-size-3xl);
+  --text-3xl--line-height: var(--line-height-3xl);
+
+  --tracking-*: initial;
+  --tracking-loose: var(--letter-spacing-loose);
+
+  --font-*: initial;
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-monospace);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-square-low);
+  --radius-md: var(--radius-square);
+  --radius-lg: var(--radius-square-high);
+  --radius-full: var(--radius-circle);
+
+  --shadow-*: initial;
+  --shadow-sm: var(--shadow-lower);
+  --shadow-md: var(--shadow);
+  --shadow-lg: var(--shadow-higher);
+  --shadow-hairline: var(--card-hairline);
+}
+
+@utility font-feature-sans {
+  font-feature-settings: var(--font-feature-settings-sans);
+}
+
+:root {
+  --radius-circle: 999px;
+  --radius-square-low: 3px;
+  --radius-square: 6px;
+  --radius-square-high: 12px;
+
+  --background: #ffffff;
+  --canvas: oklch(0.97 0.0029 264.54);
+  --foreground: #1a1a19;
+  --card: #ffffff;
+  --card-foreground: #1a1a19;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a19;
+  --primary: #2ab2a0;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.9425 0.0027 106.45);
+  --muted: #f0f0ed;
+  --muted-foreground: #5d5d58;
+  --accent: #e4e4e1;
+  --accent-foreground: #1a1a19;
+  --destructive: oklch(0.5771 0.2152 27.33);
+  --destructive-foreground: #ffffff;
+  --border: #d4d4ce;
+  --border-weak: #e4e4de;
+  --input: var(--border);
+  --input-background: transparent;
+  --ring: var(--primary);
+  --success: var(--primary);
+  --warning: oklch(0.6461 0.1943 41.12);
+  --warning-foreground: #ffffff;
+  --info: #2563eb;
+
+  --chart-1: #4f46e5;
+  --chart-2: #6366f1;
+  --chart-3: var(--primary);
+  --chart-4: var(--warning);
+  --chart-5: var(--muted-foreground);
+
+  /* Brand anchors of the Prisma mark; identical in both themes. */
+  --prism-cyan: #04d5e7;
+  --prism-yellow: #febe29;
+  --prism-red: #fe4352;
+  --prism-tile: #ffffff;
+
+  --font-family-sans:
+    "DM Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans",
+    Arial, sans-serif;
+  --font-family-monospace:
+    "DM Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
+    Consolas, "DejaVu Sans Mono", monospace;
+  --font-feature-settings-sans:
+    "cv01" on, "cv02" on, "cv06" on, "cv07" on, "cv08" on, "cv10" on;
+
+  --font-size-2xs: 11.66px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --line-height-2xs: 16px;
+  --line-height-xs: 16px;
+  --line-height-sm: 20px;
+  --line-height-md: 24px;
+  --line-height-lg: 28px;
+  --line-height-xl: 28px;
+  --line-height-2xl: 32px;
+  --line-height-3xl: 36px;
+  --letter-spacing-loose: 0.06875rem;
+
+  /* Card edge ring; replaces the border so it can stay sub-pixel on retina. */
+  --card-hairline: 0 0 0 0.5px rgb(0 0 0 / 0.42);
+  --shadow-lower: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-higher:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --blur-background-lower: 4px;
+  --overlay-backdrop-weak: rgb(0 0 0 / 0.04);
+}
+
+/* Dark surfaces express elevation by luminance: canvas is the desk,
+   background the main sheet, card raised. Omitted tokens keep their light value. */
+.dark {
+  color-scheme: dark;
+
+  --background: #0e0e0e;
+  --canvas: oklch(0.16 0 0);
+  --foreground: oklch(0.94 0 0);
+  --card: #171717;
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: var(--foreground);
+  --secondary: #262626;
+  --muted: #262626;
+  --muted-foreground: #9fa0a6;
+  --accent: #262626;
+  --accent-foreground: var(--foreground);
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+  --border: #34343a;
+  --border-weak: #29292d;
+  --input-background: #171717;
+  --ring: var(--prism-cyan);
+  --success: #2dd4bf;
+  --warning: #fb923c;
+  --info: #60a5fa;
+
+  --chart-1: #a5b4fc;
+  --chart-2: #818cf8;
+  --chart-3: #5eead4;
+  --chart-4: #fdba74;
+  --chart-5: #7c828e;
+
+  --card-hairline: 0 0 0 0.5px
+    color-mix(in srgb, var(--foreground) 40%, transparent);
+  --shadow-lower: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
+  --shadow-higher:
+    0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

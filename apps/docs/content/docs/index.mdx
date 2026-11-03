@@ -1,10 +1,51 @@
 ---
 title: Introduction
-description: Eclipse is a shadcn-based design system built on Base UI with the lyra preset.
+description: Eclipse is Prisma's design system. Its components are built on Base UI and Tailwind, and you install them with the shadcn CLI.
 ---
 
-Welcome to the Eclipse documentation. Eclipse is a small, opinionated design system that you can pull into any project either as a workspace package or via the shadcn registry.
+Eclipse has three parts:
 
-## Installation
+- **Tokens**: colors, type, radii and shadows, defined once as CSS variables for the light and the dark theme.
+- **Components**: React components built on [Base UI](https://base-ui.com) and styled with Tailwind classes on those tokens.
+- **Rules**: how to use the tokens and components together.
 
-Install components individually via the shadcn CLI by pointing at the Eclipse registry, or import directly from the `eclipse` workspace package.
+You do not install Eclipse as a package. The shadcn CLI copies each component's source into your app, and you own that copy.
+
+## Set up an app
+
+Eclipse needs React 19 and Tailwind CSS 4.
+
+1. Add Eclipse's registry to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@eclipse": "https://eclipse.prisma.build/r/{name}.json"
+  }
+}
+```
+
+2. Install the base item. It adds `styles/eclipse.css` with the tokens, fonts and base styles.
+
+<Install item="base" />
+
+3. Import it once, after Tailwind, in your main stylesheet:
+
+```css
+@import "tailwindcss";
+@import "./styles/eclipse.css";
+```
+
+4. Add components:
+
+<Install item="button" />
+
+Each component installs the Eclipse items it depends on, such as `utils`.
+
+## Dark mode
+
+Add the `dark` class to `<html>` for the dark theme. The `theme-provider` component does this for you and remembers the choice.
+
+## Change a component
+
+Change Eclipse first, in [prisma/eclipse](https://github.com/prisma/eclipse). Each pull request deploys a preview of these docs with its own registry. To try the change in your app, point `@eclipse` in `components.json` at the preview's `/r/{name}.json` and install. Once the Eclipse change merges, point it back at the main registry and install again.
