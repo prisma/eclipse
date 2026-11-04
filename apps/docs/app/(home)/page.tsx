@@ -1,33 +1,37 @@
 import { Button } from "eclipse/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { HomeShowcase } from "@/components/home-showcase";
+
 const HomePage = () => (
-  <section className="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-24">
-    <h1 className="text-3xl font-semibold">Eclipse</h1>
-    <p className="text-muted-foreground">
-      Prisma's design system: tokens, components and rules, installed with the
-      shadcn CLI.
-    </p>
-    <div className="flex items-center gap-2">
-      <Button
-        nativeButton={false}
-        render={<Link href="/docs">Read the docs</Link>}
-      />
-      <Button
-        nativeButton={false}
-        render={
-          <a
-            href="https://github.com/prisma/eclipse"
-            rel="noopener"
-            target="_blank"
-          >
-            GitHub
-          </a>
-        }
-        variant="outline"
-      />
-    </div>
-  </section>
+  <div className="flex flex-col gap-16 px-4 pt-20 pb-6 md:px-6">
+    <section className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
+      <h1 className="text-balance font-semibold text-3xl tracking-tight">
+        The foundation of Prisma's interfaces
+      </h1>
+      <p className="text-pretty text-lg text-muted-foreground">
+        Tokens, components and rules for building Prisma products. Install them
+        with the shadcn CLI and own the code.
+      </p>
+      <div className="flex items-center gap-2">
+        <Button
+          nativeButton={false}
+          render={
+            <Link href="/docs">
+              Get started <ArrowRight aria-hidden />
+            </Link>
+          }
+        />
+        <Button
+          nativeButton={false}
+          render={<Link href="/docs/components/button">View components</Link>}
+          variant="secondary"
+        />
+      </div>
+    </section>
+    <HomeShowcase />
+  </div>
 );
 
 export default HomePage;
