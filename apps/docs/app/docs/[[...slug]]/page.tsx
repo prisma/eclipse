@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ColorTokens } from "@/components/color-tokens";
 import { Install } from "@/components/install";
 import { Preview } from "@/components/preview";
+import { TypeRoles } from "@/components/type-roles";
 import { source } from "@/lib/source";
 
 interface PageProps {
@@ -47,7 +48,7 @@ const DocsPage = async ({ params }: PageProps) => {
         ) : null}
       </header>
       <div className="prose-eclipse flex flex-col gap-4">
-        <MDX components={{ ColorTokens, Install, Preview }} />
+        <MDX components={{ ColorTokens, Install, Preview, TypeRoles }} />
       </div>
     </article>
   );
