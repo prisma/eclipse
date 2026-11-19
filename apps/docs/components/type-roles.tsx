@@ -1,7 +1,7 @@
 const ROLES = [
   [
     "Page title",
-    "font-semibold text-xl",
+    "font-semibold text-2xl",
     "Query insights",
     "The name of the screen. One per screen.",
   ],
