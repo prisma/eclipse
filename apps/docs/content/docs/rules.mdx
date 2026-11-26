@@ -47,6 +47,6 @@ Every piece of text takes one role from the [type roles](/docs/tokens#roles): pa
 
 A title is at least as large and as heavy as the text it titles, and uses `text-foreground`. A label, such as a column header or a group heading, may be smaller than its content, but only in the label style: mono, uppercase, tracked and muted. Small muted sentence-case text is not a heading.
 
-Text has two colors. `text-foreground` is for content, titles and the current item. `text-muted-foreground` is for labels, metadata and items that are not current. Mono is for identifiers, values, code and labels; everything else is sans. Items in one list share a font and a size.
+Hierarchy has two text colors. `text-foreground` is for content, titles and the current item. `text-muted-foreground` is for labels, metadata and items that are not current. Status colors such as `text-destructive` mark a state, such as an error, and never a level of hierarchy. Mono is for identifiers, values, code and labels; everything else is sans. Items in one list share a font and a size.
 
 Product screens stop at `text-2xl`, and only the page title uses it. `text-3xl` is for metric values and documentation.
