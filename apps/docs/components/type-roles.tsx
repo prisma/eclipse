@@ -39,7 +39,7 @@ const ROLES = [
     "Label",
     "font-mono text-2xs text-muted-foreground uppercase tracking-loose",
     "Region",
-    "Column headers and group headings.",
+    "Column headers and group headings. Navigation group labels drop tracking-loose.",
   ],
 ] as const;
 
