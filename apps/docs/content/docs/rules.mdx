@@ -40,3 +40,13 @@ Use [Lucide](https://lucide.dev) icons. Size every icon with a class such as `si
 ## 9. Writing
 
 Use present tense and sentence case. Keep labels short. No emoji, no exclamation marks, and no full stop at the end of a label, heading or button. Dense table cells use compact units: `15ms`, `2.4M`, `12:32 UTC`.
+
+## 10. Type has roles
+
+Every piece of text takes one role from the [type roles](/docs/tokens#roles): page title, section title, body, secondary, data, meta or label. A role sets size, weight, color and font together. Do not combine them by hand.
+
+A title is at least as large and as heavy as the text it titles, and uses `text-foreground`. A label, such as a column header or a group heading, may be smaller than its content, but only in the label style: mono, uppercase, tracked and muted. Small muted sentence-case text is not a heading.
+
+Hierarchy has two text colors. `text-foreground` is for content, titles and the current item. `text-muted-foreground` is for labels, metadata and items that are not current. Status colors such as `text-destructive` mark a state, such as an error, and never a level of hierarchy. Mono is for identifiers, values, code and labels; everything else is sans. Items in one list share a font and a size.
+
+Product screens stop at `text-2xl`, and only the page title uses it. `text-3xl` is for metric values and documentation.
