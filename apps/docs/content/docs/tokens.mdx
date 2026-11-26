@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "eclipse/components/ui/table";
+import { Database, LayoutDashboard, Settings } from "lucide-react";
 
 Tokens are CSS variables in `styles/eclipse.css`. Each one has a Tailwind utility: `--muted-foreground` is `text-muted-foreground`, `bg-muted-foreground` and so on. Eclipse removes Tailwind's default color palette, type scale, radii and shadows, so these tokens are the only values utilities can use.
 
@@ -35,7 +36,7 @@ The font is DM Sans for text and DM Mono for code. Each size sets its line heigh
 | `text-2xl`  | 24px    | 32px        |
 | `text-3xl`  | 30px    | 36px        |
 
-Weights are `font-normal` (400), `font-medium` (500), `font-semibold` (600) and `font-bold` (700). `tracking-loose` is for small uppercase labels. `font-feature-sans` turns on DM Sans's alternate glyphs.
+Weights are `font-normal` (400), `font-medium` (500), `font-semibold` (600) and `font-bold` (700). `tracking-loose` spaces out small uppercase labels that stand alone; navigation group labels keep normal spacing. `font-feature-sans` turns on DM Sans's alternate glyphs.
 
 ### Roles
 
@@ -82,23 +83,28 @@ A titled table uses five of them. The section title is the largest and heaviest 
   </div>
 </Preview>
 
-A navigation list uses a label for the group and one size for every item. The current item is `text-foreground`; the others are muted.
+A navigation list uses a label for the group and one size for every row. Rows are 30px tall with 3px between them; the current row is `text-foreground` on `bg-secondary`, the others are muted and take `bg-accent` on hover. The label sits 8px above the first row and 2px further out than the row text.
 
 <Preview>
-  <div className="flex w-full max-w-56 flex-col gap-1">
-    <div className="px-2.5 font-mono text-2xs text-muted-foreground uppercase tracking-loose">
-      Tables
+  <nav className="w-full max-w-56">
+    <div className="mb-2 px-2 font-mono text-2xs text-muted-foreground uppercase">
+      Project
     </div>
-    <div className="rounded-md bg-secondary px-2.5 py-1 font-medium font-mono text-foreground text-sm">
-      organizations
+    <div className="grid gap-0.75">
+      <div className="flex min-h-7.5 items-center gap-2.5 rounded-md bg-secondary px-2.5 py-1 font-medium text-foreground text-sm">
+        <LayoutDashboard className="size-3.5" />
+        Dashboard
+      </div>
+      <div className="flex min-h-7.5 items-center gap-2.5 rounded-md px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground">
+        <Database className="size-3.5" />
+        Database
+      </div>
+      <div className="flex min-h-7.5 items-center gap-2.5 rounded-md px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground">
+        <Settings className="size-3.5" />
+        Settings
+      </div>
     </div>
-    <div className="px-2.5 py-1 font-mono text-muted-foreground text-sm">
-      team_members
-    </div>
-    <div className="px-2.5 py-1 font-mono text-muted-foreground text-sm">
-      feature_flags
-    </div>
-  </div>
+  </nav>
 </Preview>
 
 ## Radius
@@ -119,7 +125,7 @@ A navigation list uses a label for the group and one size for every item. The cu
 | `shadow-md`       | Menus and popovers.                                                         |
 | `shadow-lg`       | Dialogs.                                                                    |
 
-Dark mode uses deeper shadows, and shows elevation mostly by surface color: `canvas`, then `background`, then `card`, then `popover`.
+Dark mode uses deeper shadows, and shows elevation mostly by surface color: `canvas` behind the header and sidebar, then `background` for the page, then `popover`. Cards share the page color in both themes and are set apart by `shadow-hairline`.
 
 ## Spacing
 

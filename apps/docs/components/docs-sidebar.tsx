@@ -9,7 +9,7 @@ const renderNode = (node: Node, key: string, pathname: string) => {
   if (node.type === "separator") {
     return (
       <li
-        className="mt-7 mb-1 px-2 font-mono text-2xs text-muted-foreground uppercase first:mt-0"
+        className="mt-7 mb-2 px-2 font-mono text-2xs text-muted-foreground uppercase first:mt-0"
         key={key}
       >
         {node.name}
@@ -20,7 +20,7 @@ const renderNode = (node: Node, key: string, pathname: string) => {
   if (node.type === "folder") {
     return (
       <li className="mt-7 first:mt-0" key={key}>
-        <div className="mb-1 px-2 font-mono text-2xs text-muted-foreground uppercase">
+        <div className="mb-2 px-2 font-mono text-2xs text-muted-foreground uppercase">
           {node.name}
         </div>
         <ul className="grid gap-0.75">
@@ -36,7 +36,7 @@ const renderNode = (node: Node, key: string, pathname: string) => {
     <li key={key}>
       <Link
         aria-current={node.url === pathname ? "page" : undefined}
-        className="flex min-h-7 items-center truncate rounded-md px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-secondary/45 hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+        className="flex min-h-7.5 items-center truncate rounded-md px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
         href={node.url}
       >
         {node.name}
