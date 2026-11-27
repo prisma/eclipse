@@ -45,7 +45,7 @@ Use present tense and sentence case. Keep labels short. No emoji, no exclamation
 
 Every piece of text takes one role from the [type roles](/docs/tokens#roles): page title, section title, body, secondary, data, meta or label. A role sets size, weight, color and font together. Do not combine them by hand.
 
-A title is at least as large and as heavy as the text it titles, and uses `text-foreground`. A label, such as a column header or a group heading, may be smaller than its content, but only in the label style: mono, uppercase, tracked and muted. Small muted sentence-case text is not a heading.
+A title is at least as large and as heavy as the text it titles, and uses `text-foreground`. A label, such as a column header or a group heading, may be smaller than its content, but only in the label style: mono, uppercase and muted. Standalone labels are tracked; navigation group labels keep normal spacing. Small muted sentence-case text is not a heading.
 
 Hierarchy has two text colors. `text-foreground` is for content, titles and the current item. `text-muted-foreground` is for labels, metadata and items that are not current. Status colors such as `text-destructive` mark a state, such as an error, and never a level of hierarchy. Mono is for identifiers, values, code and labels; everything else is sans. Items in one list share a font and a size.
 

@@ -2,7 +2,7 @@ const COLORS = [
   ["background", "Page surface."],
   ["canvas", "The surface behind pages and sidebars."],
   ["foreground", "Body text and icons."],
-  ["card", "Raised surfaces such as cards."],
+  ["card", "Cards; the page color, set apart by a hairline."],
   ["popover", "Menus, popovers and tooltips."],
   ["primary", "Brand accent and success."],
   ["secondary", "Quiet fills such as secondary buttons."],
