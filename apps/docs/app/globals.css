@@ -29,21 +29,25 @@
   background-image:
     radial-gradient(
       42% 34% at 10% 100%,
-      color-mix(in srgb, var(--prism-cyan) var(--docs-panel-wash), transparent),
+      color-mix(
+        in srgb,
+        var(--prisma-cyan) var(--docs-panel-wash),
+        transparent
+      ),
       transparent 70%
     ),
     radial-gradient(
       40% 30% at 32% 104%,
       color-mix(
         in srgb,
-        var(--prism-yellow) var(--docs-panel-wash),
+        var(--prisma-yellow) var(--docs-panel-wash),
         transparent
       ),
       transparent 70%
     ),
     radial-gradient(
       46% 38% at 96% 60%,
-      color-mix(in srgb, var(--prism-red) var(--docs-panel-wash), transparent),
+      color-mix(in srgb, var(--prisma-red) var(--docs-panel-wash), transparent),
       transparent 70%
     ),
     linear-gradient(
