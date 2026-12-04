@@ -108,7 +108,7 @@
   --card-foreground: #1a1a19;
   --popover: #ffffff;
   --popover-foreground: #1a1a19;
-  --primary: #2ab2a0;
+  --primary: #1a1a19;
   --primary-foreground: #ffffff;
   --secondary: oklch(0.9425 0.0027 106.45);
   --muted: #f0f0ed;
@@ -121,15 +121,15 @@
   --border-weak: #e4e4de;
   --input: var(--border);
   --input-background: transparent;
-  --ring: var(--primary);
-  --success: var(--primary);
+  --ring: #0b7f8a;
+  --success: #2ab2a0;
   --warning: oklch(0.6461 0.1943 41.12);
   --warning-foreground: #ffffff;
   --info: #2563eb;
 
   --chart-1: #4f46e5;
   --chart-2: #6366f1;
-  --chart-3: var(--primary);
+  --chart-3: var(--success);
   --chart-4: var(--warning);
   --chart-5: var(--muted-foreground);
 
@@ -190,6 +190,8 @@
   --card-foreground: var(--foreground);
   --popover: oklch(0.205 0 0);
   --popover-foreground: var(--foreground);
+  --primary: oklch(0.94 0 0);
+  --primary-foreground: #171717;
   --secondary: #262626;
   --muted: #262626;
   --muted-foreground: #9fa0a6;
