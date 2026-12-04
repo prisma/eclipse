@@ -13,6 +13,7 @@
     "d3-array",
     "motion"
   ],
+  "devDependencies": ["@types/d3-array"],
   "registryDependencies": [
     "@eclipse/base",
     "@eclipse/utils",
