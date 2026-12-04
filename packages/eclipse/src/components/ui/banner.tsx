@@ -15,7 +15,7 @@ export const bannerVariants = cva(
       variant: {
         brand: "bg-foreground text-background",
         danger: "bg-destructive text-destructive-foreground",
-        green: "bg-primary text-primary-foreground",
+        green: "bg-success text-background",
         yellow: "bg-warning text-warning-foreground",
       },
     },

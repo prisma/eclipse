@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 
 export type LoaderSize = "xs" | "sm" | "md" | "lg" | "xl";
 
-export type LoaderColor = "primary" | "gray" | "white";
+export type LoaderColor = "primary" | "gray" | "current";
 
 export const loaderVariants = cva(
   "inline-block animate-spin rounded-full border-current border-l-transparent border-solid align-middle",
@@ -14,9 +14,9 @@ export const loaderVariants = cva(
     },
     variants: {
       color: {
+        current: "text-current",
         gray: "text-muted-foreground",
         primary: "text-primary",
-        white: "text-primary-foreground",
       },
       size: {
         lg: "size-11 border-4",
