@@ -19,11 +19,13 @@ import { Loader } from "eclipse/components/ui/loader";
 
 ## Colors
 
+`current` follows the surrounding text color, so a loader inside a button matches its label in both themes.
+
 <Preview>
   <Loader color="primary" size="sm" />
   <Loader color="gray" size="sm" />
-  <span className="inline-flex rounded-md bg-primary p-2">
-    <Loader color="white" size="sm" />
+  <span className="inline-flex rounded-md bg-primary p-2 text-primary-foreground">
+    <Loader color="current" size="sm" />
   </span>
 </Preview>
 
@@ -43,6 +45,6 @@ The loader is decorative. Pair it with text.
 | Prop    | Type                                   | Default     |
 | ------- | -------------------------------------- | ----------- |
 | `size`  | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`      |
-| `color` | `"primary" \| "gray" \| "white"`       | `"primary"` |
+| `color` | `"primary" \| "gray" \| "current"`     | `"primary"` |
 
 All other props go to the `<span>`.
