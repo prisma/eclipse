@@ -25,7 +25,6 @@ import { ArrowUpRight, Check } from "lucide-react";
 ## Sizes
 
 <Preview>
-  <Badge size="xs">Extra small</Badge>
   <Badge size="sm">Small</Badge>
   <Badge size="md">Medium</Badge>
   <Badge size="lg">Large</Badge>
@@ -70,24 +69,12 @@ Pass the element to render.
   </Badge>
 </Preview>
 
-## Tone
-
-`tone` is a status shorthand for migrated call sites: it picks the variant (`live` → `success` with a dot, `neutral` → `secondary`, `new` → `default`, `warning` → `warning`, `danger` → `destructive`). An explicit `variant` or `dot` wins. New code should use `variant`.
-
-<Preview>
-  <Badge tone="live">Live</Badge>
-  <Badge tone="new">New</Badge>
-  <Badge tone="warning">Degraded</Badge>
-  <Badge tone="danger">Failed</Badge>
-</Preview>
-
 ## Props
 
 | Prop      | Type                                                                                                              | Default     |
 | --------- | ----------------------------------------------------------------------------------------------------------------- | ----------- |
 | `variant` | `"default" \| "secondary" \| "outline" \| "destructive" \| "success" \| "warning" \| "info" \| "ghost" \| "link"` | `"default"` |
-| `size`    | `"xs" \| "sm" \| "md" \| "lg"`                                                                                    | `"md"`      |
-| `tone`    | `"live" \| "neutral" \| "new" \| "warning" \| "danger"`                                                           | -           |
+| `size`    | `"sm" \| "md" \| "lg"`                                                                                            | `"md"`      |
 | `dot`     | `boolean`                                                                                                         | `false`     |
 | `render`  | `ReactElement`                                                                                                    | `<span>`    |
 

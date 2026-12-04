@@ -17,18 +17,7 @@ export type BadgeVariant =
   | "ghost"
   | "link";
 
-export type BadgeSize = "xs" | "sm" | "md" | "lg";
-
-/** Status shorthand from the previous design system; each tone is a variant. */
-export type BadgeTone = "live" | "neutral" | "new" | "warning" | "danger";
-
-const toneVariants: Record<BadgeTone, BadgeVariant> = {
-  danger: "destructive",
-  live: "success",
-  neutral: "secondary",
-  new: "default",
-  warning: "warning",
-};
+export type BadgeSize = "sm" | "md" | "lg";
 
 export const badgeVariants = cva(
   "inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap rounded-md border border-transparent align-middle font-medium font-mono uppercase tracking-[0.04em] [&_svg]:pointer-events-none [&_svg]:size-3",
@@ -42,7 +31,6 @@ export const badgeVariants = cva(
         lg: "gap-1.5 px-2.75 py-0.75 text-sm leading-none",
         md: "gap-1.25 px-2 py-0.5 text-xs leading-none",
         sm: "gap-1 px-1.5 py-px text-[10px] leading-none",
-        xs: "gap-1 px-1.5 py-px text-[10px] leading-none",
       },
       variant: {
         default: "bg-chart-1/10 text-chart-1",
@@ -63,17 +51,11 @@ const dotSizeClasses: Record<BadgeSize, string> = {
   lg: "size-1.75",
   md: "size-1.5",
   sm: "size-1.25",
-  xs: "size-1.25",
 };
 
 export type BadgeProps = useRender.ComponentProps<"span"> & {
   variant?: BadgeVariant;
   size?: BadgeSize;
-  /**
-   * Status shorthand that sets `variant`, and shows the dot for `live`. Prefer
-   * `variant`; it exists so migrated call sites keep their status values.
-   */
-  tone?: BadgeTone;
   /** Shows a status dot before the label, for example on a live status. */
   dot?: boolean;
 };
@@ -83,10 +65,9 @@ export type BadgeProps = useRender.ComponentProps<"span"> & {
  * `render={<a href="…" />}`.
  */
 export function Badge({
-  tone,
-  variant = tone ? toneVariants[tone] : "default",
+  variant = "default",
   size = "md",
-  dot = tone === "live",
+  dot = false,
   className,
   children,
   render,
