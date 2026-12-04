@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent } from "@/components/ui/dialog";
@@ -18,17 +18,21 @@ export type ConfirmationDialogProps = {
   title: ReactNode;
   description?: ReactNode;
   size?: "md" | "lg";
-} & (
-  | {
-      /** The action button submits this form, which should be in `children`. */
-      formId: string;
-      onAction?: never;
-    }
-  | {
-      formId?: never;
-      onAction: () => void;
-    }
-);
+} & Omit<
+  ComponentProps<typeof DialogContent>,
+  "children" | "title" | "showCloseButton"
+> &
+  (
+    | {
+        /** The action button submits this form, which should be in `children`. */
+        formId: string;
+        onAction?: never;
+      }
+    | {
+        formId?: never;
+        onAction: () => void;
+      }
+  );
 
 /** A dialog that asks the person to confirm an action, with cancel and action buttons. */
 export function ConfirmationDialog({
@@ -46,6 +50,7 @@ export function ConfirmationDialog({
   title,
   description,
   size = "md",
+  ...props
 }: ConfirmationDialogProps) {
   return (
     <Dialog
@@ -56,7 +61,7 @@ export function ConfirmationDialog({
       }}
       open={opened}
     >
-      <DialogContent showCloseButton={false}>
+      <DialogContent showCloseButton={false} {...props}>
         <DialogBody
           description={description}
           footer={

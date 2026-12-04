@@ -2,15 +2,19 @@
 
 import { Check } from "lucide-react";
 import { useId, useState } from "react";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { ButtonVariant } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
-export interface TextInputWithActionProps {
+export interface TextInputWithActionProps extends Omit<
+  ComponentProps<typeof Field>,
+  "children" | "defaultValue" | "disabled" | "id" | "label" | "value"
+> {
   id?: string;
   label: ReactNode;
   defaultValue?: string;
@@ -42,6 +46,7 @@ export interface TextInputWithActionProps {
  */
 export function TextInputWithActionAndConfirmation({
   id,
+  className,
   actionButton,
   label,
   defaultValue,
@@ -51,6 +56,7 @@ export function TextInputWithActionAndConfirmation({
   copyTimeout = 2000,
   disabled = false,
   readOnly = false,
+  ...props
 }: TextInputWithActionProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
@@ -58,7 +64,11 @@ export function TextInputWithActionAndConfirmation({
   const [confirmed, setConfirmed] = useState(false);
 
   return (
-    <Field className="gap-1" data-slot="input-copy-confirmation">
+    <Field
+      className={cn("gap-1", className)}
+      data-slot="input-copy-confirmation"
+      {...props}
+    >
       <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
       <div className="flex w-full items-center gap-2">
         <div className="relative flex-1">
