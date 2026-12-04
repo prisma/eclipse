@@ -1,3 +1,5 @@
+"use client";
+
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
 import { useRef } from "react";
@@ -178,6 +180,9 @@ function DockedSheet({
   children,
 }: DockedSheetProps) {
   const popupRef = useRef<HTMLDivElement>(null);
+  // Base UI requires a portal; a contained sheet portals into an inline anchor so it positions against the nearest positioned parent.
+  const anchorRef = useRef<HTMLDivElement>(null);
+
   const popup = (
     <SheetPrimitive.Popup
       className={cn(
@@ -222,7 +227,10 @@ function DockedSheet({
       }}
       open={open}
     >
-      {contained ? popup : <SheetPortal>{popup}</SheetPortal>}
+      <SheetPortal container={contained ? anchorRef : undefined}>
+        {popup}
+      </SheetPortal>
+      {contained ? <div className="contents" ref={anchorRef} /> : null}
     </Sheet>
   );
 }
