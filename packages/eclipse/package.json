@@ -23,6 +23,7 @@
   },
   "scripts": {
     "lint": "ultracite check src",
+    "typecheck": "tsc --noEmit",
     "shadcn": "pnpm dlx shadcn@latest",
     "build:registry": "pnpm dlx shadcn@latest build --output ../../apps/docs/public/r"
   },

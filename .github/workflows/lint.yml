@@ -35,3 +35,6 @@ jobs:
 
       - name: Run Ultracite check
         run: pnpm check
+
+      - name: Type check eclipse
+        run: pnpm --filter eclipse typecheck
