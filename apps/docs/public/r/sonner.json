@@ -9,8 +9,7 @@
     {
       "path": "src/components/ui/sonner.tsx",
       "content": "\"use client\";\n\nimport { CircleAlert, CircleCheck, Info, LoaderCircle } from \"lucide-react\";\nimport { useTheme } from \"next-themes\";\nimport { Toaster as Sonner } from \"sonner\";\nimport type { ToasterProps } from \"sonner\";\n\nfunction Toaster(props: ToasterProps) {\n  const { resolvedTheme } = useTheme();\n\n  return (\n    <Sonner\n      closeButton\n      duration={4000}\n      icons={{\n        error: <CircleAlert className=\"size-4\" />,\n        info: <Info className=\"size-4\" />,\n        loading: <LoaderCircle className=\"size-4 animate-spin\" />,\n        success: <CircleCheck className=\"size-4\" />,\n        warning: <CircleAlert className=\"size-4\" />,\n      }}\n      position=\"top-right\"\n      theme={resolvedTheme === \"dark\" ? \"dark\" : \"light\"}\n      toastOptions={{\n        classNames: {\n          closeButton:\n            \"border border-border bg-popover text-popover-foreground\",\n          description: \"text-muted-foreground\",\n          title: \"font-medium\",\n          toast:\n            \"flex w-full items-center gap-3 rounded-md border border-border bg-popover p-4 text-popover-foreground text-sm shadow-md\",\n        },\n        unstyled: true,\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { Toaster };\n",
-      "type": "registry:ui",
-      "target": "components/ui/sonner.tsx"
+      "type": "registry:ui"
     }
   ],
   "type": "registry:ui"

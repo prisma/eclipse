@@ -9,8 +9,7 @@
     {
       "path": "src/components/ui/toggle-group.tsx",
       "content": "import { Toggle as TogglePrimitive } from \"@base-ui/react/toggle\";\nimport { ToggleGroup as ToggleGroupPrimitive } from \"@base-ui/react/toggle-group\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction ToggleGroup({ className, ...props }: ToggleGroupPrimitive.Props) {\n  return (\n    <ToggleGroupPrimitive\n      className={cn(\n        \"flex w-fit items-center rounded-lg border border-border/70 bg-muted/40 p-1 shadow-sm data-[orientation=vertical]:flex-col\",\n        className\n      )}\n      data-slot=\"toggle-group\"\n      {...props}\n    />\n  );\n}\n\nfunction ToggleGroupItem({ className, ...props }: TogglePrimitive.Props) {\n  return (\n    <TogglePrimitive\n      className={cn(\n        \"inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 font-medium text-muted-foreground text-sm outline-none transition-colors hover:bg-background/80 hover:text-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-sm data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n        className\n      )}\n      data-slot=\"toggle-group-item\"\n      {...props}\n    />\n  );\n}\n\nexport { ToggleGroup, ToggleGroupItem };\n",
-      "type": "registry:ui",
-      "target": "components/ui/toggle-group.tsx"
+      "type": "registry:ui"
     }
   ],
   "type": "registry:ui"
