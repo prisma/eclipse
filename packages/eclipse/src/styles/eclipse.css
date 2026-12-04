@@ -130,7 +130,7 @@
   --chart-1: #4f46e5;
   --chart-2: #6366f1;
   --chart-3: #2ab2a0;
-  --chart-4: var(--warning);
+  --chart-4: oklch(0.6461 0.1943 41.12);
   --chart-5: var(--muted-foreground);
 
   /* Brand anchors of the Prisma mark; identical in both themes. */
