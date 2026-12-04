@@ -1,6 +1,9 @@
+"use client";
+
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import { useRef } from "react";
+import type { ComponentProps, ReactNode, RefObject } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -134,14 +137,35 @@ interface DockedSheetProps {
   open: boolean;
   onClose: () => void;
   title: string;
-  description: ReactNode;
+  description?: ReactNode;
   footer?: ReactNode;
+  /** Edge the sheet docks to. */
+  side?: "left" | "right";
+  /** Docks inside the nearest positioned parent, 1rem from each edge, instead of the viewport. */
+  contained?: boolean;
+  /** `default` is up to 27.5rem, `medium` up to 40rem for reading such as a chat, `wide` up to 64rem for a schema or data view. */
+  size?: "default" | "medium" | "wide";
+  /** Takes focus on open, such as a message box; otherwise the panel itself does. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }
 
+const dockedSizeClasses = {
+  default: "max-w-110",
+  medium: "max-w-160",
+  wide: "max-w-[min(64rem,calc(100%-2rem))]",
+};
+
+const dockedSideClasses = {
+  left: "mr-auto data-ending-style:-translate-x-full data-starting-style:-translate-x-full",
+  right:
+    "ml-auto data-ending-style:translate-x-full data-starting-style:translate-x-full",
+};
+
 /**
- * A sheet docked at the left, below a 52px top bar, that leaves the page
- * beside it usable: no backdrop, and only Escape or ✕ close it.
+ * A sheet docked at the left or right, below a 52px top bar (or inside its
+ * positioned parent when `contained`), that leaves the page beside it usable:
+ * no backdrop, and only Escape or ✕ close it.
  */
 function DockedSheet({
   open,
@@ -149,8 +173,49 @@ function DockedSheet({
   title,
   description,
   footer,
+  side = "left",
+  contained = false,
+  size = "default",
+  initialFocusRef,
   children,
 }: DockedSheetProps) {
+  const popupRef = useRef<HTMLDivElement>(null);
+  // Base UI requires a portal; a contained sheet portals into an inline anchor so it positions against the nearest positioned parent.
+  const anchorRef = useRef<HTMLDivElement>(null);
+
+  const popup = (
+    <SheetPrimitive.Popup
+      className={cn(
+        "z-50 flex w-auto flex-col rounded-lg border border-border-weak bg-background text-foreground shadow-md outline-none",
+        contained
+          ? "absolute inset-4"
+          : "fixed top-13 right-2.5 bottom-2.5 left-2.5",
+        dockedSizeClasses[size],
+        dockedSideClasses[side],
+        sheetMotion
+      )}
+      data-side={side}
+      data-slot="docked-sheet"
+      // The panel takes focus itself; focusing the first control would open its tooltip.
+      initialFocus={initialFocusRef ?? popupRef}
+      ref={popupRef}
+    >
+      <SheetHeader className="gap-1 border-border border-b px-5 py-4 pr-12">
+        <SheetTitle className="text-base">{title}</SheetTitle>
+        {description ? (
+          <SheetDescription>{description}</SheetDescription>
+        ) : null}
+      </SheetHeader>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+      {footer ? (
+        <SheetFooter className="mt-0 flex-row items-center justify-end gap-2 border-border border-t px-5 py-3">
+          {footer}
+        </SheetFooter>
+      ) : null}
+      <SheetCloseIcon />
+    </SheetPrimitive.Popup>
+  );
+
   return (
     <Sheet
       disablePointerDismissal
@@ -162,30 +227,10 @@ function DockedSheet({
       }}
       open={open}
     >
-      <SheetPortal>
-        <SheetPrimitive.Popup
-          className={cn(
-            "fixed top-13 bottom-2.5 left-2.5 z-50 flex w-full max-w-110 flex-col rounded-lg border border-border-weak bg-background text-foreground shadow-md outline-none data-ending-style:-translate-x-full data-starting-style:-translate-x-full",
-            sheetMotion
-          )}
-          data-side="left"
-          data-slot="docked-sheet"
-        >
-          <SheetHeader className="gap-1 border-border border-b px-5 py-4 pr-12">
-            <SheetTitle className="text-base">{title}</SheetTitle>
-            <SheetDescription>{description}</SheetDescription>
-          </SheetHeader>
-          <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
-            {children}
-          </div>
-          {footer ? (
-            <SheetFooter className="mt-0 flex-row items-center justify-end gap-2 border-border border-t px-5 py-3">
-              {footer}
-            </SheetFooter>
-          ) : null}
-          <SheetCloseIcon />
-        </SheetPrimitive.Popup>
+      <SheetPortal container={contained ? anchorRef : undefined}>
+        {popup}
       </SheetPortal>
+      {contained ? <div className="contents" ref={anchorRef} /> : null}
     </Sheet>
   );
 }

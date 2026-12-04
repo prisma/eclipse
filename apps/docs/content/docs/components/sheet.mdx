@@ -105,10 +105,20 @@ import { DockedSheetExample } from "@/components/examples/sheet-example";
 
 ## Docked sheet
 
-`DockedSheet` sits at the left below a 52px top bar and has no backdrop, so the page beside it stays usable. Only Escape and the close button close it.
+`DockedSheet` sits at the left (or right) below a 52px top bar and has no backdrop, so the page beside it stays usable. Only Escape and the close button close it.
 
 <Preview>
   <DockedSheetExample />
+</Preview>
+
+### Right, contained
+
+`side="right"` docks to the right edge. `contained` docks inside the nearest positioned parent instead of the viewport, and `size` widens the sheet.
+
+<Preview>
+  <div className="relative h-80 w-full overflow-hidden rounded-lg border">
+    <DockedSheetExample contained side="right" size="medium" />
+  </div>
 </Preview>
 
 ## Props
@@ -124,12 +134,16 @@ Other props go to Base UI `Dialog.Popup`.
 
 ### DockedSheet
 
-| Prop          | Type         | Default |
-| ------------- | ------------ | ------- |
-| `open`        | `boolean`    | -       |
-| `onClose`     | `() => void` | -       |
-| `title`       | `string`     | -       |
-| `description` | `ReactNode`  | -       |
-| `footer`      | `ReactNode`  | -       |
+| Prop              | Type                              | Default     |
+| ----------------- | --------------------------------- | ----------- |
+| `open`            | `boolean`                         | -           |
+| `onClose`         | `() => void`                      | -           |
+| `title`           | `string`                          | -           |
+| `description`     | `ReactNode`                       | -           |
+| `footer`          | `ReactNode`                       | -           |
+| `side`            | `"left" \| "right"`               | `"left"`    |
+| `contained`       | `boolean`                         | `false`     |
+| `size`            | `"default" \| "medium" \| "wide"` | `"default"` |
+| `initialFocusRef` | `RefObject<HTMLElement \| null>`  | the panel   |
 
 `Sheet` is a [Base UI Dialog](https://base-ui.com/react/components/dialog) positioned at an edge and takes its root props, such as `open`, `onOpenChange` and `modal`.

@@ -3,8 +3,11 @@
 import { Button } from "eclipse/components/ui/button";
 import { DockedSheet } from "eclipse/components/ui/sheet";
 import { useState } from "react";
+import type { ComponentProps } from "react";
 
-export const DockedSheetExample = () => {
+export const DockedSheetExample = (
+  props: Partial<ComponentProps<typeof DockedSheet>>
+) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -25,6 +28,7 @@ export const DockedSheetExample = () => {
         onClose={() => setOpen(false)}
         open={open}
         title="Notes"
+        {...props}
       >
         <p className="text-muted-foreground text-sm">
           The page beside this sheet stays usable. Press Escape or the close
