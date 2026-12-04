@@ -115,21 +115,21 @@
   --muted-foreground: #5d5d58;
   --accent: #e4e4e1;
   --accent-foreground: #1a1a19;
-  --destructive: oklch(0.5771 0.2152 27.33);
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --border: #d4d4ce;
   --border-weak: #e4e4de;
   --input: var(--border);
   --input-background: transparent;
   --ring: #0b7f8a;
-  --success: #2ab2a0;
-  --warning: oklch(0.6461 0.1943 41.12);
+  --success: #0d6e66;
+  --warning: #b93a0a;
   --warning-foreground: #ffffff;
   --info: #2563eb;
 
   --chart-1: #4f46e5;
   --chart-2: #6366f1;
-  --chart-3: var(--success);
+  --chart-3: #2ab2a0;
   --chart-4: var(--warning);
   --chart-5: var(--muted-foreground);
 
