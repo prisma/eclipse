@@ -22,9 +22,9 @@ const COLORS = [
   ["chart-3", "Chart series 3."],
   ["chart-4", "Chart series 4."],
   ["chart-5", "Chart series 5."],
-  ["prism-cyan", "Prisma mark; same in both themes."],
-  ["prism-yellow", "Prisma mark; same in both themes."],
-  ["prism-red", "Prisma mark; same in both themes."],
+  ["prisma-cyan", "Prisma brand color; same in both themes."],
+  ["prisma-yellow", "Prisma brand color; same in both themes."],
+  ["prisma-red", "Prisma brand color; same in both themes."],
 ] as const;
 
 const Swatch = ({ name }: { name: string }) => (

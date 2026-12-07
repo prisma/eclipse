@@ -45,9 +45,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --color-prism-cyan: var(--prism-cyan);
-  --color-prism-yellow: var(--prism-yellow);
-  --color-prism-red: var(--prism-red);
+  --color-prisma-cyan: var(--prisma-cyan);
+  --color-prisma-yellow: var(--prisma-yellow);
+  --color-prisma-red: var(--prisma-red);
 
   --text-*: initial;
   --text-2xs: var(--font-size-2xs);
@@ -134,10 +134,10 @@
   --chart-5: var(--muted-foreground);
 
   /* Brand anchors of the Prisma mark; identical in both themes. */
-  --prism-cyan: #04d5e7;
-  --prism-yellow: #febe29;
-  --prism-red: #fe4352;
-  --prism-tile: #ffffff;
+  --prisma-cyan: #04d5e7;
+  --prisma-yellow: #febe29;
+  --prisma-red: #fe4352;
+  --prisma-tile: #ffffff;
 
   --font-family-sans:
     "DM Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans",
@@ -202,7 +202,7 @@
   --border: #34343a;
   --border-weak: #29292d;
   --input-background: #171717;
-  --ring: var(--prism-cyan);
+  --ring: var(--prisma-cyan);
   --success: #2dd4bf;
   --warning: #fb923c;
   --info: #60a5fa;
