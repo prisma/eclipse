@@ -211,21 +211,22 @@ export function useAnimatedYDomains({
     }
     prevTargetSignatureRef.current = targetSignature;
 
-    if (tweenOnTargetChange && chartPhase === "ready") {
-      const control = tweenDomains({
-        animatedRef,
-        destination: targetRef.current,
-        durationMs,
-        enabled,
-        onSettled: () => onSettledRef.current?.(),
-        reducedMotion,
-        setAnimatedByAxis,
-      });
-
-      return () => control?.stop();
+    if (!tweenOnTargetChange || chartPhase !== "ready") {
+      snapDomains(targetRef.current, setAnimatedByAxis, animatedRef);
+      return;
     }
 
-    snapDomains(targetRef.current, setAnimatedByAxis, animatedRef);
+    const control = tweenDomains({
+      animatedRef,
+      destination: targetRef.current,
+      durationMs,
+      enabled,
+      onSettled: () => onSettledRef.current?.(),
+      reducedMotion,
+      setAnimatedByAxis,
+    });
+
+    return () => control?.stop();
   }, [
     chartPhase,
     durationMs,

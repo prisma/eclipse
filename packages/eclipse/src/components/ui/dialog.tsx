@@ -151,8 +151,8 @@ interface DialogBodyProps {
   description?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
-  /** Shows a close button in the header. */
-  onClose?: () => void;
+  /** Shows a close button in the header. It closes through the root `onOpenChange`. */
+  showCloseButton?: boolean;
   closeButtonClassName?: string;
   className?: string;
   size?: "default" | "large";
@@ -165,7 +165,7 @@ function DialogBody({
   description,
   children,
   footer,
-  onClose,
+  showCloseButton = false,
   closeButtonClassName,
   className,
   size = "default",
@@ -188,11 +188,8 @@ function DialogBody({
             <DialogDescription>{description}</DialogDescription>
           ) : null}
         </div>
-        {onClose ? (
-          <DialogCloseButton
-            className={closeButtonClassName}
-            onClick={onClose}
-          />
+        {showCloseButton ? (
+          <DialogCloseButton className={closeButtonClassName} />
         ) : null}
       </DialogHeader>
       <div className="min-h-0 flex-1 overflow-auto px-7 pt-4 pb-2">
