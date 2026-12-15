@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "eclipse",
-  "homepage": "https://github.com/prisma/eclipse",
+  "homepage": "https://eclipse.prisma.io",
   "items": [
     {
       "name": "base",
@@ -151,6 +151,20 @@
       "files": [
         {
           "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A day picker for single dates, multiple dates and ranges.",
+      "dependencies": ["react-day-picker@9.14.0", "lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -474,6 +488,20 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A form control for checked, unchecked and mixed states.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "code",
       "type": "registry:ui",
       "title": "Code",
@@ -487,6 +515,24 @@
       "files": [
         {
           "path": "src/components/ui/code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A searchable picker with custom options and a single selected value.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
           "type": "registry:ui"
         }
       ]

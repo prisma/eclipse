@@ -1,0 +1,47 @@
+---
+title: Combobox
+description: Search a list and select one option.
+---
+
+import { ComboboxExample } from "@/components/examples/combobox-example";
+
+<Install item="combobox" />
+
+## Search
+
+Type on the trigger to start a search. Use the arrow keys to move through the results, Enter to select and Escape to close.
+
+<Preview>
+  <ComboboxExample />
+</Preview>
+
+```tsx
+const [city, setCity] = useState<string | null>(null);
+
+<Combobox
+  aria-label="Region"
+  data={[
+    { label: "Frankfurt", value: "fra" },
+    { label: "London", value: "lhr" },
+  ]}
+  onChange={setCity}
+  placeholder="Choose a region"
+  value={city}
+/>;
+```
+
+## Loading
+
+Open the list to see the loading state.
+
+<Preview>
+  <ComboboxExample loading />
+</Preview>
+
+## Props
+
+Each option needs a unique string `value` and a `label`. Set `disabled` on unavailable options.
+Pass `null` as the selected value to show the placeholder. The `onChange` callback receives the value and the full option.
+
+By default, search matches labels regardless of case. Use `filter(option, search)` to search other fields.
+Customize rows with `renderOption({ option, selected })`, the trigger with `renderValue(option)`, and the popup with `emptyMessage` or `footer`.

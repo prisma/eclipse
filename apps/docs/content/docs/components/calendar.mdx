@@ -1,0 +1,28 @@
+---
+title: Calendar
+description: Pick a date or a range of dates.
+---
+
+import { CalendarExample } from "@/components/examples/calendar-example";
+
+<Install item="calendar" />
+
+## Single date
+
+Use the arrow keys to move between days. Press Enter or Space to select the focused day.
+
+<Preview>
+  <CalendarExample />
+</Preview>
+
+```tsx
+const [day, setDay] = useState<Date>();
+
+<Calendar mode="single" selected={day} onSelect={setDay} />;
+```
+
+## Props
+
+Calendar accepts [DayPicker props](https://daypicker.dev/docs/selection-modes).
+Use `mode="multiple"` for separate dates or `mode="range"` for an interval.
+Pass `disabled` to exclude dates and `defaultMonth` to control the initial month.
