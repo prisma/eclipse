@@ -1,0 +1,33 @@
+---
+title: Checkbox
+description: Select one or more independent options.
+---
+
+import { Checkbox } from "eclipse/components/ui/checkbox";
+
+<Install item="checkbox" />
+
+## With a label
+
+<Preview>
+  <label className="flex items-center gap-2 text-sm">
+    <Checkbox defaultChecked />
+    Email notifications
+  </label>
+</Preview>
+
+## States
+
+<Preview>
+  <Checkbox aria-label="Unchecked" />
+  <Checkbox aria-label="Checked" defaultChecked />
+  <Checkbox aria-label="Mixed" indeterminate />
+  <Checkbox aria-label="Disabled" disabled />
+  <Checkbox aria-label="Disabled and checked" defaultChecked disabled />
+</Preview>
+
+## Props
+
+Use `checked` and `onCheckedChange` for a controlled checkbox, or `defaultChecked` for an initial value.
+Set `indeterminate` when only some items in a group are selected.
+Other props go to [Base UI Checkbox](https://base-ui.com/react/components/checkbox).

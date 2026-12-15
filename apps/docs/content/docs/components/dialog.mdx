@@ -106,7 +106,7 @@ import { DialogControlledExample } from "@/components/examples/dialog-example";
 
 ## Controlled
 
-Control `open` with `onOpenChange`. `disablePointerDismissal` keeps the dialog open when the person clicks outside. `onClose` on `DialogBody` adds a close button to its header.
+Control `open` with `onOpenChange`. `disablePointerDismissal` keeps the dialog open when the person clicks outside. `showCloseButton` on `DialogBody` adds a close button to its header; it closes through `onOpenChange`.
 
 <Preview>
   <DialogControlledExample />
@@ -156,7 +156,7 @@ Other props go to Base UI `Dialog.Popup`.
 | `title`                | `ReactNode`                  | -           |
 | `description`          | `ReactNode`                  | -           |
 | `footer`               | `ReactNode`                  | -           |
-| `onClose`              | `() => void`                 | -           |
+| `showCloseButton`      | `boolean`                    | `false`     |
 | `closeButtonClassName` | `string`                     | -           |
 | `size`                 | `"default" \| "large"`       | `"default"` |
 | `tone`                 | `"default" \| "destructive"` | `"default"` |

@@ -6,6 +6,7 @@ on:
       - "packages/eclipse/**"
       - "apps/docs/public/r/**"
       - "scripts/check-registry.mjs"
+      - "scripts/check-consumer.mjs"
       - ".github/workflows/registry-check.yml"
 
 concurrency:
@@ -37,3 +38,6 @@ jobs:
 
       - name: Run registry checks
         run: node scripts/check-registry.mjs
+
+      - name: Install and type-check Eclipse in a clean consumer
+        run: node scripts/check-consumer.mjs

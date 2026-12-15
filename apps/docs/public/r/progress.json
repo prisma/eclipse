@@ -9,8 +9,7 @@
     {
       "path": "src/components/ui/progress.tsx",
       "content": "import { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\n\nimport { cn } from \"@/lib/utils\";\n\n/** Progress bar. Set its height with `className`; a `null` value is indeterminate. */\nexport function Progress({\n  className,\n  ...props\n}: ProgressPrimitive.Root.Props) {\n  return (\n    <ProgressPrimitive.Root\n      className={cn(\"h-2 w-full\", className)}\n      data-slot=\"progress\"\n      {...props}\n    >\n      <ProgressPrimitive.Track\n        className=\"relative block size-full overflow-hidden rounded-full bg-muted\"\n        data-slot=\"progress-track\"\n      >\n        <ProgressPrimitive.Indicator\n          className=\"block bg-primary transition-[width] duration-300 data-indeterminate:h-full data-indeterminate:w-1/3 data-indeterminate:animate-pulse\"\n          data-slot=\"progress-indicator\"\n        />\n      </ProgressPrimitive.Track>\n    </ProgressPrimitive.Root>\n  );\n}\n",
-      "type": "registry:ui",
-      "target": "components/ui/progress.tsx"
+      "type": "registry:ui"
     }
   ],
   "type": "registry:ui"

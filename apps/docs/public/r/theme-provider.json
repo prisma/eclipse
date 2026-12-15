@@ -9,8 +9,7 @@
     {
       "path": "src/components/ui/theme-provider.tsx",
       "content": "import { ThemeProvider as NextThemeProvider } from \"next-themes\";\nimport type { ComponentProps } from \"react\";\n\n/** Puts the `dark` class on `<html>` and follows the system theme by default. */\nfunction ThemeProvider(props: ComponentProps<typeof NextThemeProvider>) {\n  return (\n    <NextThemeProvider\n      attribute=\"class\"\n      defaultTheme=\"system\"\n      enableSystem\n      {...props}\n    />\n  );\n}\n\nexport { ThemeProvider };\n",
-      "type": "registry:ui",
-      "target": "components/ui/theme-provider.tsx"
+      "type": "registry:ui"
     }
   ],
   "type": "registry:ui"

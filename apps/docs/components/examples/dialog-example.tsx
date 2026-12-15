@@ -27,7 +27,7 @@ export const DialogControlledExample = () => {
                 <Button onClick={() => setOpen(false)}>Save</Button>
               </>
             }
-            onClose={() => setOpen(false)}
+            showCloseButton
             title="Edit name"
           >
             <p className="text-muted-foreground text-sm">
