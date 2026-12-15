@@ -110,9 +110,16 @@ try {
   }
   await run("pnpm", ["exec", "tsc", "--noEmit"], { cwd });
 } catch (error) {
-  console.error(error.stdout, error.stderr);
+  if (error.stdout) {
+    process.stderr.write(error.stdout);
+  }
+  if (error.stderr) {
+    process.stderr.write(error.stderr);
+  }
   throw error;
 } finally {
-  server.close();
+  if (server.listening) {
+    server.close();
+  }
   await rm(cwd, { force: true, recursive: true });
 }
