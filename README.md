@@ -3,7 +3,7 @@
 Eclipse is Prisma's design system: design tokens, React components built on [Base UI](https://base-ui.com) and Tailwind CSS, and the rules for using them. Apps install components with the shadcn CLI and own the installed source.
 
 ```bash
-# components.json: "registries": { "@eclipse": "https://eclipse.prisma.build/r/{name}.json" }
+# components.json: "registries": { "@eclipse": "https://eclipse.prisma.io/r/{name}.json" }
 npx shadcn@latest add @eclipse/base @eclipse/button
 ```
 
@@ -38,6 +38,7 @@ This repository holds the components, the docs site, and the registry the docs s
 pnpm install
 pnpm --filter docs dev               # docs at http://localhost:3000
 pnpm --filter eclipse build:registry # rebuild apps/docs/public/r/
+node scripts/check-consumer.mjs      # install and type-check the built registry in a temporary app
 pnpm check                           # lint + format check (Ultracite)
 pnpm fix                             # auto-fix lint + format
 ```
@@ -84,10 +85,10 @@ The `base-ui` skill chains into `eclipse-registry` — when adding a component, 
 
 ## CI
 
-| Workflow             | Trigger                                                                          | Purpose                                                                                                                                                                                  |
-| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lint.yml`           | Every PR                                                                         | Runs `ultracite check` across the repo.                                                                                                                                                  |
-| `registry-check.yml` | PRs touching `packages/eclipse/**`, `apps/docs/public/r/**`, or the check script | Verifies every component is registered in `registry.json`, that registered files exist, and that committed registry artifacts match a fresh `shadcn build` (structural JSON comparison). |
+| Workflow             | Trigger                                                      | Purpose                                                                                                                                  |
+| -------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `lint.yml`           | Every PR                                                     | Runs `ultracite check` across the repo.                                                                                                  |
+| `registry-check.yml` | PRs touching Eclipse, registry artifacts, or registry checks | Checks the manifest and generated JSON, then installs all UI items in a clean app with custom aliases and runs strict TypeScript checks. |
 
 GitHub rulesets enforce these checks plus PR review on `main`. Repo admins can bypass for emergencies via the merge-box "Merge without waiting for requirements to be met" option.
 
