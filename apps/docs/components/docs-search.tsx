@@ -112,7 +112,7 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
       <button
         aria-haspopup="dialog"
         aria-label="Search docs"
-        className="docs-search col-start-1 row-start-1 flex h-9 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-lg text-left text-muted-foreground text-sm hover:text-foreground max-md:absolute max-md:top-2.5 max-md:right-3 max-md:w-9 md:mt-7 md:border md:border-border-weak md:bg-card md:px-2.5 md:shadow-sm"
+        className="docs-search col-start-1 row-start-1 flex h-9 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-lg text-left text-muted-foreground text-sm hover:text-foreground max-md:absolute max-md:top-1 max-md:right-3 max-md:w-9 md:mt-7 md:border md:border-border-weak md:bg-card md:px-2.5 md:shadow-sm"
         onClick={(event) => setOpener(event.currentTarget)}
         type="button"
       >

@@ -10,8 +10,8 @@ const DocsLayout = ({ children }: { children: ReactNode }) => {
   const tree = source.getPageTree();
   return (
     <div className="docs-shell flex h-dvh flex-col overflow-hidden bg-canvas">
-      <header className="border-border-weak border-b bg-sidebar">
-        <div className="docs-frame flex h-14 items-center gap-3 md:h-16">
+      <header className="h-11 shrink-0 border-border-weak border-b bg-sidebar md:h-12">
+        <div className="docs-frame flex h-full items-center gap-3">
           <MobileNavigation tree={tree} />
           <Link
             aria-label="Eclipse home"
