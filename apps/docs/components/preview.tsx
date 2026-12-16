@@ -1,5 +1,6 @@
 "use client";
 
+import { PortalClassName } from "eclipse/components/ui/portal";
 import type { ReactNode } from "react";
 
 // Static form IDs in the second example must point to its own controls.
@@ -27,7 +28,7 @@ export const PreviewPair = ({ children }: { children: ReactNode }) => (
       ref={scopeDarkLabels}
       className="dark min-h-32 min-w-0 flex-wrap items-center justify-center-safe gap-3 overflow-x-auto bg-card p-4 text-foreground sm:p-6"
     >
-      {children}
+      <PortalClassName value="dark text-foreground">{children}</PortalClassName>
     </div>
   </div>
 );

@@ -574,7 +574,8 @@
       "registryDependencies": [
         "@eclipse/base",
         "@eclipse/utils",
-        "@eclipse/input"
+        "@eclipse/input",
+        "@eclipse/portal"
       ],
       "files": [
         {
@@ -608,7 +609,11 @@
       "title": "Dropdown menu",
       "description": "A list of actions or options that opens from a button.",
       "dependencies": ["@base-ui/react", "lucide-react"],
-      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/portal"
+      ],
       "files": [
         {
           "path": "src/components/ui/dropdown-menu.tsx",
@@ -823,7 +828,11 @@
       "title": "Popover",
       "description": "A floating panel anchored to its trigger.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/portal"
+      ],
       "files": [
         {
           "path": "src/components/ui/popover.tsx",
@@ -841,6 +850,20 @@
       "files": [
         {
           "path": "src/components/ui/prisma-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "portal",
+      "type": "registry:ui",
+      "title": "Portal",
+      "description": "Carries scoped theme classes to overlay roots mounted outside the page.",
+      "dependencies": [],
+      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/portal.tsx",
           "type": "registry:ui"
         }
       ]
@@ -879,7 +902,11 @@
       "title": "Select",
       "description": "Picks one value from a list of options.",
       "dependencies": ["@base-ui/react", "lucide-react"],
-      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/portal"
+      ],
       "files": [
         {
           "path": "src/components/ui/select.tsx",
@@ -907,7 +934,11 @@
       "title": "Sheet",
       "description": "A panel that slides in from an edge of the screen.",
       "dependencies": ["@base-ui/react", "lucide-react"],
-      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/portal"
+      ],
       "files": [
         {
           "path": "src/components/ui/sheet.tsx",
@@ -1097,7 +1128,11 @@
       "title": "Tooltip",
       "description": "A short label shown on hover or focus.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+      "registryDependencies": [
+        "@eclipse/base",
+        "@eclipse/utils",
+        "@eclipse/portal"
+      ],
       "files": [
         {
           "path": "src/components/ui/tooltip.tsx",

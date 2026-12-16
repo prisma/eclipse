@@ -112,14 +112,13 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
       <button
         aria-haspopup="dialog"
         aria-label="Search components"
-        className="relative col-start-1 row-start-1 mx-3 mb-3 flex h-8 min-w-0 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-left text-muted-foreground text-sm hover:text-foreground md:mb-0"
+        className="docs-search relative col-start-1 row-start-1 mx-3 mb-3 flex h-8 min-w-0 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-left text-muted-foreground text-sm hover:text-foreground md:mb-0"
         onClick={(event) => setOpener(event.currentTarget)}
         type="button"
       >
         <Search aria-hidden className="size-3.5 shrink-0" />
         <span className="flex-1 truncate">Search components</span>
         <kbd className="font-mono text-2xs">⌘ K</kbd>
-        <span aria-hidden className="dark split-paper rounded-r-lg" />
       </button>
       {opener ? (
         <div className="fixed inset-0 z-40 bg-background/70">

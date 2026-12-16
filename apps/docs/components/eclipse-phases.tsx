@@ -5,10 +5,21 @@ export const EclipsePhases = () => (
   <svg
     aria-hidden
     className="eclipse-phases pointer-events-none absolute left-1/2 -translate-x-1/2"
-    fill="currentColor"
+    fill="url(#phase-ink)"
     viewBox="-132 -32 264 64"
   >
-    <g fill="none" stroke="currentColor">
+    <defs>
+      <linearGradient
+        gradientUnits="userSpaceOnUse"
+        id="phase-ink"
+        x1="-132"
+        x2="132"
+      >
+        <stop offset="50%" stopColor="currentColor" />
+        <stop offset="50%" stopColor="var(--phase-ink, currentColor)" />
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#phase-ink)">
       <path
         d="M-131 0H-103 M-80 0H-65 M-45 0H-31 M31 0H45 M65 0H80 M103 0H131"
         opacity=".45"

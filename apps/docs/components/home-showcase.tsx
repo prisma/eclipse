@@ -19,6 +19,7 @@ import { EmptyStateCard } from "eclipse/components/ui/empty-state-card";
 import { Field, FieldGroup, FieldLabel } from "eclipse/components/ui/field";
 import { Input } from "eclipse/components/ui/input";
 import { MetricsSummaryCard } from "eclipse/components/ui/metrics-summary-card";
+import { PortalClassName } from "eclipse/components/ui/portal";
 import { Progress } from "eclipse/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "eclipse/components/ui/radio-group";
 import { Select } from "eclipse/components/ui/select";
@@ -47,6 +48,8 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
+
+import { useDocsTheme } from "@/components/theme-picker";
 
 const compact = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 1,
@@ -440,19 +443,32 @@ const TemplatesCard = () => (
   </Card>
 );
 
-/** A masonry of live Eclipse components composed into console-like cards. */
-export const HomeShowcase = () => (
-  <div className="columns-1 gap-4 md:columns-2 xl:columns-4 [&>*]:mb-4 [&>*]:break-inside-avoid">
-    <PrimitivesCard />
-    <NavCards />
-    <MembersCard />
-    <QueriesCard />
-    <PlanCard />
-    <OperationsCard />
-    <CreateDatabaseCard />
-    <SpendLimitCard />
-    <ConnectionCard />
-    <BackupsCard />
-    <TemplatesCard />
-  </div>
-);
+const columnClass =
+  "min-w-0 gap-4 xl:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid";
+
+// Keep each card in one theme, even when its height changes.
+export const HomeShowcase = () => {
+  const { theme } = useDocsTheme();
+  const scope = theme === "system" ? "dark text-foreground" : undefined;
+  return (
+    <div className="grid gap-x-4 md:grid-cols-2">
+      <div className={columnClass}>
+        <PrimitivesCard />
+        <NavCards />
+        <MembersCard />
+        <QueriesCard />
+        <PlanCard />
+        <OperationsCard />
+      </div>
+      <div className={`${columnClass} ${scope ?? ""}`}>
+        <PortalClassName value={scope}>
+          <CreateDatabaseCard />
+          <SpendLimitCard />
+          <ConnectionCard />
+          <BackupsCard />
+          <TemplatesCard />
+        </PortalClassName>
+      </div>
+    </div>
+  );
+};

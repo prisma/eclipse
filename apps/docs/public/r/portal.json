@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portal",
+  "title": "Portal",
+  "description": "Carries scoped theme classes to overlay roots mounted outside the page.",
+  "dependencies": [],
+  "registryDependencies": ["@eclipse/base", "@eclipse/utils"],
+  "files": [
+    {
+      "path": "src/components/ui/portal.tsx",
+      "content": "\"use client\";\n\nimport { createContext, useContext } from \"react\";\nimport type { ComponentProps } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\n// Portals mount under body, outside any theme applied to the trigger's subtree.\nexport const PortalClassName = createContext<string | undefined>(undefined);\n\nexport function PortalRoot({ className, ...props }: ComponentProps<\"div\">) {\n  const scope = useContext(PortalClassName);\n  return <div {...props} className={cn(scope, className)} />;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

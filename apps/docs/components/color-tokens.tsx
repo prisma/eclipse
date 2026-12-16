@@ -37,7 +37,7 @@ const Swatch = ({ name }: { name: string }) => (
 
 /** Every Eclipse color token with its light and dark value. */
 export const ColorTokens = () => (
-  <table>
+  <table className="color-tokens">
     <thead>
       <tr>
         <th>Light</th>

@@ -45,7 +45,6 @@
 }
 
 .docs-panel {
-  /* Keep the frame inside the area covered by the split paper. */
   padding: 1px;
   border-radius: var(--radius-square-high);
   box-shadow:
@@ -61,30 +60,18 @@
     url("/panel-texture.webp") center / cover;
 }
 
-.split-canvas,
-.split-paper {
+.split-canvas {
   display: none;
   position: absolute;
   inset: 0 0 0 var(--split);
   pointer-events: none;
 }
 
-.system .split-canvas,
-.system .split-paper {
+.system .split-canvas {
   display: block;
 }
 
-/* The article and homepage use a single scrollable surface. Paired examples sit above it.
-   Invert the ink, then lift black to the neutral dark page token. */
-.split-paper {
-  left: 50%;
-  backdrop-filter: invert(1) hue-rotate(180deg);
-  background-color: rgb(from var(--background) 255 255 255 / calc(r / 255));
-}
-
 .example {
-  position: relative;
-  z-index: 0;
   display: grid;
   border-radius: var(--radius-square-high) var(--radius-square-high) 0 0;
   overflow: hidden;
@@ -95,41 +82,21 @@
   border-bottom: 1px solid var(--border-weak);
 }
 
-.example > .dark,
-.example-footer {
+.example > .dark {
   display: none;
 }
 
+.system .example > .dark {
+  display: flex;
+}
+
 @container (width >= 720px) {
-  .system .example > .dark {
-    display: flex;
-  }
-
   .system .example {
-    z-index: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Continue the dark card surface behind the shared code disclosure. */
-  .system .example-footer {
-    display: block;
-    position: absolute;
-    z-index: 1;
-    inset: 0 0 0 50%;
-    background: var(--card);
-    pointer-events: none;
-  }
-
-  .system details:not([open]) .example-footer {
-    border-bottom-right-radius: var(--radius-square-high);
   }
 }
 
 @media (width >= 48rem) {
-  .system button > .split-paper {
-    display: none;
-  }
-
   .docs-body {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   }
@@ -215,8 +182,12 @@ html.light .color-tokens tr > :nth-child(2) {
   font-size: 0.9em;
 }
 
-.prose-eclipse > pre {
+.prose-eclipse > pre > code {
+  display: block;
   overflow-x: auto;
+}
+
+.prose-eclipse > pre {
   border-radius: var(--radius-square);
   box-shadow: var(--card-hairline);
   background: var(--card);
@@ -242,4 +213,213 @@ html.light .color-tokens tr > :nth-child(2) {
   padding: 0.5rem;
   text-align: left;
   vertical-align: top;
+}
+
+/* The document has one selection, one scroll position and one set of controls.
+   Full-width surfaces split locally. Inline text and cells use the viewport
+   boundary so a word or row can cross the seam without changing layout. */
+.system .site-shell {
+  --phase-ink: var(--dark-foreground);
+  --split-card: linear-gradient(to right, var(--card) 50%, var(--dark-card) 0);
+  --split-border: linear-gradient(
+    to right,
+    var(--border) 50%,
+    var(--dark-border) 0
+  );
+  --split-ink: linear-gradient(
+    to right,
+    var(--foreground) var(--split),
+    var(--dark-foreground) 0
+  );
+  --split-muted-ink: linear-gradient(
+    to right,
+    var(--muted-foreground) var(--split),
+    var(--dark-muted-foreground) 0
+  );
+}
+
+.system .paper {
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--background) 97%, transparent) 50%,
+      color-mix(in srgb, var(--dark-background) 97%, transparent) 0
+    ),
+    url("/panel-texture.webp") center / cover;
+  box-shadow: var(--shadow-lower);
+  --edge: inset 0 0 0 1px var(--border-weak);
+  --dark-edge: inset 0 0 0 1px var(--dark-border-weak);
+}
+
+.system :is(.docs-card, .prose-eclipse > pre) {
+  position: relative;
+  background: var(--split-card);
+  box-shadow: none;
+  --edge: var(--card-hairline);
+  --dark-edge: var(--dark-card-hairline);
+}
+
+.system :is(.paper, .docs-card, .prose-eclipse > pre)::before,
+.system :is(.paper, .docs-card, .prose-eclipse > pre)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--edge);
+  clip-path: inset(-1px 50% -1px -1px);
+}
+
+.system :is(.paper, .docs-card, .prose-eclipse > pre)::after {
+  box-shadow: var(--dark-edge);
+  clip-path: inset(-1px -1px -1px 50%);
+}
+
+.system
+  :is(
+    article > header,
+    #props > div,
+    .example-code > [data-slot="code-block"]
+  ) {
+  border-image: var(--split-border) 1;
+}
+
+/* Paint each translucent layer over its own card, as in single-theme mode. */
+.system .docs-table table thead {
+  --tint: 40%;
+}
+.system
+  :is(
+    .example-code [data-slot="code-block"] > div,
+    .example-code [data-slot="code-block"] > div > div,
+    .docs-table table thead
+  ) {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    z-index: -1;
+    background: color-mix(in oklab, var(--muted) var(--tint, 35%), transparent);
+  }
+  &::after {
+    inset: 0 0 0 50%;
+    --muted: var(--dark-muted);
+  }
+}
+
+.system .home-intro a:last-child,
+.system .example-code [data-slot="copy-button"] {
+  --foreground: var(--dark-foreground);
+  --muted-foreground: var(--dark-muted-foreground);
+  --secondary: var(--dark-muted);
+  --accent: var(--dark-muted);
+  --ring: var(--prisma-cyan);
+}
+
+.system #props > summary > svg:last-child {
+  color: var(--dark-muted-foreground);
+}
+
+/* Collapsed table borders ignore border-image. Keep their space and paint one split rule per row. */
+.system .docs-table :is(thead tr, tbody tr:not(:last-child)),
+.system .prose-eclipse > table tr {
+  position: relative;
+  border-bottom-color: transparent;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--split-border);
+    pointer-events: none;
+  }
+}
+
+.system .prose-eclipse > table :is(th, td) {
+  border-bottom-color: transparent;
+}
+
+.system .docs-table table tr:hover {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--muted) 50%, transparent) 50%,
+    color-mix(in srgb, var(--dark-muted) 50%, transparent) 0
+  );
+}
+
+@media (forced-colors: none) {
+  .system
+    :is(
+      .home-intro > :is(h1, p),
+      article > header > *,
+      .prose-eclipse > :is(p, h2, h3, ul, ol),
+      #props > div > :is(p, h3, ul, ol),
+      .prose-eclipse :is(th, td):not(.example *),
+      .prose-eclipse > pre code,
+      .example-code pre code,
+      .prose-eclipse :is(strong, a):not(.example *)
+    ) {
+    background-image: var(--split-ink);
+    background-attachment: fixed;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .system
+    :is(
+      .home-intro > p,
+      article > header > :is(p, div),
+      .prose-eclipse > :is(p, ul, ol),
+      #props > div > :is(p, ul, ol),
+      .prose-eclipse th:not(.example *)
+    ) {
+    background-image: var(--split-muted-ink);
+  }
+
+  .system .docs-table {
+    --chip-ink: var(--split-ink);
+  }
+
+  .system .prose-eclipse :not(pre) > code:not([data-slot], .example *) {
+    background:
+      var(--chip-ink, var(--split-muted-ink)) fixed text,
+      linear-gradient(to right, var(--muted) var(--split), var(--dark-muted) 0)
+        fixed;
+    color: transparent;
+  }
+}
+
+@media (width < 48rem) {
+  .system .docs-search {
+    border-color: transparent;
+    background:
+      linear-gradient(to right, var(--background) 50%, var(--dark-background) 0)
+        padding-box,
+      var(--split-border) border-box;
+  }
+
+  .system .docs-search kbd {
+    color: var(--dark-muted-foreground);
+  }
+
+  @media (forced-colors: none) {
+    .system .docs-search span {
+      background: var(--split-muted-ink) fixed text;
+      color: transparent;
+    }
+  }
+}
+
+.docs-table tbody td:first-child {
+  white-space: nowrap;
+}
+
+@container (width < 640px) {
+  .docs-table :is(th, td) {
+    padding-inline: 0.5rem;
+  }
 }

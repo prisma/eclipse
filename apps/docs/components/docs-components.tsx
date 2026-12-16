@@ -23,10 +23,9 @@ const ExampleCode = ({
   source: string;
 }) => (
   <details
-    className={`group/code min-w-0 rounded-lg bg-card text-foreground ${embedded ? "" : "shadow-hairline"}`}
+    className={`example-code group/code min-w-0 text-foreground ${embedded ? "" : "docs-card rounded-lg bg-card shadow-hairline"}`}
   >
-    <summary className={`relative ${summaryClass}`}>
-      {embedded && <span aria-hidden className="dark example-footer" />}
+    <summary className={summaryClass}>
       <CodeXml aria-hidden className="size-3.5" />
       <span className="group-open/code:hidden">View code</span>
       <span className="hidden group-open/code:inline">Hide code</span>
@@ -52,7 +51,7 @@ const Preview = ({
   children: ReactNode;
   source: string;
 }) => (
-  <div className="not-prose min-w-0 rounded-lg bg-card shadow-hairline">
+  <div className="docs-card not-prose min-w-0 rounded-lg bg-card shadow-hairline">
     <PreviewPair>{children}</PreviewPair>
     <ExampleCode embedded source={source} />
   </div>
@@ -60,7 +59,7 @@ const Preview = ({
 
 const PropsReference = ({ children }: { children: ReactNode }) => (
   <details
-    className="group/props mt-4 rounded-lg bg-card shadow-hairline"
+    className="docs-card group/props mt-4 rounded-lg bg-card shadow-hairline"
     id="props"
   >
     <summary className={summaryClass}>
@@ -75,7 +74,7 @@ const PropsReference = ({ children }: { children: ReactNode }) => (
 );
 
 const ReferenceTable = (props: ComponentProps<"table">) => (
-  <div className="min-w-0 overflow-hidden rounded-lg bg-card text-foreground shadow-hairline">
+  <div className="docs-card docs-table min-w-0 rounded-lg [&>[data-slot=table-container]]:rounded-lg bg-card text-foreground shadow-hairline">
     <Table surface="embedded" {...props} />
   </div>
 );

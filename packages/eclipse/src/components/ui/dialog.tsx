@@ -6,6 +6,7 @@ import { useId } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { Input } from "@/components/ui/input";
+import { PortalRoot } from "@/components/ui/portal";
 import { cn } from "@/lib/utils";
 
 function Dialog(props: DialogPrimitive.Root.Props) {
@@ -17,7 +18,13 @@ function DialogTrigger(props: DialogPrimitive.Trigger.Props) {
 }
 
 function DialogPortal(props: DialogPrimitive.Portal.Props) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+  return (
+    <DialogPrimitive.Portal
+      render={<PortalRoot />}
+      data-slot="dialog-portal"
+      {...props}
+    />
+  );
 }
 
 function DialogClose(props: DialogPrimitive.Close.Props) {

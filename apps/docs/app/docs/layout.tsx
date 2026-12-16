@@ -8,8 +8,8 @@ import { ThemePicker } from "@/components/theme-picker";
 import { source } from "@/lib/source";
 
 const DocsLayout = ({ children }: { children: ReactNode }) => (
-  <div className="site-shell docs-shell flex h-dvh flex-col overflow-hidden bg-canvas">
-    <div aria-hidden className="dark split-canvas bg-canvas" />
+  <div className="site-shell docs-shell flex h-dvh flex-col overflow-hidden bg-sidebar">
+    <div aria-hidden className="dark split-canvas bg-sidebar" />
     <header className="relative flex h-11 shrink-0 items-center px-4">
       <Link
         aria-label="Eclipse home"
@@ -37,7 +37,6 @@ const DocsLayout = ({ children }: { children: ReactNode }) => (
       <DocsSidebar tree={source.getPageTree()} />
       <main className="docs-panel paper relative mx-3 mb-3 min-w-0 overflow-hidden md:col-start-2 md:row-span-2 md:row-start-1 md:ml-0">
         <div className="docs-scroll relative h-full">{children}</div>
-        <div aria-hidden className="dark split-paper" />
       </main>
     </div>
   </div>

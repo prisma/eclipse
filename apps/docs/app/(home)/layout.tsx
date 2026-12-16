@@ -44,7 +44,6 @@ const HomeLayout = ({ children }: { children: ReactNode }) => {
       </header>
       <main className="docs-panel paper relative mx-3 mb-3 flex-1 overflow-hidden">
         {children}
-        <div aria-hidden className="dark split-paper" />
       </main>
     </div>
   );
