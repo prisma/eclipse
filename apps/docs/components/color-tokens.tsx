@@ -1,8 +1,9 @@
 const COLORS = [
   ["background", "Page surface."],
-  ["canvas", "The surface behind pages and sidebars."],
+  ["canvas", "The surface behind the page."],
+  ["sidebar", "The workspace sidebar and header."],
   ["foreground", "Body text and icons."],
-  ["card", "Cards; the page color, set apart by a hairline."],
+  ["card", "Cards match the page in light mode and are lighter in dark mode."],
   ["popover", "Menus, popovers and tooltips."],
   ["primary", "Primary actions; near-black on light, near-white on dark."],
   ["success", "Success states."],

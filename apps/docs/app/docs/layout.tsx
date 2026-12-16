@@ -7,7 +7,7 @@ import { DocsSidebar } from "@/components/docs-sidebar";
 import { source } from "@/lib/source";
 
 const DocsLayout = ({ children }: { children: ReactNode }) => (
-  <div className="flex h-dvh flex-col overflow-hidden bg-canvas">
+  <div className="flex h-dvh flex-col overflow-hidden bg-sidebar">
     <header className="flex h-11 shrink-0 items-center justify-between pr-3 pl-4">
       <Link className="flex items-center gap-2" href="/">
         <PrismaMark className="size-4.5" />

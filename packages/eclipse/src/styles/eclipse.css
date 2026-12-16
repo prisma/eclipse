@@ -17,6 +17,7 @@
   --color-*: initial;
   --color-background: var(--background);
   --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -103,6 +104,7 @@
 
   --background: #ffffff;
   --canvas: oklch(0.97 0.0029 264.54);
+  --sidebar: var(--canvas);
   --foreground: #1a1a19;
   --card: #ffffff;
   --card-foreground: #1a1a19;
@@ -176,15 +178,14 @@
   --overlay-backdrop-weak: rgb(0 0 0 / 0.04);
 }
 
-/* Dark surfaces express elevation by luminance: canvas is the desk behind the
-   header and sidebar, background the page sheet on it. As in light mode, cards
-   share the page color and stand apart by their hairline. Matches the Prisma
-   Console. Omitted tokens keep their light value. */
+/* In Console the page sits just above the canvas. The sidebar and header
+   share a lighter surface, and cards stand out against the page. */
 .dark {
   color-scheme: dark;
 
-  --background: #171717;
-  --canvas: #141414;
+  --background: #0e0e0e;
+  --canvas: oklch(0.16 0 0);
+  --sidebar: oklch(0.19 0 0);
   --foreground: oklch(0.94 0 0);
   --card: #171717;
   --card-foreground: var(--foreground);
