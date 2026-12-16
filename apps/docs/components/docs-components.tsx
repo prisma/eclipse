@@ -15,9 +15,18 @@ import { PreviewPair } from "@/components/preview";
 const summaryClass =
   "flex cursor-pointer list-none items-center gap-2 rounded-md px-4 py-2.5 font-medium text-muted-foreground text-xs hover:text-foreground focus-visible:outline-ring [&::-webkit-details-marker]:hidden";
 
-const ExampleCode = ({ source }: { source: string }) => (
-  <details className="group/code min-w-0 rounded-lg bg-card text-foreground [.prose-eclipse>&]:shadow-hairline">
-    <summary className={summaryClass}>
+const ExampleCode = ({
+  embedded = false,
+  source,
+}: {
+  embedded?: boolean;
+  source: string;
+}) => (
+  <details
+    className={`group/code min-w-0 rounded-lg bg-card text-foreground ${embedded ? "" : "shadow-hairline"}`}
+  >
+    <summary className={`relative ${summaryClass}`}>
+      {embedded && <span aria-hidden className="dark example-footer" />}
       <CodeXml aria-hidden className="size-3.5" />
       <span className="group-open/code:hidden">View code</span>
       <span className="hidden group-open/code:inline">Hide code</span>
@@ -45,7 +54,7 @@ const Preview = ({
 }) => (
   <div className="not-prose min-w-0 rounded-lg bg-card shadow-hairline">
     <PreviewPair>{children}</PreviewPair>
-    <ExampleCode source={source} />
+    <ExampleCode embedded source={source} />
   </div>
 );
 
