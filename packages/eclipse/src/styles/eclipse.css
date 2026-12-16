@@ -96,7 +96,10 @@
   font-feature-settings: var(--font-feature-settings-sans);
 }
 
-:root {
+/* A nested light surface can opt out of a dark ancestor, including in portals. */
+:root,
+.light {
+  color-scheme: light;
   /* Also available to surfaces that compare both themes side by side. */
   --dark-background: #0e0e0e;
   --dark-foreground: oklch(0.94 0 0);

@@ -133,3 +133,7 @@ Wrap a field in `FieldLabel` to make the whole card clickable. A checked control
 | `FieldError`  | `errors`      | `Array<{ message?: string } \| undefined>`   | -            |
 
 Every part also accepts the props of its element: `FieldSet` a `<fieldset>`, `FieldLegend` a `<legend>`, `FieldLabel` a `<label>`, `FieldDescription` a `<p>`, the rest a `<div>`.
+
+## How to use
+
+Group a control with its label, hint and error. Match the label’s `htmlFor` to the control’s `id`. When validation fails, mark the field and the control invalid and explain how to fix the value.

@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "eclipse/components/ui/table";
-import { ChevronDown, CodeXml, ListTree } from "lucide-react";
+import { ChevronDown, ListTree } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { PreviewPair } from "@/components/preview";
@@ -26,16 +26,15 @@ const ExampleCode = ({
     className={`example-code group/code min-w-0 text-foreground ${embedded ? "" : "docs-card rounded-lg bg-card shadow-hairline"}`}
   >
     <summary className={summaryClass}>
-      <CodeXml aria-hidden className="size-3.5" />
-      <span className="group-open/code:hidden">View code</span>
-      <span className="hidden group-open/code:inline">Hide code</span>
       <ChevronDown
         aria-hidden
-        className="size-3.5 group-open/code:rotate-180"
+        className="size-3.5 -rotate-90 group-open/code:rotate-0"
       />
+      <span className="group-open/code:hidden">Show code</span>
+      <span className="hidden group-open/code:inline">Hide code</span>
     </summary>
     <CodeBlock
-      className="max-h-96 overflow-auto border-border border-t"
+      className="max-h-96 overflow-auto border-border-weak border-t"
       language="tsx"
       variant="embedded"
     >
@@ -44,15 +43,17 @@ const ExampleCode = ({
   </details>
 );
 
-const Preview = ({
+export const Preview = ({
   children,
+  compact,
   source,
 }: {
   children: ReactNode;
+  compact?: boolean;
   source: string;
 }) => (
-  <div className="docs-card not-prose min-w-0 rounded-lg bg-card shadow-hairline">
-    <PreviewPair>{children}</PreviewPair>
+  <div className="docs-card not-prose min-w-0 overflow-hidden rounded-lg border border-border-weak bg-card">
+    <PreviewPair compact={compact}>{children}</PreviewPair>
     <ExampleCode embedded source={source} />
   </div>
 );

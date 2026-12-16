@@ -111,14 +111,16 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
     <>
       <button
         aria-haspopup="dialog"
-        aria-label="Search components"
-        className="docs-search relative col-start-1 row-start-1 mx-3 mb-3 flex h-8 min-w-0 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-left text-muted-foreground text-sm hover:text-foreground md:mb-0"
+        aria-label="Search docs"
+        className="docs-search col-start-1 row-start-1 flex h-9 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-lg text-left text-muted-foreground text-sm hover:text-foreground max-md:absolute max-md:top-2.5 max-md:right-3 max-md:w-9 md:mt-7 md:border md:border-border-weak md:bg-card md:px-2.5 md:shadow-sm"
         onClick={(event) => setOpener(event.currentTarget)}
         type="button"
       >
         <Search aria-hidden className="size-3.5 shrink-0" />
-        <span className="flex-1 truncate">Search components</span>
-        <kbd className="font-mono text-2xs">⌘ K</kbd>
+        <span className="flex-1 truncate max-md:hidden">Search docs</span>
+        <kbd className="rounded-sm border border-border-weak px-1 font-mono text-2xs max-md:hidden">
+          ⌘ K
+        </kbd>
       </button>
       {opener ? (
         <div className="fixed inset-0 z-40 bg-background/70">
@@ -130,7 +132,7 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
             type="button"
           />
           <div
-            aria-label="Search components"
+            aria-label="Search docs"
             aria-modal="true"
             className="fixed top-[52px] left-1/2 grid max-h-[min(520px,calc(100dvh-72px))] w-[min(520px,calc(100vw-32px))] -translate-x-1/2 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-lg"
             role="dialog"
@@ -145,14 +147,14 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
                 }
                 aria-controls={listboxId}
                 aria-expanded
-                aria-label="Search components"
+                aria-label="Search docs"
                 className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                 onChange={(event) => {
                   setQuery(event.target.value);
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleSearchKeyDown}
-                placeholder="Search components..."
+                placeholder="Search docs..."
                 ref={inputRef}
                 role="combobox"
                 value={query}

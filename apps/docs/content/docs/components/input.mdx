@@ -3,15 +3,16 @@ title: Input
 description: A single-line text field.
 ---
 
+import { InputStates } from "@/components/input-states";
 import { Input } from "eclipse/components/ui/input";
 
 <Install item="input" />
 
-## Default
+## States
 
-<Preview>
-  <Input aria-label="Name" className="max-w-64" placeholder="Ada Lovelace" />
-</Preview>
+Type in either theme to update both previews.
+
+<InputStates />
 
 ## Types
 
@@ -37,23 +38,6 @@ import { Input } from "eclipse/components/ui/input";
   <Input aria-label="Attachment" className="max-w-64" type="file" />
 </Preview>
 
-## States
-
-<Preview>
-  <Input
-    aria-label="Disabled"
-    className="max-w-64"
-    disabled
-    placeholder="Disabled"
-  />
-  <Input
-    aria-invalid
-    aria-label="Invalid"
-    className="max-w-64"
-    defaultValue="not-an-email"
-  />
-</Preview>
-
 Inside a Base UI `Field`, the input also picks up the field's label, description and validity (`data-invalid`).
 
 ## Props
@@ -65,3 +49,7 @@ Inside a Base UI `Field`, the input also picks up the field's label, description
 | `onValueChange` | `(value: string, eventDetails) => void` | -       |
 
 All other props go to [Base UI Input](https://base-ui.com/react/components/input).
+
+## How to use
+
+Give the input a persistent label and choose the type that matches the value. Use `aria-invalid` with a visible error message when validation fails. Use `readOnly` when someone still needs to copy the value.

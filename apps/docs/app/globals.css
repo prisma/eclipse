@@ -16,14 +16,6 @@
   --split: 50%;
 }
 
-@media (width >= 48rem) {
-  .docs-shell {
-    --sidebar-width: 270px;
-    /* The paper starts after the sidebar and ends 0.75rem before the edge. */
-    --split: calc(50% + (var(--sidebar-width) - 0.75rem) / 2);
-  }
-}
-
 .docs-scroll {
   overflow-y: auto;
 }
@@ -38,10 +30,6 @@
   &::-webkit-scrollbar {
     display: none;
   }
-}
-
-.docs-shell .docs-panel {
-  container-type: inline-size;
 }
 
 .docs-panel {
@@ -71,49 +59,9 @@
   display: block;
 }
 
-.example {
-  display: grid;
-  border-radius: var(--radius-square-high) var(--radius-square-high) 0 0;
-  overflow: hidden;
-}
-
-/* Each preview paints its own divider using its local theme. */
-.example > div {
-  border-bottom: 1px solid var(--border-weak);
-}
-
-.example > .dark {
-  display: none;
-}
-
-.system .example > .dark {
-  display: flex;
-}
-
-@container (width >= 720px) {
-  .system .example {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (width >= 48rem) {
-  .docs-body {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  }
-
-  .system .docs-shell .theme-picker {
-    left: var(--split);
-  }
-}
-
 .eclipse-phases {
   top: 2rem;
   width: 16.5rem;
-}
-
-article .eclipse-phases {
-  top: 0.5rem;
-  width: 8rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -134,42 +82,37 @@ article .eclipse-phases {
   mix-blend-mode: normal;
 }
 
-html.dark .color-tokens tr > :first-child,
-html.light .color-tokens tr > :nth-child(2) {
-  display: none;
-}
-
 .prose-eclipse {
   color: var(--muted-foreground);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
   text-wrap: pretty;
 }
 
-.prose-eclipse :is(h2, h3, strong, a) {
+.prose-eclipse :is(h2, h3, strong, a):not(.example *) {
   color: var(--foreground);
 }
 
-.prose-eclipse h2 {
+.prose-eclipse > h2 {
   margin-top: 1rem;
   font-size: var(--font-size-xl);
   line-height: var(--line-height-xl);
   font-weight: 600;
 }
 
-.prose-eclipse h3 {
+.prose-eclipse > h3 {
   margin-top: 1rem;
   font-size: var(--font-size-lg);
   line-height: var(--line-height-lg);
   font-weight: 600;
 }
 
-.prose-eclipse ul {
+.prose-eclipse ul:not(.example *, .token-list) {
   list-style: disc;
   padding-left: 1.25rem;
 }
 
-.prose-eclipse a {
+.prose-eclipse a:not(.example *) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -215,17 +158,9 @@ html.light .color-tokens tr > :nth-child(2) {
   vertical-align: top;
 }
 
-/* The document has one selection, one scroll position and one set of controls.
-   Full-width surfaces split locally. Inline text and cells use the viewport
-   boundary so a word or row can cross the seam without changing layout. */
 .system .site-shell {
   --phase-ink: var(--dark-foreground);
-  --split-card: linear-gradient(to right, var(--card) 50%, var(--dark-card) 0);
-  --split-border: linear-gradient(
-    to right,
-    var(--border) 50%,
-    var(--dark-border) 0
-  );
+
   --split-ink: linear-gradient(
     to right,
     var(--foreground) var(--split),
@@ -251,16 +186,8 @@ html.light .color-tokens tr > :nth-child(2) {
   --dark-edge: inset 0 0 0 1px var(--dark-border-weak);
 }
 
-.system :is(.docs-card, .prose-eclipse > pre) {
-  position: relative;
-  background: var(--split-card);
-  box-shadow: none;
-  --edge: var(--card-hairline);
-  --dark-edge: var(--dark-card-hairline);
-}
-
-.system :is(.paper, .docs-card, .prose-eclipse > pre)::before,
-.system :is(.paper, .docs-card, .prose-eclipse > pre)::after {
+.system .paper::before,
+.system .paper::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -270,49 +197,12 @@ html.light .color-tokens tr > :nth-child(2) {
   clip-path: inset(-1px 50% -1px -1px);
 }
 
-.system :is(.paper, .docs-card, .prose-eclipse > pre)::after {
+.system .paper::after {
   box-shadow: var(--dark-edge);
   clip-path: inset(-1px -1px -1px 50%);
 }
 
-.system
-  :is(
-    article > header,
-    #props > div,
-    .example-code > [data-slot="code-block"]
-  ) {
-  border-image: var(--split-border) 1;
-}
-
-/* Paint each translucent layer over its own card, as in single-theme mode. */
-.system .docs-table table thead {
-  --tint: 40%;
-}
-.system
-  :is(
-    .example-code [data-slot="code-block"] > div,
-    .example-code [data-slot="code-block"] > div > div,
-    .docs-table table thead
-  ) {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0 50% 0 0;
-    z-index: -1;
-    background: color-mix(in oklab, var(--muted) var(--tint, 35%), transparent);
-  }
-  &::after {
-    inset: 0 0 0 50%;
-    --muted: var(--dark-muted);
-  }
-}
-
-.system .home-intro a:last-child,
-.system .example-code [data-slot="copy-button"] {
+.system .home-intro a:last-child {
   --foreground: var(--dark-foreground);
   --muted-foreground: var(--dark-muted-foreground);
   --secondary: var(--dark-muted);
@@ -320,106 +210,156 @@ html.light .color-tokens tr > :nth-child(2) {
   --ring: var(--prisma-cyan);
 }
 
-.system #props > summary > svg:last-child {
-  color: var(--dark-muted-foreground);
-}
-
-/* Collapsed table borders ignore border-image. Keep their space and paint one split rule per row. */
-.system .docs-table :is(thead tr, tbody tr:not(:last-child)),
-.system .prose-eclipse > table tr {
-  position: relative;
-  border-bottom-color: transparent;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 1px;
-    background: var(--split-border);
-    pointer-events: none;
-  }
-}
-
-.system .prose-eclipse > table :is(th, td) {
-  border-bottom-color: transparent;
-}
-
-.system .docs-table table tr:hover {
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--muted) 50%, transparent) 50%,
-    color-mix(in srgb, var(--dark-muted) 50%, transparent) 0
-  );
-}
-
 @media (forced-colors: none) {
-  .system
-    :is(
-      .home-intro > :is(h1, p),
-      article > header > *,
-      .prose-eclipse > :is(p, h2, h3, ul, ol),
-      #props > div > :is(p, h3, ul, ol),
-      .prose-eclipse :is(th, td):not(.example *),
-      .prose-eclipse > pre code,
-      .example-code pre code,
-      .prose-eclipse :is(strong, a):not(.example *)
-    ) {
+  .system .home-intro :is(h1, p) {
     background-image: var(--split-ink);
     background-attachment: fixed;
     background-clip: text;
     color: transparent;
   }
-
-  .system
-    :is(
-      .home-intro > p,
-      article > header > :is(p, div),
-      .prose-eclipse > :is(p, ul, ol),
-      #props > div > :is(p, ul, ol),
-      .prose-eclipse th:not(.example *)
-    ) {
+  .system .home-intro p {
     background-image: var(--split-muted-ink);
   }
+}
 
-  .system .docs-table {
-    --chip-ink: var(--split-ink);
+/* The sidebar and index stay put while the article scrolls. */
+.docs-frame {
+  margin-inline: auto;
+  width: min(100%, 94rem);
+  padding-inline: clamp(0.75rem, 3vw, 3rem);
+}
+.docs-body {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1.25rem, 2.5vw, 3rem);
+}
+.docs-main {
+  margin-inline: -0.75rem;
+  padding: 1rem 0.75rem;
+  scroll-padding-top: 1.5rem;
+}
+.docs-article {
+  container-type: inline-size;
+  padding: clamp(1.125rem, 3vw, 2.75rem);
+  border: 1px solid var(--border-weak);
+  border-radius: calc(var(--radius-square-high) * 1.5);
+  box-shadow:
+    var(--shadow-lower),
+    0 6px 20px -12px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.docs-article h1 {
+  letter-spacing: -0.04em;
+  font-size: clamp(var(--font-size-3xl), 3vw, 2.25rem);
+  line-height: 1.15;
+}
+.docs-article .prose-eclipse > :is(h2, h3) {
+  letter-spacing: -0.025em;
+}
+@media (width >= 48rem) {
+  .docs-body {
+    grid-template-columns: clamp(12rem, 17vw, 16rem) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 1.5rem;
   }
-
-  .system .prose-eclipse :not(pre) > code:not([data-slot], .example *) {
-    background:
-      var(--chip-ink, var(--split-muted-ink)) fixed text,
-      linear-gradient(to right, var(--muted) var(--split), var(--dark-muted) 0)
-        fixed;
-    color: transparent;
+  .docs-main {
+    grid-area: 1 / 2 / 3 / 3;
+    padding-block: 1.75rem;
+  }
+}
+@media (width >= 64rem) {
+  .docs-body {
+    grid-template-columns: clamp(12rem, 17vw, 16rem) minmax(0, 1fr) clamp(
+        10rem,
+        15vw,
+        14rem
+      );
+  }
+  .docs-body > nav {
+    grid-area: 1 / 3 / 3 / 4;
   }
 }
 
-@media (width < 48rem) {
-  .system .docs-search {
-    border-color: transparent;
-    background:
-      linear-gradient(to right, var(--background) 50%, var(--dark-background) 0)
-        padding-box,
-      var(--split-border) border-box;
-  }
-
-  .system .docs-search kbd {
-    color: var(--dark-muted-foreground);
-  }
-
-  @media (forced-colors: none) {
-    .system .docs-search span {
-      background: var(--split-muted-ink) fixed text;
-      color: transparent;
-    }
-  }
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.preview-light, .preview-light *)));
+.preview-light {
+  color-scheme: light;
 }
-
+.example {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.example::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: calc(50% + 1rem);
+  left: 50%;
+  translate: -50% -50%;
+  width: 1.25rem;
+  aspect-ratio: 1;
+  background: linear-gradient(
+    to right,
+    var(--dark-card) 50%,
+    var(--dark-foreground) 50%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-circle);
+  outline: 1px solid
+    color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+  outline-offset: 3px;
+}
+.example > div {
+  border-bottom: 1px solid var(--border-weak);
+}
+.example-code {
+  background: color-mix(in srgb, var(--muted) 32%, var(--background));
+}
 .docs-table tbody td:first-child {
   white-space: nowrap;
 }
-
-@container (width < 640px) {
+@container (width < 660px) {
+  .example:not([data-compact]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .example:not([data-compact])::after {
+    display: none;
+  }
   .docs-table :is(th, td) {
     padding-inline: 0.5rem;
+  }
+}
+@container (width < 460px) {
+  .example > div {
+    padding: 1rem 0.5rem;
+  }
+  .example::after {
+    width: 0.875rem;
+    outline-offset: 1px;
+  }
+  .example[data-compact] label,
+  .example[data-compact] input {
+    font-size: var(--font-size-xs);
+  }
+}
+@container (width < 275px) {
+  .example[data-compact] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .example::after {
+    display: none;
+  }
+}
+@container (width < 460px) {
+  .variant-controls {
+    position: relative;
+  }
+  .variant-controls > button {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.875rem);
+    padding-block: 0.375rem;
+  }
+  .variant-controls [role="group"] button {
+    padding-inline: 0.25rem;
+    font-size: var(--font-size-2xs);
   }
 }

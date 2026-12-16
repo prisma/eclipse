@@ -1,111 +1,7 @@
 ---
-title: Tokens
-description: The CSS variables every Eclipse component is styled with.
+title: Layout
+description: Spacing, corner radii and shadows for Eclipse surfaces.
 ---
-
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "eclipse/components/ui/table";
-import { Database, LayoutDashboard, Settings } from "lucide-react";
-
-Tokens are CSS variables in `styles/eclipse.css`. Each one has a Tailwind utility: `--muted-foreground` is `text-muted-foreground`, `bg-muted-foreground` and so on. Eclipse removes Tailwind's default color palette, type scale, radii and shadows, so these tokens are the only values utilities can use.
-
-## Colors
-
-<ColorTokens />
-
-Use opacity for tints: `bg-destructive/10` for an error background, `bg-success/10` for a success background.
-
-## Type
-
-The font is DM Sans for text and DM Mono for code. Each size sets its line height.
-
-| Utility     | Size    | Line height |
-| ----------- | ------- | ----------- |
-| `text-2xs`  | 11.66px | 16px        |
-| `text-xs`   | 12px    | 16px        |
-| `text-sm`   | 14px    | 20px        |
-| `text-base` | 16px    | 24px        |
-| `text-lg`   | 18px    | 28px        |
-| `text-xl`   | 20px    | 28px        |
-| `text-2xl`  | 24px    | 32px        |
-| `text-3xl`  | 30px    | 36px        |
-
-Weights are `font-normal` (400), `font-medium` (500), `font-semibold` (600) and `font-bold` (700). `tracking-loose` spaces out small uppercase labels that stand alone; navigation group labels keep normal spacing. `font-feature-sans` turns on DM Sans's alternate glyphs.
-
-### Roles
-
-A size is never chosen on its own. Every piece of text takes one of these roles, which sets its size, weight, color and font together.
-
-<TypeRoles />
-
-A titled table uses five of them. The section title is the largest and heaviest text. The column headers are smaller than the cells, and stay readable as headers because they use the label style.
-
-<Preview>
-  <div className="flex w-full flex-col gap-4">
-    <div className="flex flex-col gap-1">
-      <div className="font-semibold text-base">Tables</div>
-      <p className="text-muted-foreground text-sm">
-        Every table in the public schema.
-      </p>
-    </div>
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Rows</TableHead>
-          <TableHead>Updated</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow>
-          <TableCell className="font-mono">organizations</TableCell>
-          <TableCell>1.2K</TableCell>
-          <TableCell className="text-muted-foreground">12:32 UTC</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell className="font-mono">team_members</TableCell>
-          <TableCell>18K</TableCell>
-          <TableCell className="text-muted-foreground">12:30 UTC</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell className="font-mono">feature_flags</TableCell>
-          <TableCell>64</TableCell>
-          <TableCell className="text-muted-foreground">09:14 UTC</TableCell>
-        </TableRow>
-      </TableBody>
-    </Table>
-  </div>
-</Preview>
-
-A navigation list uses a label for the group and one size for every row. Rows are 30px tall with 3px between them; the current row is `text-foreground` on `bg-secondary`, the others are muted and take `bg-accent` on hover. The label sits 8px above the first row and 2px further out than the row text.
-
-<Preview>
-  <nav className="w-full max-w-56">
-    <div className="mb-2 px-2 font-mono text-2xs text-muted-foreground uppercase">
-      Project
-    </div>
-    <div className="grid gap-0.75">
-      <div className="flex min-h-7.5 items-center gap-2.5 rounded-md bg-secondary px-2.5 py-1 font-medium text-foreground text-sm">
-        <LayoutDashboard className="size-3.5" />
-        Dashboard
-      </div>
-      <div className="flex min-h-7.5 items-center gap-2.5 rounded-md px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground">
-        <Database className="size-3.5" />
-        Database
-      </div>
-      <div className="flex min-h-7.5 items-center gap-2.5 rounded-md px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground">
-        <Settings className="size-3.5" />
-        Settings
-      </div>
-    </div>
-  </nav>
-</Preview>
 
 ## Radius
 
@@ -125,12 +21,10 @@ A navigation list uses a label for the group and one size for every row. Rows ar
 | `shadow-md`       | Menus and popovers.                                                         |
 | `shadow-lg`       | Dialogs.                                                                    |
 
-Use `bg-background` for the page, `bg-sidebar` for the workspace sidebar and header, and `bg-card` for cards. In light mode the sidebar matches the canvas and cards match the page. In dark mode the page is slightly lighter than the canvas, and both the sidebar and cards are lighter than the page.
-
 ## Spacing
 
 Spacing uses Tailwind's 4px scale: `p-2` is 8px, `gap-3` is 12px, `h-8` is 32px.
 
-## Adding a token
+## How to use
 
-A missing token is a design-system change. Add it to `eclipse.css` in both themes, with a real use case, in its own pull request.
+Start with `gap-2` between related controls and `p-4` inside a card. Use a hairline for a card edge and reserve stronger shadows for floating content like menus and dialogs.

@@ -1,0 +1,49 @@
+---
+title: Colors
+description: Compare light and dark values for each color. Copy a CSS variable to use it in either theme.
+---
+
+## Surfaces
+
+Each swatch shows light on the left and dark on the right. Cards share the page color in light mode and sit one shade above it in dark mode.
+
+<ColorTokens group="surfaces" />
+
+## Text and icons
+
+<ColorTokens group="text" />
+
+## Controls and borders
+
+<ColorTokens group="controls" />
+
+## Status
+
+<ColorTokens group="status" />
+
+## Charts
+
+Keep series colors consistent across the chart, legend and tooltip.
+
+<ColorTokens group="charts" />
+
+## Brand
+
+The Prisma mark keeps its colors in both themes.
+
+<ColorTokens group="brand" />
+
+## How to use
+
+Pick a color by its purpose. Pair a fill with its matching foreground, such as `bg-card` and `text-card-foreground`. Use `text-muted-foreground` for secondary details and `border-weak` for the divider.
+
+<Preview>
+  <div className="w-full rounded-lg border border-border-weak bg-card p-4 text-card-foreground">
+    <p className="font-medium">Production</p>
+    <p className="mt-1 text-muted-foreground text-sm">
+      Last deployed 5 minutes ago
+    </p>
+  </div>
+</Preview>
+
+Use the Tailwind utility in markup. For a chart library that expects a CSS color, pass the copied value, such as `var(--chart-1)`.

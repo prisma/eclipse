@@ -1,33 +1,29 @@
 ---
 title: Button
-description: Triggers an action. Renders as a link when given an anchor.
+description: Trigger an action, like uploading a file or saving changes.
 ---
 
 import { Button } from "eclipse/components/ui/button";
+import { ButtonVariants } from "@/components/button-variants";
 import { ArrowRight } from "lucide-react";
 
 <Install item="button" />
 
 ## Variants
 
-<Preview>
-  <Button>Default</Button>
-  <Button variant="secondary">Secondary</Button>
-  <Button variant="outline">Outline</Button>
-  <Button variant="ghost">Ghost</Button>
-  <Button variant="destructive">Destructive</Button>
-</Preview>
+<ButtonVariants />
 
-## Sizes
+## Compact sizes
+
+Use compact sizes for actions in dense toolbars.
 
 <Preview>
-  <Button size="xs">xs</Button>
-  <Button size="sm">sm</Button>
-  <Button size="md">md</Button>
-  <Button size="compact-xs">compact-xs</Button>
-  <Button size="compact-sm">compact-sm</Button>
-  <Button size="compact-lg">compact-lg</Button>
-  <Button size="compact-xl">compact-xl</Button>
+  <div className="grid grid-cols-2 items-center justify-items-center gap-3">
+    <Button size="compact-xs">Upload</Button>
+    <Button size="compact-sm">Upload</Button>
+    <Button size="compact-lg">Upload</Button>
+    <Button size="compact-xl">Upload</Button>
+  </div>
 </Preview>
 
 ## States
@@ -74,3 +70,7 @@ Pass an anchor or your router’s link component to `render`. Set `nativeButton=
 | `render`  | `ReactElement`                                                                         | `<button>`  |
 
 All other props go to [Base UI Button](https://base-ui.com/react/components/button).
+
+## How to use
+
+Start with a verb that describes the result, such as “Save changes”. Use one default action per task and an outline or ghost button for supporting actions. Set `loading` while a submission is pending to prevent duplicate clicks.
