@@ -10,59 +10,154 @@
   }
 }
 
-/* The inset sheet beside the sidebar: washes from the Prisma mark's colors
-   over a grain texture, veiled by the background. */
-.docs-panel {
-  --docs-panel-wash: 26%;
-  --docs-panel-veil: 94%;
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  --split: 50%;
+}
 
+@media (width >= 48rem) {
+  .docs-shell:not([data-mirror="true"]) {
+    --sidebar-width: 270px;
+    /* The paper starts after the sidebar and ends 0.75rem before the edge. */
+    --split: calc(50% + (var(--sidebar-width) - 0.75rem) / 2);
+  }
+}
+
+.docs-panel {
   border: 1px solid var(--border-weak);
   border-radius: var(--radius-square-high);
   box-shadow: var(--shadow-lower);
-  background-color: color-mix(
-    in srgb,
-    var(--background) 99%,
-    var(--foreground)
-  );
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-image:
-    radial-gradient(
-      42% 34% at 10% 100%,
-      color-mix(
-        in srgb,
-        var(--prisma-cyan) var(--docs-panel-wash),
-        transparent
-      ),
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 30% at 32% 104%,
-      color-mix(
-        in srgb,
-        var(--prisma-yellow) var(--docs-panel-wash),
-        transparent
-      ),
-      transparent 70%
-    ),
-    radial-gradient(
-      46% 38% at 96% 60%,
-      color-mix(in srgb, var(--prisma-red) var(--docs-panel-wash), transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-      color-mix(in srgb, var(--background) var(--docs-panel-veil), transparent),
-      color-mix(in srgb, var(--background) var(--docs-panel-veil), transparent)
-    ),
-    url("/panel-texture.webp");
 }
 
-.dark .docs-panel {
-  --docs-panel-wash: 12%;
-  --docs-panel-veil: 95%;
+.paper {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--background) 97%, transparent) 0 100%
+    ),
+    url("/panel-texture.webp") center / cover;
+}
 
-  border-color: var(--border);
-  background-color: var(--background);
+.split-canvas,
+.split-paper {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 var(--split);
+  pointer-events: none;
+}
+
+.system .split-canvas,
+.system .split-paper {
+  display: block;
+}
+
+/* A single interactive page spans both halves on narrow screens and at home.
+   Invert the ink, then lift black to the neutral dark page token. */
+.split-paper {
+  left: 50%;
+  backdrop-filter: invert(1) hue-rotate(180deg);
+  background-color: rgb(from var(--background) 255 255 255 / calc(r / 255));
+}
+
+.example {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  border-radius: var(--radius-square);
+  box-shadow: var(--card-hairline);
+  overflow: hidden;
+}
+
+.example > .dark {
+  display: none;
+}
+
+@media (width >= 640px) {
+  .system .example > .dark {
+    display: flex;
+  }
+
+  .system [data-mirror="false"] .example {
+    z-index: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+[data-mirror="true"] {
+  --sidebar-width: clamp(12rem, 16vw, 15rem);
+}
+
+[data-mirror="true"] .docs-panel {
+  margin-right: 0;
+  border-color: transparent;
+  background: none;
+}
+
+@media (width >= 48rem) {
+  .system button > .split-paper {
+    display: none;
+  }
+
+  .docs-body {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
+  [data-mirror="true"] .docs-body {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(
+        --sidebar-width
+      );
+  }
+
+  .system .docs-shell .theme-picker {
+    left: var(--split);
+  }
+}
+
+.reflected a {
+  flex-direction: row-reverse;
+}
+
+[data-mirror="true"] .prose-eclipse > table {
+  display: block;
+  overflow-x: auto;
+}
+
+section.paper.dark .color-tokens tr > :first-child,
+section.paper:not(.dark) .color-tokens tr > :nth-child(2) {
+  display: none;
+}
+
+.eclipse-phases {
+  top: 2rem;
+  width: 16.5rem;
+}
+
+article .eclipse-phases {
+  top: 0.5rem;
+  width: 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corona {
+    animation: orbit 3s ease-out;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.dark .color-tokens tr > :first-child,
+html.light .color-tokens tr > :nth-child(2) {
+  display: none;
 }
 
 .prose-eclipse {
