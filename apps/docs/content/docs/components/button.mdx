@@ -42,7 +42,7 @@ import { ArrowRight } from "lucide-react";
 
 ## As a link
 
-Pass the element to render. Set `nativeButton={false}` so Base UI does not add button semantics to the anchor.
+Pass an anchor or your router’s link component to `render`. Set `nativeButton={false}` so Base UI does not add button semantics to the anchor.
 
 <Preview>
   <Button
@@ -53,12 +53,6 @@ Pass the element to render. Set `nativeButton={false}` so Base UI does not add b
     Open link
   </Button>
 </Preview>
-
-```tsx
-<Button nativeButton={false} render={<Link to="/settings" />}>
-  Settings
-</Button>
-```
 
 ## Group
 

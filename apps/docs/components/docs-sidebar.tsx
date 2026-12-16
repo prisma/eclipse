@@ -4,7 +4,6 @@ import type { Node, Root } from "fumadocs-core/page-tree";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Ref, UIEventHandler } from "react";
 
 const renderNode = (node: Node, key: string, pathname: string) => {
   if (node.type === "separator") {
@@ -46,29 +45,12 @@ const renderNode = (node: Node, key: string, pathname: string) => {
   );
 };
 
-export const DocsSidebar = ({
-  tree,
-  reflected = false,
-  ref,
-  onScroll,
-}: {
-  tree: Root;
-  reflected?: boolean;
-  ref: Ref<HTMLElement>;
-  onScroll: UIEventHandler<HTMLElement>;
-}) => {
+export const DocsSidebar = ({ tree }: { tree: Root }) => {
   const pathname = usePathname();
 
   return (
-    <aside
-      className={`row-start-2 hidden min-h-0 flex-col px-3 py-4 md:flex ${reflected ? "dark reflected col-start-3 text-right text-foreground" : ""}`}
-    >
-      <nav
-        ref={ref}
-        onScroll={onScroll}
-        aria-label={reflected ? "Dark documentation" : "Documentation"}
-        className="docs-scroll min-h-0 flex-1"
-      >
+    <aside className="row-start-2 hidden min-h-0 flex-col px-3 py-4 md:flex">
+      <nav aria-label="Documentation" className="docs-scroll min-h-0 flex-1">
         <ul className="grid gap-0.75">
           {tree.children.map((node, idx) =>
             renderNode(node, `root-${idx}`, pathname)

@@ -15,21 +15,6 @@ Type on the trigger to start a search. Use the arrow keys to move through the re
   <ComboboxExample />
 </Preview>
 
-```tsx
-const [city, setCity] = useState<string | null>(null);
-
-<Combobox
-  aria-label="Region"
-  data={[
-    { label: "Frankfurt", value: "fra" },
-    { label: "London", value: "lhr" },
-  ]}
-  onChange={setCity}
-  placeholder="Choose a region"
-  value={city}
-/>;
-```
-
 ## Loading
 
 Open the list to see the loading state.

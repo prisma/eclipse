@@ -17,7 +17,7 @@
 }
 
 @media (width >= 48rem) {
-  .docs-shell:not([data-mirror="true"]) {
+  .docs-shell {
     --sidebar-width: 270px;
     /* The paper starts after the sidebar and ends 0.75rem before the edge. */
     --split: calc(50% + (var(--sidebar-width) - 0.75rem) / 2);
@@ -26,11 +26,22 @@
 
 .docs-scroll {
   overflow-y: auto;
-  scrollbar-width: none;
 }
 
-.docs-scroll::-webkit-scrollbar {
-  display: none;
+.docs-scroll,
+.example > div,
+.prose-eclipse
+  details
+  :is(pre, [data-slot="code-block"], [data-slot="table-container"]) {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.docs-shell .docs-panel {
+  container-type: inline-size;
 }
 
 .docs-panel {
@@ -60,7 +71,7 @@
   display: block;
 }
 
-/* A single interactive page spans both halves on narrow screens and at home.
+/* The article and homepage use a single scrollable surface. Paired examples sit above it.
    Invert the ink, then lift black to the neutral dark page token. */
 .split-paper {
   left: 50%;
@@ -72,8 +83,8 @@
   position: relative;
   z-index: 0;
   display: grid;
-  border-radius: var(--radius-square);
-  box-shadow: var(--card-hairline);
+  border-radius: var(--radius-square-high) var(--radius-square-high) 0 0;
+  border-bottom: 1px solid var(--border-weak);
   overflow: hidden;
 }
 
@@ -81,25 +92,15 @@
   display: none;
 }
 
-@media (width >= 640px) {
+@container (width >= 720px) {
   .system .example > .dark {
     display: flex;
   }
 
-  .system [data-mirror="false"] .example {
+  .system .example {
     z-index: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-[data-mirror="true"] {
-  --sidebar-width: clamp(12rem, 16vw, 15rem);
-}
-
-[data-mirror="true"] .docs-panel {
-  margin-right: 0;
-  border-color: transparent;
-  background: none;
 }
 
 @media (width >= 48rem) {
@@ -111,29 +112,9 @@
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   }
 
-  [data-mirror="true"] .docs-body {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(
-        --sidebar-width
-      );
-  }
-
   .system .docs-shell .theme-picker {
     left: var(--split);
   }
-}
-
-.reflected a {
-  flex-direction: row-reverse;
-}
-
-[data-mirror="true"] .prose-eclipse > table {
-  display: block;
-  overflow-x: auto;
-}
-
-section.paper.dark .color-tokens tr > :first-child,
-section.paper:not(.dark) .color-tokens tr > :nth-child(2) {
-  display: none;
 }
 
 .eclipse-phases {
@@ -204,7 +185,7 @@ html.light .color-tokens tr > :nth-child(2) {
   text-underline-offset: 4px;
 }
 
-.prose-eclipse :not(pre) > code {
+.prose-eclipse :not(pre) > code:not([data-slot]) {
   border-radius: var(--radius-square-low);
   background: var(--muted);
   padding: 0.1em 0.3em;
@@ -212,7 +193,7 @@ html.light .color-tokens tr > :nth-child(2) {
   font-size: 0.9em;
 }
 
-.prose-eclipse pre {
+.prose-eclipse > pre {
   overflow-x: auto;
   border-radius: var(--radius-square);
   box-shadow: var(--card-hairline);
@@ -224,14 +205,17 @@ html.light .color-tokens tr > :nth-child(2) {
   line-height: var(--line-height-xs);
 }
 
-.prose-eclipse table {
+.prose-eclipse [data-slot="table-cell"] code {
+  overflow-wrap: anywhere;
+}
+
+.prose-eclipse table:not([data-slot]) {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
 }
 
-.prose-eclipse th,
-.prose-eclipse td {
+.prose-eclipse table:not([data-slot]) :is(th, td) {
   border-bottom: 1px solid var(--border);
   padding: 0.5rem;
   text-align: left;

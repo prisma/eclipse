@@ -6,8 +6,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 
-import { useMirror } from "@/components/docs-shell";
-
 export interface DocsSearchItem {
   description?: string;
   title: string;
@@ -17,35 +15,11 @@ export interface DocsSearchItem {
 const isCommandK = (event: KeyboardEvent) =>
   (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
 
-const SearchTrigger = ({
-  onOpen,
-  reflected = false,
-}: {
-  onOpen: (trigger: HTMLButtonElement) => void;
-  reflected?: boolean;
-}) => (
-  <button
-    aria-haspopup="dialog"
-    aria-label="Search components"
-    className={`@container relative mx-3 mb-3 flex h-8 min-w-0 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-muted-foreground text-sm hover:text-foreground md:mb-0 ${reflected ? "dark col-start-3 row-start-1 flex-row-reverse text-right" : "col-start-1 row-start-1 text-left"}`}
-    onClick={(event) => onOpen(event.currentTarget)}
-    type="button"
-  >
-    <Search aria-hidden className="size-3.5 shrink-0" />
-    <span className="flex-1 truncate">
-      Search<span className="hidden @[11.5rem]:inline"> components</span>
-    </span>
-    <kbd className="font-mono text-2xs">⌘ K</kbd>
-    <span aria-hidden className="dark split-paper rounded-r-lg" />
-  </button>
-);
-
 /**
  * ⌘K quick search over the component pages, ported from the console's quick
  * search. Owns its trigger button and the global shortcut.
  */
 export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
-  const mirrored = useMirror();
   const [opener, setOpener] = useState<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -135,13 +109,20 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
 
   return (
     <>
-      <SearchTrigger onOpen={setOpener} />
-      {mirrored && <SearchTrigger onOpen={setOpener} reflected />}
-
+      <button
+        aria-haspopup="dialog"
+        aria-label="Search components"
+        className="relative col-start-1 row-start-1 mx-3 mb-3 flex h-8 min-w-0 items-center gap-2 rounded-lg border border-border bg-background px-2.5 text-left text-muted-foreground text-sm hover:text-foreground md:mb-0"
+        onClick={(event) => setOpener(event.currentTarget)}
+        type="button"
+      >
+        <Search aria-hidden className="size-3.5 shrink-0" />
+        <span className="flex-1 truncate">Search components</span>
+        <kbd className="font-mono text-2xs">⌘ K</kbd>
+        <span aria-hidden className="dark split-paper rounded-r-lg" />
+      </button>
       {opener ? (
-        <div
-          className={`${mirrored && opener.closest(".dark") ? "dark" : ""} fixed inset-0 z-40 bg-background/70`}
-        >
+        <div className="fixed inset-0 z-40 bg-background/70">
           <button
             aria-label="Close search"
             className="absolute inset-0 size-full cursor-default"
