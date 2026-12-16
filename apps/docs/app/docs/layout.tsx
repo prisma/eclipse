@@ -21,17 +21,6 @@ const DocsLayout = ({ children }: { children: ReactNode }) => {
             <PrismaMark className="size-5" />
             eclipse
           </Link>
-          <nav
-            aria-label="Quick links"
-            className="ml-auto flex items-center gap-5 text-muted-foreground text-sm max-md:mr-10"
-          >
-            <Link className="hover:text-foreground" href="/docs/colors">
-              Colors
-            </Link>
-            <Link className="hover:text-foreground" href="/docs/typography">
-              Typography
-            </Link>
-          </nav>
         </div>
       </header>
       <div className="docs-frame docs-body grid min-h-0 flex-1">
