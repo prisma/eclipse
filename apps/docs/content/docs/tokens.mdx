@@ -125,7 +125,7 @@ A navigation list uses a label for the group and one size for every row. Rows ar
 | `shadow-md`       | Menus and popovers.                                                         |
 | `shadow-lg`       | Dialogs.                                                                    |
 
-Dark mode uses deeper shadows, and shows elevation mostly by surface color: `canvas` behind the header and sidebar, then `background` for the page, then `popover`. Cards share the page color in both themes and are set apart by `shadow-hairline`.
+Use `bg-background` for the page, `bg-sidebar` for the workspace sidebar and header, and `bg-card` for cards. In light mode the sidebar matches the canvas and cards match the page. In dark mode the page is slightly lighter than the canvas, and both the sidebar and cards are lighter than the page.
 
 ## Spacing
 

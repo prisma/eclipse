@@ -58,7 +58,11 @@
 }
 
 .dark .docs-panel {
+  --docs-panel-wash: 12%;
+  --docs-panel-veil: 95%;
+
   border-color: var(--border);
+  background-color: var(--background);
 }
 
 .prose-eclipse {
