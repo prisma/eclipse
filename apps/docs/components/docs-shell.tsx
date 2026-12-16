@@ -126,7 +126,7 @@ export const DocsShell = ({ children, search, tree }: DocsShellProps) => {
           {search}
           <DocsSidebar tree={tree} ref={left} onScroll={syncScroll} />
           <main className="docs-panel paper relative mx-3 mb-3 min-w-0 overflow-hidden md:col-start-2 md:row-span-2 md:row-start-1 md:ml-0">
-            <div className="relative h-full overflow-y-auto">{children}</div>
+            <div className="docs-scroll relative h-full">{children}</div>
             {!mirrored && <div aria-hidden className="dark split-paper" />}
           </main>
           {mirrored && (

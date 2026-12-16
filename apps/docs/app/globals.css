@@ -24,6 +24,15 @@
   }
 }
 
+.docs-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.docs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 .docs-panel {
   border: 1px solid var(--border-weak);
   border-radius: var(--radius-square-high);

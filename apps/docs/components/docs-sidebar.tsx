@@ -67,7 +67,7 @@ export const DocsSidebar = ({
         ref={ref}
         onScroll={onScroll}
         aria-label={reflected ? "Dark documentation" : "Documentation"}
-        className="min-h-0 flex-1 overflow-y-auto"
+        className="docs-scroll min-h-0 flex-1"
       >
         <ul className="grid gap-0.75">
           {tree.children.map((node, idx) =>
