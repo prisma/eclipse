@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: A short uppercase label for a status, a category or a count.
+description: A short label for a status, category or count.
 ---
 
 import { Badge } from "eclipse/components/ui/badge";
@@ -60,7 +60,7 @@ Use `dot` for a live status.
 
 ## As a link
 
-Pass the element to render.
+Use `render` to display the badge as another element.
 
 <Preview>
   <Badge render={<a href="#as-a-link" />} variant="outline">
@@ -82,4 +82,4 @@ All other props go to the rendered element. `render` follows [Base UI useRender]
 
 ## How to use
 
-Keep the label short enough to scan in a list. For a status such as “Failed”, include the word even when the variant or dot also conveys the state.
+Use a word like “Failed” so people can read the status without relying on color.

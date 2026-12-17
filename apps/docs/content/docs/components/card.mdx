@@ -1,6 +1,6 @@
 ---
 title: Card
-description: A raised surface that groups related content.
+description: A container for related content and actions.
 ---
 
 import {
@@ -18,7 +18,7 @@ import { Button } from "eclipse/components/ui/button";
 
 ## Composition
 
-The card pads its content. The parts add no padding of their own.
+The card adds padding around all its content. Its child components add no extra padding.
 
 <Preview>
   <Card className="w-80 gap-4">
@@ -58,7 +58,7 @@ The card pads its content. The parts add no padding of their own.
 
 ## Padding and radius
 
-Override them with `className`.
+Use `className` to change the padding and corner radius.
 
 <Preview>
   <Card className="w-48 p-4">
@@ -85,4 +85,4 @@ Override them with `className`.
 
 ## How to use
 
-Group a single topic under `CardTitle`. Put related controls in `CardAction` and reserve the footer for actions that apply to the entire card.
+Use `CardTitle` to name the topic. Put header controls in `CardAction` and actions that affect the whole card in the footer.

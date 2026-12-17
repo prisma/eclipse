@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: A set of toggle buttons that share one pressed state.
+description: A group of buttons for selecting one or more options.
 ---
 
 import {
@@ -20,7 +20,7 @@ import {
 
 ## Single
 
-By default one item is pressed at a time. `value` and `defaultValue` are arrays of item values.
+By default, you can select one item at a time. Both `value` and `defaultValue` take arrays, even for one item.
 
 <Preview>
   <ToggleGroup aria-label="Text alignment" defaultValue={["start"]}>
@@ -128,4 +128,4 @@ All other props go to [Base UI Toggle Group](https://base-ui.com/react/component
 
 ## How to use
 
-Give each item a stable value and a clear name. Use single selection for mutually exclusive modes and enable `multiple` for independent options such as text formatting.
+Give each button a stable value and a clear name. Use single selection for modes like text alignment. Enable `multiple` for options you can combine, like bold and italic.

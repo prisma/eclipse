@@ -1,6 +1,6 @@
 ---
 title: Line Chart
-description: Daily line for one series against a limit, or several series with area fills.
+description: A chart that tracks one or more values over time.
 ---
 
 import {
@@ -15,7 +15,7 @@ import {
 
 ## Usage variant
 
-One series with an optional limit line. With `limitStatus`, the label adds how much of the limit is used. When the value is far below the limit, the line is pinned above the scale so the series keeps its height.
+Show one series with an optional limit. Use `limitStatus` to show how much of the limit you’ve used. If the limit is far above the data, the chart places it above the scale to keep the line readable.
 
 <Preview>
   <LineChartUsageExample />
@@ -23,7 +23,7 @@ One series with an optional limit line. With `limitStatus`, the label adds how m
 
 ## Hero variant
 
-Several series with gradient area fills. Series take `--chart-1` to `--chart-5` in order unless you pass a `color`.
+Each series has a gradient fill. The chart uses `--chart-1` through `--chart-5` unless you set `color`.
 
 <Preview>
   <LineChartHeroExample />
@@ -37,7 +37,7 @@ Several series with gradient area fills. Series take `--chart-1` to `--chart-5` 
 
 ## Projection
 
-`dashFromIndex` draws the rest of the line dashed, for example for a forecast. Set it per series or for all.
+Set `dashFromIndex` to start a dashed line at the first forecast point. Apply it to one series or all of them.
 
 <Preview>
   <LineChartProjectionExample />
@@ -51,7 +51,7 @@ Several series with gradient area fills. Series take `--chart-1` to `--chart-5` 
 
 ## Props
 
-Shared by both variants:
+### Shared props
 
 | Prop              | Type                        | Default                           |
 | ----------------- | --------------------------- | --------------------------------- |
@@ -70,7 +70,7 @@ Shared by both variants:
 | `limitColor`      | `string`                    | `var(--warning)`                  |
 | `limitStatus`     | `boolean`                   | `false`                           |
 
-Usage variant:
+### Usage props
 
 | Prop          | Type       | Default          |
 | ------------- | ---------- | ---------------- |
@@ -78,7 +78,7 @@ Usage variant:
 | `color`       | `string`   | `var(--success)` |
 | `seriesLabel` | `string`   | `"Usage"`        |
 
-Hero variant:
+### Hero props
 
 | Prop            | Type                                                                                | Default |
 | --------------- | ----------------------------------------------------------------------------------- | ------- |
@@ -96,4 +96,4 @@ All other props go to the wrapping `div`.
 
 ## How to use
 
-Plot observations in chronological order and keep the unit consistent across series. Use a dashed segment for projections and explain where the forecast begins.
+Order the points by date and use the same unit for each series. Draw forecasts with a dashed line and explain where they start.

@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: A panel that slides in from an edge of the screen.
+description: A panel that slides in from the edge of the screen.
 ---
 
 import { Button } from "eclipse/components/ui/button";
@@ -105,7 +105,7 @@ import { DockedSheetExample } from "@/components/examples/sheet-example";
 
 ## Docked sheet
 
-`DockedSheet` sits at the left (or right) below a 52px top bar and has no backdrop, so the page beside it stays usable. Only Escape and the close button close it.
+`DockedSheet` opens below a 52px header. You can still use the page beside it. Press Escape or use the close button to dismiss it.
 
 <Preview>
   <DockedSheetExample />
@@ -113,7 +113,7 @@ import { DockedSheetExample } from "@/components/examples/sheet-example";
 
 ### Right, contained
 
-`side="right"` docks to the right edge. `contained` docks inside the nearest positioned parent instead of the viewport, and `size` widens the sheet.
+Set `side="right"` to dock the sheet on the right. Use `contained` to keep it inside the nearest positioned parent. Adjust the width with `size`.
 
 <Preview>
   <div className="relative h-80 w-full overflow-hidden rounded-lg border">
@@ -146,8 +146,8 @@ Other props go to Base UI `Dialog.Popup`.
 | `size`            | `"default" \| "medium" \| "wide"` | `"default"` |
 | `initialFocusRef` | `RefObject<HTMLElement \| null>`  | the panel   |
 
-`Sheet` is a [Base UI Dialog](https://base-ui.com/react/components/dialog) positioned at an edge and takes its root props, such as `open`, `onOpenChange` and `modal`.
+`Sheet` accepts [Base UI Dialog](https://base-ui.com/react/components/dialog) root props such as `open`, `onOpenChange` and `modal`.
 
 ## How to use
 
-Open a sheet for details or edits that belong to the current page. Give it a title and a clear way to close it. Choose a docked sheet when the user needs to interact with the page alongside it.
+Use a sheet to view or edit details without leaving the page. Include a title and a close button. Dock the sheet if people need to use the page while it’s open.

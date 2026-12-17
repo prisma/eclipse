@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: Picks a number, or a range of numbers, by dragging a thumb.
+description: A control for choosing a number or range by dragging a handle.
 ---
 
 import { Slider } from "eclipse/components/ui/slider";
@@ -15,7 +15,7 @@ import { Slider } from "eclipse/components/ui/slider";
 
 ## Range
 
-Pass an array to render one thumb per value.
+Pass an array of values to show a handle for each one.
 
 <Preview>
   <Slider aria-label="Price" className="max-w-56" defaultValue={[20, 70]} />
@@ -61,8 +61,8 @@ Pass an array to render one thumb per value.
 | `aria-label`     | `string`                              | -              |
 | `aria-valuetext` | `string`                              | -              |
 
-`aria-label` and `aria-valuetext` are applied to every thumb. All other props go to [Base UI Slider](https://base-ui.com/react/components/slider).
+Each handle receives the same `aria-label` and `aria-valuetext`. Other props go to [Base UI Slider](https://base-ui.com/react/components/slider).
 
 ## How to use
 
-Set a meaningful range and step, then show the selected value with its unit. Supply an accessible name for each thumb and use `aria-valuetext` when a number alone is unclear.
+Set the range and step. Show the value with its unit. Give each handle an accessible name and use `aria-valuetext` if the number alone is unclear.

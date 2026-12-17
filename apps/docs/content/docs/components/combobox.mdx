@@ -1,6 +1,6 @@
 ---
 title: Combobox
-description: Search a list and select one option.
+description: A searchable list for choosing one option.
 ---
 
 import { ComboboxExample } from "@/components/examples/combobox-example";
@@ -9,7 +9,7 @@ import { ComboboxExample } from "@/components/examples/combobox-example";
 
 ## Search
 
-Type on the trigger to start a search. Use the arrow keys to move through the results, Enter to select and Escape to close.
+Focus the button and type to search. Use the arrow keys to move through results. Press Enter to select or Escape to close.
 
 <Preview>
   <ComboboxExample />
@@ -29,8 +29,8 @@ Each option needs a unique string `value` and a `label`. Set `disabled` on unava
 Pass `null` as the selected value to show the placeholder. The `onChange` callback receives the value and the full option.
 
 By default, search matches labels regardless of case. Use `filter(option, search)` to search other fields.
-Customize rows with `renderOption({ option, selected })`, the trigger with `renderValue(option)`, and the popup with `emptyMessage` or `footer`.
+Use `renderOption({ option, selected })` for each row and `renderValue(option)` for the selection. Set `emptyMessage` or `footer` to customize the list.
 
 ## How to use
 
-Use a combobox when typing is faster than scanning the list. Keep the search text separate from the selected value, and distinguish loading from an empty result.
+Use a combobox when typing is faster than scanning the list. Keep the search text separate from the selection. Show different messages for “Loading” and “No results”.

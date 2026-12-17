@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Picks one value from a list of options.
+description: A dropdown for choosing one value from a list.
 ---
 
 import { Select } from "eclipse/components/ui/select";
@@ -91,7 +91,7 @@ export const periods = [
 
 ## Searchable
 
-`searchable` adds a text field that filters the options by label. For long lists or free text, use a combobox instead.
+Set `searchable` to filter options by label. Use a [Combobox](/docs/components/combobox) when you want people to start by typing.
 
 <Preview>
   <Select
@@ -110,7 +110,7 @@ export const periods = [
 
 ## Custom option rendering
 
-`renderOption` decorates each row in the list. The trigger still shows the plain label.
+Use `renderOption` to customize each row. The button still shows the selected label.
 
 <Preview>
   <SelectRenderOptionExample />
@@ -118,7 +118,7 @@ export const periods = [
 
 ## Controlled
 
-Pass `value` and `onChange`. `null` means no value; an empty string is a normal value, like "All time" above.
+Pass `value` and `onChange` to control the selection. Use `null` for no selection. An empty string can represent a choice like “All time”.
 
 <Preview>
   <SelectControlledExample />
@@ -149,4 +149,4 @@ Built on [Base UI Select](https://base-ui.com/react/components/select).
 
 ## How to use
 
-Supply stable values and readable labels in `data`. Use a placeholder until the reader makes a choice. Enable `searchable` for long lists and keep the current selection visible.
+Give each option a stable value and a clear label. Show a placeholder until the user makes a choice. Add search for longer lists.

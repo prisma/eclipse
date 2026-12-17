@@ -1,4 +1,5 @@
 import { CodeBlock } from "eclipse/components/ui/code";
+import { CopyButton } from "eclipse/components/ui/copy-button";
 import {
   Table,
   TableBody,
@@ -7,13 +8,32 @@ import {
   TableHeader,
   TableRow,
 } from "eclipse/components/ui/table";
-import { ChevronDown, ListTree } from "lucide-react";
+import { ChevronDown, FileCode2, ListTree } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { PreviewPair } from "@/components/preview";
 
 const summaryClass =
   "flex cursor-pointer list-none items-center gap-2 rounded-md px-4 py-2.5 font-medium text-muted-foreground text-xs hover:text-foreground focus-visible:outline-ring [&::-webkit-details-marker]:hidden";
+
+const CodeSample = ({
+  children,
+  source,
+  title,
+}: {
+  children: ReactNode;
+  source: string;
+  title: string;
+}) => (
+  <figure className="min-w-0 overflow-hidden rounded-lg border border-border-weak bg-card">
+    <figcaption className="flex items-center gap-2 border-border-weak border-b bg-muted/35 py-1.5 pr-2 pl-4 font-mono text-xs">
+      <FileCode2 aria-hidden className="size-4" />
+      <span className="flex-1 text-foreground">{title}</span>
+      <CopyButton label={`Copy code from ${title}`} value={source} />
+    </figcaption>
+    {children}
+  </figure>
+);
 
 const ExampleCode = ({
   embedded = false,
@@ -81,6 +101,7 @@ const ReferenceTable = (props: ComponentProps<"table">) => (
 );
 
 export const docsComponents = {
+  CodeSample,
   ExampleCode,
   Preview,
   PropsReference,

@@ -10,11 +10,11 @@ const HomePage = () => (
     <EclipsePhases />
     <section className="home-intro mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
       <h1 className="text-balance font-semibold text-3xl tracking-tight">
-        The foundation of Prisma's interfaces
+        Prisma’s design system
       </h1>
       <p className="text-pretty text-lg text-muted-foreground">
-        Tokens, components and rules for building Prisma products. Install them
-        with the shadcn CLI and own the code.
+        Build React interfaces with Eclipse. Use the shadcn CLI to copy
+        components into your app and customize them.
       </p>
       <div className="grid grid-cols-2 items-center gap-2">
         <Button

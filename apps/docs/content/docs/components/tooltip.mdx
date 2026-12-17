@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: A short label that appears when the pointer rests on or focus reaches an element.
+description: A short hint that appears on hover or keyboard focus.
 ---
 
 import { Button } from "eclipse/components/ui/button";
@@ -59,7 +59,7 @@ import { Info } from "lucide-react";
 
 ## Trigger element
 
-By default the tooltip wraps `children` in an inline span. With `wrapTrigger={false}` it passes the trigger props to the child, which must accept a ref and props.
+By default, the tooltip wraps its children in a `<span>`. Set `wrapTrigger={false}` to use the child as the trigger. It must accept a ref and the trigger props.
 
 <Preview>
   <Tooltip label="Passed straight to the button" wrapTrigger={false}>
@@ -69,7 +69,7 @@ By default the tooltip wraps `children` in an inline span. With `wrapTrigger={fa
 
 ## Disabled
 
-With `disabled` or no `label`, the tooltip renders only its children.
+If you set `disabled` or omit `label`, only the children appear.
 
 <Preview>
   <Tooltip disabled label="Never shown">
@@ -94,8 +94,8 @@ With `disabled` or no `label`, the tooltip renders only its children.
 | `onOpenChange` | `(open: boolean) => void`                                     | -       |
 | `className`    | `string`                                                      | -       |
 
-Built on [Base UI Tooltip](https://base-ui.com/react/components/tooltip). Tooltips do not open on touch; put essential information in the page or a popover.
+[Base UI Tooltip](https://base-ui.com/react/components/tooltip) opens on hover or focus. For touch users, put extra details in a [Popover](/docs/components/popover).
 
 ## How to use
 
-Attach the tooltip to a focusable trigger and keep the label brief. Give icon buttons their own accessible name. Put required instructions in visible text so touch users can read them too.
+Use a trigger that can receive focus. Give icon buttons their own accessible names. Keep essential instructions visible on the page.

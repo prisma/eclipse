@@ -1,6 +1,6 @@
 ---
 title: Confirmation Dialog
-description: A dialog that asks for confirmation before an action, with cancel and action buttons built in.
+description: A dialog that asks the user to confirm or cancel an action.
 ---
 
 import {
@@ -11,11 +11,11 @@ import {
 
 <Install item="dialog-confirmation" />
 
-`ConfirmationDialog` is a controlled [Dialog](/docs/components/dialog). Pass `opened` and `onClose`, and either `onAction` or `formId`.
+Control the [Dialog](/docs/components/dialog) with `opened` and `onClose`. Use `onAction` to run a callback or `formId` to submit a form.
 
 ## Dangerous actions
 
-A dangerous action needs two confirmations: the dialog, then typing the resource name. Keep the action disabled with `actionDisabled` until the name matches. `actionVariant="destructive"` colors the action and tints the dialog border.
+For irreversible actions, ask the user to type the resource name in the dialog. Set `actionDisabled` until the name matches. Use `actionVariant="destructive"` to highlight the button and dialog border.
 
 <Preview>
   <ConfirmationDialogDestructiveExample />
@@ -29,7 +29,7 @@ A dangerous action needs two confirmations: the dialog, then typing the resource
 
 ## Submitting a form
 
-With `formId`, the action button submits the form with that id, which goes in `children`. `hideCancel` removes the cancel button and `size="lg"` widens the dialog.
+Put the form inside the dialog and set `formId` to the form’s `id`. The action button submits that form. Use `hideCancel` to hide Cancel or `size="lg"` to widen the dialog.
 
 <Preview>
   <ConfirmationDialogFormExample />
@@ -53,8 +53,8 @@ With `formId`, the action button submits the form with that id, which goes in `c
 | `hideCancel`     | `boolean`                    | `false`     |
 | `size`           | `"md" \| "lg"`               | `"md"`      |
 
-Pass either `onAction` or `formId`, not both. Other props, such as `data-*` attributes, go to the dialog popup. Built on [Base UI Dialog](https://base-ui.com/react/components/dialog).
+Choose only one of `onAction` and `formId`. The [Base UI Dialog](https://base-ui.com/react/components/dialog) popup receives other props, including `data-*` attributes.
 
 ## How to use
 
-Name the affected resource in the title. Make `actionText` specific, such as “Delete project”, and set `isLoading` while the action runs. Keep the dialog open if the request fails.
+Name the resource in the title. Use a specific `actionText`, such as “Delete project”. Set `isLoading` while the request runs. If it fails, keep the dialog open.

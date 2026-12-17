@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: Pick a date or a range of dates.
+description: A calendar for choosing a day, several dates or a date range.
 ---
 
 import { CalendarExample } from "@/components/examples/calendar-example";
@@ -18,9 +18,9 @@ Use the arrow keys to move between days. Press Enter or Space to select the focu
 ## Props
 
 Calendar accepts [DayPicker props](https://daypicker.dev/docs/selection-modes).
-Use `mode="multiple"` for separate dates or `mode="range"` for an interval.
-Pass `disabled` to exclude dates and `defaultMonth` to control the initial month.
+Use `mode="multiple"` for separate dates or `mode="range"` for a start and end date.
+Use `disabled` to block dates and `defaultMonth` to choose which month opens first.
 
 ## How to use
 
-Initialize the calendar with the selected date and update it when the user picks a day. For a booking window, use range mode and wait for both endpoints before applying the filter.
+Show the selected date when the calendar opens. For a date range, wait until the user picks both dates before applying the filter.

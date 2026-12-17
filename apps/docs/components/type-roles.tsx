@@ -5,7 +5,7 @@ const ROLES = [
     "Page title",
     "font-semibold text-2xl",
     "Query insights",
-    "The name of the screen. One per screen.",
+    "Use one title per screen.",
   ],
   [
     "Section title",
@@ -17,7 +17,7 @@ const ROLES = [
     "Body",
     "text-sm",
     "Backups run every day.",
-    "Controls, menu items and running text.",
+    "Controls, menu items and paragraphs.",
   ],
   [
     "Secondary",
@@ -41,7 +41,7 @@ const ROLES = [
     "Label",
     "font-mono text-2xs text-muted-foreground uppercase tracking-loose",
     "Region",
-    "Column headers and group headings. Navigation group labels drop tracking-loose.",
+    "Column headers and group headings. Skip tracking-loose in navigation.",
   ],
 ] as const;
 

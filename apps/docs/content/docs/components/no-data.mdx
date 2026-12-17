@@ -1,6 +1,6 @@
 ---
 title: No Data
-description: A dashed fallback for a panel or chart with no data, or whose data failed to load.
+description: A placeholder for missing data or a failed request.
 ---
 
 import { Button } from "eclipse/components/ui/button";
@@ -38,7 +38,7 @@ import { ChartLine } from "lucide-react";
 
 ## Failed to load
 
-`error` swaps the content for a short failure line.
+Set `error` to show a short error message.
 
 <Preview>
   <NoDataFallback className="w-full" error />
@@ -51,7 +51,7 @@ import { ChartLine } from "lucide-react";
 
 ## Sizes
 
-`size` sets the inner padding: `xs` 8px, `md` 16px, `lg` 24px. Without it, the padding is 48px.
+Padding defaults to 48px. Set `size` to `xs` (8px), `md` (16px) or `lg` (24px) to reduce it.
 
 <Preview>
   <NoDataFallback
@@ -91,8 +91,8 @@ import { ChartLine } from "lucide-react";
 | `height`      | `number`               | `100`             |
 | `className`   | `string`               | -                 |
 
-`message` applies only when `error` is set; `title`, `description`, `icon` and `children` only when it is not.
+Use `message` for errors. For empty results, use `title`, `description`, `icon` and `children`.
 
 ## How to use
 
-Keep the empty panel as tall as the content it replaces. For an empty result, suggest changing the filters. For a failed request, explain the failure and offer a retry.
+Keep the panel the same height as the content it replaces. If there are no results, suggest changing the filters. If loading failed, explain why and offer a retry.

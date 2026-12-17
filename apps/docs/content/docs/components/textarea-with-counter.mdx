@@ -1,6 +1,6 @@
 ---
 title: Textarea with counter
-description: A textarea that shows how many characters are left.
+description: A text field that shows how many characters are left.
 ---
 
 import { TextareaWithCounterExample } from "@/components/examples/textarea-with-counter-example";
@@ -9,7 +9,7 @@ import { TextareaWithCounterExample } from "@/components/examples/textarea-with-
 
 ## Default
 
-The counter is linked to the textarea with `aria-describedby`, so screen readers announce it.
+The textarea uses `aria-describedby` so screen readers announce the remaining character count.
 
 <Preview>
   <TextareaWithCounterExample />
@@ -28,8 +28,8 @@ The counter is linked to the textarea with `aria-describedby`, so screen readers
 | `value`     | `string` | -       |
 | `maxLength` | `number` | `240`   |
 
-All other props go to [Textarea](/docs/components/textarea). The component is controlled: pass `value` and `onChange`.
+Pass `value` and `onChange` to control the text. Other props go to [Textarea](/docs/components/textarea).
 
 ## How to use
 
-Keep the displayed count and the submitted value in sync by updating the controlled value on every edit. Set `maxLength` to the same limit enforced when the form is submitted.
+Update `value` on every edit so the count stays accurate. Set `maxLength` to the limit your app checks on submission.

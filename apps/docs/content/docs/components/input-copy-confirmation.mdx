@@ -1,6 +1,6 @@
 ---
 title: Input Copy Confirmation
-description: A one-time value, such as a new secret, with a copy button and a confirmation step.
+description: A field for copying a value you can only see once, such as a new token.
 ---
 
 import { TextInputWithActionAndConfirmation } from "eclipse/components/ui/input-copy-confirmation";
@@ -10,7 +10,7 @@ import { InputCopyConfirmationExample } from "@/components/examples/input-copy-c
 
 ## Generate and confirm
 
-Before a `value` exists, the input shows `defaultValue` next to the action button. Once `value` is set, the input gets a copy button, the description appears, and the confirmation button replaces the action. Clicking the confirmation turns it into a check mark.
+The field starts with `defaultValue` and an action button. Set `value` to show the copy button, description and confirmation button. A check mark appears when the user confirms.
 
 <Preview>
   <InputCopyConfirmationExample />
@@ -62,4 +62,4 @@ Other props, such as `data-*` attributes, go to the root `Field`.
 
 ## How to use
 
-Show the generated value only when it is ready. Explain when it will disappear and require an explicit confirmation that the user has stored it before closing the flow.
+Explain when the value will disappear. Ask the user to confirm they’ve saved it before closing the form.

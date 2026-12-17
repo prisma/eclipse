@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: A modal window over the page for a focused task or a confirmation.
+description: A window that asks the user to complete a task before returning to the page.
 ---
 
 import { Button } from "eclipse/components/ui/button";
@@ -22,7 +22,7 @@ import { DialogControlledExample } from "@/components/examples/dialog-example";
 
 ## Default
 
-`DialogContent` centers the popup and adds the backdrop and a close button. `DialogBody` gives it the standard surface: title, description, scrolling content and footer.
+`DialogContent` centers the dialog and adds a backdrop and close button. Use `DialogBody` for the title, description, scrollable content and footer.
 
 <Preview>
   <Dialog>
@@ -106,7 +106,7 @@ import { DialogControlledExample } from "@/components/examples/dialog-example";
 
 ## Controlled
 
-Control `open` with `onOpenChange`. `disablePointerDismissal` keeps the dialog open when the person clicks outside. `showCloseButton` on `DialogBody` adds a close button to its header; it closes through `onOpenChange`.
+Use `open` and `onOpenChange` to control the dialog. Set `disablePointerDismissal` to keep it open when someone clicks outside. Set `showCloseButton` on `DialogBody` to add a header button that closes the dialog through `onOpenChange`.
 
 <Preview>
   <DialogControlledExample />
@@ -114,7 +114,7 @@ Control `open` with `onOpenChange`. `disablePointerDismissal` keeps the dialog o
 
 ## Composition
 
-Build a custom surface from `DialogHeader`, `DialogTitle`, `DialogDescription` and `DialogFooter`.
+Create your own layout with `DialogHeader`, `DialogTitle`, `DialogDescription` and `DialogFooter`.
 
 <Preview>
   <Dialog>
@@ -173,4 +173,4 @@ Other props go to the input.
 
 ## How to use
 
-Use a dialog when a task needs the reader’s full attention. Give it a clear title, keep the primary action in the footer and return focus to the trigger when it closes.
+Give the dialog a clear title. Put the main action in the footer. When the dialog closes, return focus to the control that opened it.

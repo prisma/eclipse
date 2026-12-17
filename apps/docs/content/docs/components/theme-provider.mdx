@@ -1,18 +1,19 @@
 ---
 title: Theme Provider
-description: Stores the light, dark or system preference and puts the dark class on the html element.
+description: Saves the user’s theme and applies it to the page.
 ---
 
 <Install item="theme-provider" />
 
 ## Usage
 
-Wrap your app once. Eclipse styles its dark theme with the `.dark` class, which the provider adds to `<html>` before the first paint. Add `suppressHydrationWarning` to `<html>`, because the class is set before React hydrates.
+Wrap your app in `ThemeProvider` once. It adds the `dark` class to `<html>` before React loads. In Next.js, add `suppressHydrationWarning` to `<html>` to avoid a warning about the changed class.
 
 ```tsx
+import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
@@ -23,32 +24,13 @@ export default function RootLayout({ children }) {
 }
 ```
 
-Read and change the theme with `useTheme()` from `next-themes`, for example to drive a [Theme Switcher](/docs/components/theme-switcher):
+To let users change themes, connect a [Theme Switcher](/docs/components/theme-switcher#with-next-themes) to this provider.
 
-```tsx
-"use client";
-
-import { useTheme } from "next-themes";
-import { ThemeSwitcher } from "@/components/ui/theme-switcher";
-import type { ThemeSwitcherValue } from "@/components/ui/theme-switcher";
-
-export function ThemeMenu() {
-  const { theme = "system", setTheme } = useTheme();
-
-  return (
-    <ThemeSwitcher
-      onValueChange={setTheme}
-      value={theme as ThemeSwitcherValue}
-    />
-  );
-}
-```
-
-The provider does not render a toaster. Add [Sonner](/docs/components/sonner)'s `<Toaster />` yourself.
+For notifications, add [Sonner’s Toaster](/docs/components/sonner) separately.
 
 ## Props
 
-The provider sets these defaults. Every prop of the [next-themes `ThemeProvider`](https://github.com/pacocoursey/next-themes#themeprovider) can override them.
+Use [next-themes props](https://github.com/pacocoursey/next-themes#themeprovider) to change these defaults.
 
 | Prop           | Type                | Default    |
 | -------------- | ------------------- | ---------- |
@@ -58,4 +40,4 @@ The provider sets these defaults. Every prop of the [next-themes `ThemeProvider`
 
 ## How to use
 
-Mount the provider once above the application. Import the Eclipse stylesheet at the root and read the selected theme after mounting to keep the first client render consistent with the server.
+Import the Eclipse styles at the root of your app. Wait until the component mounts before showing the saved theme so the first render matches the server.

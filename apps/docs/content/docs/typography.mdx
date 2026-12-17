@@ -19,19 +19,21 @@ Use DM Sans for text and DM Mono for code. Each sample shows the font size and l
 
 <TypeScale />
 
-Weights are `font-normal` (400), `font-medium` (500), `font-semibold` (600) and `font-bold` (700). `tracking-loose` spaces out small uppercase labels that stand alone; navigation group labels keep normal spacing. `font-feature-sans` turns on DM Sans's alternate glyphs.
+Use `font-normal` (400), `font-medium` (500), `font-semibold` (600) or `font-bold` (700).
+
+Use `tracking-loose` for standalone uppercase labels. Keep normal letter spacing in navigation groups. Use `font-feature-sans` for alternate letter shapes in DM Sans.
 
 ## Roles
 
-Choose a role based on what the reader needs to notice first.
+Each role pairs a text style with a purpose. Copy the classes for the role you need.
 
 <TypeRoles />
 
 ## How to use
 
-Start with one page title. Use a section title to group related information, then set supporting copy in a quieter color.
+Give each page one title. Use section titles to group related content and muted text for supporting details.
 
-A titled table uses five roles. The section title is the largest and heaviest text. The column headers are smaller than the cells, and stay readable as headers because they use the label style.
+This table uses five styles. The title stands out, the description adds context, and small uppercase labels distinguish column headings from the data.
 
 <Preview>
   <div className="flex w-full flex-col gap-4">
@@ -70,7 +72,9 @@ A titled table uses five roles. The section title is the largest and heaviest te
   </div>
 </Preview>
 
-A navigation list uses a label for the group and one size for every row. Rows are 30px tall with 3px between them; the current row is `text-foreground` on `bg-secondary`, the others are muted and take `bg-accent` on hover. The label sits 8px above the first row and 2px further out than the row text.
+In a navigation list, highlight the current page with `text-foreground` and `bg-secondary`. Use muted text for other links and `bg-accent` on hover.
+
+Make each row 30px tall with a 3px gap. Place the group label 8px above the first row and 2px to the left of the row text.
 
 <Preview>
   <nav className="w-full max-w-56">

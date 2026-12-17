@@ -1,6 +1,6 @@
 ---
 title: Area Chart
-description: A card with a smoothed area chart over time, a toggleable legend and limit lines.
+description: A chart that shows how a value changes over time.
 ---
 
 import {
@@ -13,7 +13,9 @@ import {
 
 ## Default
 
-Click a legend entry to show only that series; click it again to show all. `limit.included` draws a muted reference line, `limit.hardLimit` a destructive one.
+Select a legend item to show only that series. Select it again to show all series.
+
+Use `limit.included` for a subtle reference line and `limit.hardLimit` for a red limit line.
 
 <Preview>
   <AreaChartExample />
@@ -21,7 +23,7 @@ Click a legend entry to show only that series; click it again to show all. `limi
 
 ## Grouped legend
 
-Groups toggle several series at once. Hovering a group previews it.
+Hover over a group to preview its series. Select it to show or hide them together.
 
 <Preview>
   <AreaChartGroupedExample />
@@ -29,7 +31,7 @@ Groups toggle several series at once. Hovering a group previews it.
 
 ## Empty
 
-Without a `value`, the card shows an empty state. Change its copy with `emptyState`.
+If you omit `value`, the card shows an empty state. Use `emptyState` to change the message.
 
 <Preview>
   <AreaChartEmptyExample />
@@ -51,8 +53,8 @@ Without a `value`, the card shows an empty state. Change its copy with `emptySta
 | `emptyState`              | `{ title: string; description: string }`              | -                |
 | `height`                  | `number`                                              | `385`            |
 
-Each row of `data` needs a `timestamp` (ISO string or epoch milliseconds) and one numeric field per series `name`. Gaps repeat the last known value.
+Give each row a `timestamp` in ISO format or milliseconds since the Unix epoch. Add one number for each series, using its `name` as the key. Gaps repeat the last known value.
 
 ## How to use
 
-Use an area chart to show how volume changes over time. Give each series a stable color and name, format the units with `formatValue`, and label any limit the reader should compare against.
+Keep each series name and color consistent. Use `formatValue` to show units and label each limit.

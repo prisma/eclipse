@@ -1,6 +1,6 @@
 ---
 title: Loader
-description: A spinner for work in progress.
+description: A spinner that shows a task is running.
 ---
 
 import { Loader } from "eclipse/components/ui/loader";
@@ -19,7 +19,7 @@ import { Loader } from "eclipse/components/ui/loader";
 
 ## Colors
 
-`current` follows the surrounding text color, so a loader inside a button matches its label in both themes.
+Use `current` to match the surrounding text color in either theme.
 
 <Preview>
   <Loader color="primary" size="sm" />
@@ -51,4 +51,4 @@ All other props go to the `<span>`.
 
 ## How to use
 
-Use a loader while the duration is unknown. Pair it with a short status such as “Connecting”. When the task reports measurable progress, use [Progress](/docs/components/progress).
+Pair the spinner with a short message like “Connecting”. Use [Progress](/docs/components/progress) when you know how much work is complete.

@@ -1,6 +1,6 @@
 ---
 title: Code
-description: Inline code, code blocks with a copy button, and tabbed code blocks.
+description: Inline code and copyable code blocks, with optional tabs.
 ---
 
 import {
@@ -21,7 +21,7 @@ import { Code, CodeBlock, TabbedCodeBlock } from "eclipse/components/ui/code";
 
 ## Code block
 
-Set `language` to `ts`, `tsx`, `sh`, or `sql` for syntax highlighting. Omit it for plain text. Multiline snippets show line numbers. Copying keeps the original code without the numbers.
+Set `language` to `ts`, `tsx`, `sh` or `sql` for syntax highlighting. Leave it out for plain text. Line numbers appear on multiline examples and stay out of the copied code.
 
 <Preview>
   <CodeBlock language="ts">{greeting}</CodeBlock>
@@ -29,7 +29,7 @@ Set `language` to `ts`, `tsx`, `sh`, or `sql` for syntax highlighting. Omit it f
 
 ## Variants
 
-`standalone` has its own border. `embedded` drops it for use inside another surface. `ghost` drops the background and padding.
+Use `standalone` for a block with a border, `embedded` inside a card or `ghost` for code without a background or padding.
 
 <Preview>
   <div className="grid w-full gap-3">
@@ -187,8 +187,10 @@ export { result };`}
 | `fullWidth`   | `boolean`                         | `false`    |
 | `keepMounted` | `boolean`                         | `true`     |
 
-A `CodeFile` has a `label`, `code`, an optional `value` (defaults to `label`), `disabled`, and the `CodeBlock` props `language`, `prefix`, `fileName`, `footer`, `highlightPattern`, `highlightColor`, `copyValue` and `onCopy`. The tabs use [Base UI Tabs](https://base-ui.com/react/components/tabs).
+Each `CodeFile` needs a `label` and `code`. The tab’s `value` defaults to its label. Set `disabled` to prevent selection.
+
+You can also pass `language`, `prefix`, `fileName`, `footer`, `highlightPattern`, `highlightColor`, `copyValue` and `onCopy` to each file. Tabs use [Base UI Tabs](https://base-ui.com/react/components/tabs).
 
 ## How to use
 
-Use inline code for short identifiers and a code block for commands or snippets. When the displayed command includes a prompt, set `copyValue` to the runnable command alone.
+Use inline code for short names and a block for commands or examples. If the example includes a shell prompt, use `copyValue` to copy only the command.

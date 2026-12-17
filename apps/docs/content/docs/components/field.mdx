@@ -1,6 +1,6 @@
 ---
 title: Field
-description: Lays out a form control with its label, description and error.
+description: A form control with its label, help text and error message.
 ---
 
 import {
@@ -67,7 +67,7 @@ Set `data-invalid` on the field and `aria-invalid` on the control.
   </Field>
 </Preview>
 
-`FieldError` can also show the unique messages of an `errors` array.
+Pass an `errors` array to `FieldError` to show each message once.
 
 <Preview>
   <FieldError
@@ -132,8 +132,8 @@ Wrap a field in `FieldLabel` to make the whole card clickable. A checked control
 | `FieldLegend` | `variant`     | `"legend" \| "label"`                        | `"legend"`   |
 | `FieldError`  | `errors`      | `Array<{ message?: string } \| undefined>`   | -            |
 
-Every part also accepts the props of its element: `FieldSet` a `<fieldset>`, `FieldLegend` a `<legend>`, `FieldLabel` a `<label>`, `FieldDescription` a `<p>`, the rest a `<div>`.
+Each part accepts native HTML props. `FieldSet` uses `<fieldset>`, `FieldLegend` uses `<legend>`, `FieldLabel` uses `<label>` and `FieldDescription` uses `<p>`. The other parts use `<div>`.
 
 ## How to use
 
-Group a control with its label, hint and error. Match the label’s `htmlFor` to the control’s `id`. When validation fails, mark the field and the control invalid and explain how to fix the value.
+Match the label’s `htmlFor` to the control’s `id`. If validation fails, explain how to fix the value.

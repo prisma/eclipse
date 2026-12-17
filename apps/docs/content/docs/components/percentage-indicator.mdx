@@ -1,6 +1,6 @@
 ---
 title: Percentage Indicator
-description: A small badge that shows a change as a percentage, green for growth and red for decline.
+description: A badge that shows a percentage increase in green or a decrease in red.
 ---
 
 import { PercentageIndicator } from "eclipse/components/ui/percentage-indicator";
@@ -31,8 +31,8 @@ import { PercentageIndicator } from "eclipse/components/ui/percentage-indicator"
 | `percentageChange` | `number \| null \| undefined` | -       |
 | `tooltip`          | `string`                      | -       |
 
-Renders nothing when `percentageChange` is `null` or `undefined`. The tooltip uses [Tooltip](/docs/components/tooltip).
+The badge stays hidden when `percentageChange` is `null` or `undefined`. Use [Tooltip](/docs/components/tooltip) for details.
 
 ## How to use
 
-Show the change beside the metric it describes. Use the tooltip to name the comparison period. If the previous value is unavailable, pass `null` so missing data is distinct from zero change.
+Place the badge next to the metric. Use the tooltip to explain which periods you’re comparing. Pass `null` if the previous value is missing. Zero means the value stayed the same.
