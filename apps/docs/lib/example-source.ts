@@ -8,12 +8,14 @@ import {
   isJsxAttribute,
   isImportDeclaration,
   isNamedImports,
+  isOmittedExpression,
+  isPropertyAccessExpression,
   isStringLiteral,
   isVariableStatement,
   ScriptKind,
   ScriptTarget,
 } from "typescript";
-import type { Node } from "typescript";
+import type { BindingName, Node } from "typescript";
 
 const examplePath = /^@\/components\/examples\/([\w-]+)$/;
 const parse = (source: string) =>
@@ -26,6 +28,10 @@ const parse = (source: string) =>
   );
 
 const collectNames = (node: Node, names: Set<string>) => {
+  if (isPropertyAccessExpression(node)) {
+    collectNames(node.expression, names);
+    return;
+  }
   if (isJsxAttribute(node)) {
     if (node.initializer) {
       collectNames(node.initializer, names);
@@ -38,6 +44,16 @@ const collectNames = (node: Node, names: Set<string>) => {
   node.forEachChild((child) => collectNames(child, names));
 };
 
+const usesBinding = (name: BindingName, names: Set<string>): boolean => {
+  if (isIdentifier(name)) {
+    return names.has(name.text);
+  }
+  return name.elements.some(
+    (element) =>
+      !isOmittedExpression(element) && usesBinding(element.name, names)
+  );
+};
+
 // Walk back from the example to the data and imports it uses. A single
 // example file often contains several independent demos.
 const setupFor = (source: string, names: Set<string>): string => {
@@ -46,7 +62,7 @@ const setupFor = (source: string, names: Set<string>): string => {
   for (const statement of file.statements.toReversed()) {
     if (isVariableStatement(statement)) {
       const used = statement.declarationList.declarations.some(({ name }) =>
-        names.has(name.getText(file))
+        usesBinding(name, names)
       );
       if (!used) {
         continue;

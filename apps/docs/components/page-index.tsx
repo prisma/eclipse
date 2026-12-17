@@ -14,7 +14,9 @@ export const PageIndex = ({
     if (!main) {
       return;
     }
-    const targets = headings.map(({ url }) => main.querySelector(url));
+    const targets = headings.map(({ url }) =>
+      main.querySelector(`#${CSS.escape(url.slice(1))}`)
+    );
     const update = () => {
       const threshold = main.getBoundingClientRect().top + 72;
       const index = targets.findLastIndex(
