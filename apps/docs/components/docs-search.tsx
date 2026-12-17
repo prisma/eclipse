@@ -112,13 +112,13 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
       <button
         aria-haspopup="dialog"
         aria-label="Search docs"
-        className="docs-search flex h-7.5 min-w-0 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-lg text-left text-muted-foreground text-sm hover:text-foreground max-docs:absolute max-docs:top-2.75 max-docs:right-4 max-docs:size-8.5 docs:border docs:border-border-weak docs:bg-card docs:px-2.5 docs:shadow-sm"
+        className="docs-search flex h-7.5 min-w-0 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full text-left text-muted-foreground text-sm hover:text-foreground max-docs:absolute max-docs:top-2.75 max-docs:right-4 max-docs:size-8.5 docs:mx-3 docs:mt-4 docs:mb-1 docs:border docs:border-border-weak docs:bg-card docs:px-2.5"
         onClick={(event) => setOpener(event.currentTarget)}
         type="button"
       >
         <Search aria-hidden className="size-3.5 shrink-0" />
         <span className="flex-1 truncate max-docs:hidden">Search docs</span>
-        <kbd className="rounded-sm border border-border-weak px-1 font-mono text-2xs max-docs:hidden">
+        <kbd className="shrink-0 font-medium font-sans text-foreground/75 text-xs max-docs:hidden">
           ⌘ K
         </kbd>
       </button>

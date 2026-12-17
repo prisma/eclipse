@@ -231,6 +231,9 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
 }
+.docs-nav-page + .docs-nav-page {
+  margin-top: 3px;
+}
 .docs-main {
   padding: 1rem 0.75rem;
   scroll-padding-top: 1.5rem;

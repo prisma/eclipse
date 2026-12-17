@@ -16,13 +16,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { useDocsTheme } from "@/components/theme-picker";
 
+const sectionLabel =
+  "mb-2 px-2 font-mono font-normal text-2xs text-muted-foreground uppercase";
+
 const renderNode = (node: Node, key: string, pathname: string) => {
   if (node.type === "separator") {
     return (
-      <li
-        className="mt-7 mb-2 px-1 font-medium text-foreground text-sm first:mt-0"
-        key={key}
-      >
+      <li className={`${sectionLabel} mt-6 first:mt-0`} key={key}>
         {node.name}
       </li>
     );
@@ -30,11 +30,9 @@ const renderNode = (node: Node, key: string, pathname: string) => {
 
   if (node.type === "folder") {
     return (
-      <li className="mt-7 first:mt-0" key={key}>
-        <div className="mb-2 px-1 font-medium text-foreground text-sm">
-          {node.name}
-        </div>
-        <ul className="grid gap-0.75">
+      <li className="mt-6 first:mt-0" key={key}>
+        <div className={sectionLabel}>{node.name}</div>
+        <ul className="flex flex-col">
           {node.children.map((child, idx) =>
             renderNode(child, `${key}-${idx}`, pathname)
           )}
@@ -44,10 +42,10 @@ const renderNode = (node: Node, key: string, pathname: string) => {
   }
 
   return (
-    <li key={key}>
+    <li className="docs-nav-page" key={key}>
       <Link
         aria-current={node.url === pathname ? "page" : undefined}
-        className="flex min-h-7.5 items-center truncate rounded-md border border-transparent px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+        className="flex items-center truncate rounded-md border border-transparent px-2.5 py-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
         href={node.url}
       >
         {node.name}
@@ -71,19 +69,19 @@ const Navigation = ({ tree }: { tree: Root }) => {
       <nav
         ref={list}
         aria-label="Documentation"
-        className="docs-scroll min-h-0 flex-1"
+        className="docs-scroll min-h-0 flex-1 scroll-py-4 overscroll-contain px-3 py-4 text-sm max-docs:text-[0.9375rem] max-docs:leading-normal"
       >
-        <ul className="grid gap-0.75">
+        <ul className="flex flex-col">
           {tree.children.map((node, idx) =>
             renderNode(node, `root-${idx}`, pathname)
           )}
         </ul>
       </nav>
-      <div className="flex h-12 shrink-0 items-center justify-between border-border-weak border-t">
+      <div className="flex shrink-0 items-center justify-between px-3 pt-2 pb-4 max-docs:border-border-weak max-docs:border-t max-docs:pt-3">
         <a
           aria-label="Eclipse on GitHub"
           title="Eclipse on GitHub"
-          className="grid size-8 place-items-center rounded-md hover:bg-secondary"
+          className="grid size-6 place-items-center rounded-md hover:bg-secondary"
           href="https://github.com/prisma/eclipse"
           rel="noopener"
           target="_blank"
@@ -98,7 +96,7 @@ const Navigation = ({ tree }: { tree: Root }) => {
           </svg>
         </a>
         <ThemeSwitcher
-          className="rounded-full bg-secondary p-0.5 shadow-none [&>button]:rounded-full [&>button[data-pressed]]:shadow-sm"
+          className="rounded-full border-0 bg-secondary p-0 shadow-none [&>button]:size-6 [&>button]:min-w-6 [&>button]:rounded-full [&>button[data-pressed]]:shadow-sm"
           iconOnly
           onValueChange={setTheme}
           options={["light", "dark"]}
@@ -115,7 +113,7 @@ export const DocsSidebar = ({
   children: ReactNode;
   tree: Root;
 }) => (
-  <aside className="contents docs:flex docs:min-h-0 docs:flex-col docs:gap-5 docs:px-3 docs:pt-4">
+  <aside className="contents docs:flex docs:min-h-0 docs:flex-col">
     {children}
     <div className="hidden min-h-0 flex-1 flex-col docs:flex">
       <Navigation tree={tree} />
@@ -138,10 +136,12 @@ export const MobileNavigation = ({ tree }: { tree: Root }) => {
         <Menu className="size-5" />
       </SheetTrigger>
       <SheetContent
-        className="w-[85%] max-w-[380px] gap-4 bg-sidebar p-4 sm:max-w-[380px]"
+        className="w-[85%] max-w-[380px] gap-0 bg-sidebar sm:max-w-[380px]"
         side="left"
       >
-        <SheetTitle>Documentation</SheetTitle>
+        <SheetTitle className="px-4 pt-4 pb-2 leading-7.5">
+          Documentation
+        </SheetTitle>
         <Navigation tree={tree} />
       </SheetContent>
     </Sheet>
