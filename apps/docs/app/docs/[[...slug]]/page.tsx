@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 
 import { ColorTokens } from "@/components/color-tokens";
 import { docsComponents } from "@/components/docs-components";
@@ -43,8 +44,8 @@ const DocsPage = async ({ params }: PageProps) => {
   const component = slug?.[0] === "components" ? slug[1] : undefined;
   const headings = page.data.toc.filter(({ depth }) => depth === 2);
   return (
-    <>
-      <main className="docs-scroll docs-main min-w-0" key={page.url}>
+    <Fragment key={page.url}>
+      <main className="docs-scroll docs-main min-w-0">
         <article className="docs-article bg-background">
           <header className="mb-5 flex flex-col gap-2" id="installation">
             <div className="flex items-center justify-between gap-3">
@@ -85,9 +86,8 @@ const DocsPage = async ({ params }: PageProps) => {
             ? [{ title: "Installation", url: "#installation" }, ...headings]
             : headings
         }
-        key={page.url}
       />
-    </>
+    </Fragment>
   );
 };
 
