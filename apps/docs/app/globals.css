@@ -268,6 +268,12 @@
   padding: clamp(1.125rem, 3vw, 2.75rem);
   border: 1px solid var(--border-weak);
   border-radius: calc(var(--radius-square-high) * 1.5);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--background) 98%, transparent) 0 100%
+    ),
+    url("/panel-texture.webp");
+  background-position: top center;
   box-shadow:
     var(--shadow-lower),
     0 6px 20px -12px color-mix(in srgb, var(--foreground) 10%, transparent);
