@@ -2,11 +2,20 @@
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva } from "class-variance-authority";
+import { Database, FileCode2, Terminal } from "lucide-react";
 import { useMemo } from "react";
 import type { ComponentProps, ReactNode } from "react";
+import bash from "refractor/bash";
+import { refractor } from "refractor/core";
+import sql from "refractor/sql";
+import tsx from "refractor/tsx";
 
 import { CopyButton } from "@/components/ui/copy-button";
 import { cn } from "@/lib/utils";
+
+refractor.register(bash);
+refractor.register(sql);
+refractor.register(tsx);
 
 const codeVariants = cva("font-mono slashed-zero", {
   defaultVariants: {
@@ -45,28 +54,10 @@ const codeBlockShellVariants = cva("w-full min-w-0", {
   },
   variants: {
     variant: {
-      embedded: "overflow-hidden bg-muted/35",
+      embedded: "overflow-hidden bg-card",
       ghost: "bg-transparent",
       standalone:
-        "overflow-hidden rounded-md border border-border bg-muted/35 shadow-sm",
-    },
-  },
-});
-
-const codeBlockBodyVariants = cva("bg-muted/35", {
-  defaultVariants: {
-    hasFooter: false,
-    variant: "standalone",
-  },
-  variants: {
-    hasFooter: {
-      false: "",
-      true: "rounded-b-none",
-    },
-    variant: {
-      embedded: "rounded-none",
-      ghost: "bg-transparent",
-      standalone: "rounded-md",
+        "overflow-hidden rounded-lg border border-border-weak bg-card",
     },
   },
 });
@@ -140,11 +131,57 @@ function formatCodeBlockText({
   }`;
 }
 
-function renderHighlightedText(
-  text: string,
-  pattern: string | RegExp,
-  highlightClassName: string
-) {
+// Resolve the palette against the nearest theme, including nested previews.
+const componentStyle = "text-[color:light-dark(#14674c,#73e7c2)]";
+const functionStyle = "text-[color:light-dark(#6d28bc,#c49bff)]";
+const propertyStyle = "text-[color:light-dark(#8141bc,#cca3ff)]";
+const literalStyle = "text-[color:light-dark(#145ac3,#87c3ff)]";
+
+const syntaxStyles: Record<string, string> = {
+  "attr-name": propertyStyle,
+  "attr-value": literalStyle,
+  boolean: literalStyle,
+  builtin: componentStyle,
+  "class-name": componentStyle,
+  comment: "text-muted-foreground italic",
+  function: functionStyle,
+  keyword: "text-[color:light-dark(#bb2059,#ff84ac)]",
+  number: literalStyle,
+  operator: "text-muted-foreground",
+  property: propertyStyle,
+  punctuation: "text-muted-foreground",
+  string: literalStyle,
+  tag: componentStyle,
+  variable: propertyStyle,
+};
+
+type SyntaxNodes = ReturnType<typeof refractor.highlight>["children"];
+
+// Flatten nested tokens so a search match can span several syntax colors.
+function* syntaxTokens(
+  nodes: SyntaxNodes,
+  parent?: string
+): Generator<{ value: string; kind?: string }> {
+  for (const node of nodes) {
+    if (node.type === "text") {
+      yield { kind: parent, value: node.value };
+    } else if (node.type === "element") {
+      const classes = node.properties.className;
+      const kind = Array.isArray(classes)
+        ? classes.find(
+            (name): name is string =>
+              typeof name === "string" && Object.hasOwn(syntaxStyles, name)
+          )
+        : undefined;
+      yield* syntaxTokens(node.children, kind ?? parent);
+    }
+  }
+}
+
+function* findHighlights(text: string, pattern?: string | RegExp) {
+  if (!pattern) {
+    return;
+  }
   const regex =
     typeof pattern === "string"
       ? new RegExp(pattern.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")
@@ -152,37 +189,97 @@ function renderHighlightedText(
           pattern.source,
           pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`
         );
-  const parts: ReactNode[] = [];
-  let lastIndex = 0;
 
   for (const match of text.matchAll(regex)) {
-    const index = match.index ?? 0;
-    const [matched] = match;
-    if (matched.length === 0) {
-      continue;
+    if (match[0].length > 0) {
+      yield { end: match.index + match[0].length, start: match.index };
     }
+  }
+}
 
-    if (index > lastIndex) {
-      parts.push(text.slice(lastIndex, index));
+function* styledTokens(
+  text: string,
+  language: NonNullable<CodeBlockProps["language"]>,
+  pattern: string | RegExp | undefined,
+  highlightClassName: string
+) {
+  const hasSyntax = language !== "none" && refractor.registered(language);
+
+  const tokens = hasSyntax
+    ? syntaxTokens(refractor.highlight(text, language).children)
+    : [{ kind: undefined, value: text }];
+  const matches = findHighlights(text, pattern);
+  let match = matches.next().value;
+  let offset = 0;
+  for (const { value, kind } of tokens) {
+    const end = offset + value.length;
+    while (offset < end) {
+      const marked = match && offset >= match.start;
+      const next = match
+        ? Math.min(end, marked ? match.end : match.start)
+        : end;
+      const content = text.slice(offset, next);
+      const style = marked ? highlightClassName : kind && syntaxStyles[kind];
+      yield { content, kind, style };
+      offset = next;
+      if (offset === match?.end) {
+        match = matches.next().value;
+      }
     }
+  }
+}
 
-    parts.push(
-      <span className={highlightClassName} key={`${index}-${matched}`}>
-        {matched}
-      </span>
-    );
-    lastIndex = index + matched.length;
+// Split after tokenization to preserve syntax and matches across line breaks.
+function renderCode(
+  text: string,
+  language: NonNullable<CodeBlockProps["language"]>,
+  pattern: string | RegExp | undefined,
+  highlightClassName: string
+) {
+  const multiline = text.includes("\n");
+  const lines: ReactNode[] = [];
+  let line: ReactNode[] = [];
+  let offset = 0;
+  let start = 0;
+
+  for (const { content, kind, style } of styledTokens(
+    text,
+    language,
+    pattern,
+    highlightClassName
+  )) {
+    for (const part of content.split(/(?<=\n)/)) {
+      line.push(
+        style ? (
+          <span className={style} data-syntax={kind} key={offset}>
+            {part}
+          </span>
+        ) : (
+          part
+        )
+      );
+      offset += part.length;
+      if (multiline && (part.endsWith("\n") || offset === text.length)) {
+        lines.push(
+          <span
+            key={start}
+            className="relative block min-h-lh pl-9 hover:bg-muted/55 @md/code:pl-13"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute left-0 w-6 select-none text-right text-muted-foreground/80 text-xs leading-[inherit] before:content-[attr(data-line)] @md/code:w-8"
+              data-line={lines.length + 1}
+            />
+            {line}
+          </span>
+        );
+        line = [];
+        start = offset;
+      }
+    }
   }
 
-  if (lastIndex === 0) {
-    return text;
-  }
-
-  if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
-  }
-
-  return parts;
+  return { code: multiline ? lines : line, multiline };
 }
 
 export interface CodeBlockProps {
@@ -206,6 +303,19 @@ export interface CodeBlockProps {
   copyValue?: string;
 }
 
+const fileIcons = {
+  none: FileCode2,
+  sh: Terminal,
+  sql: Database,
+  ts: FileCode2,
+  tsx: FileCode2,
+};
+
+function FileIcon({ language = "none" }: Pick<CodeBlockProps, "language">) {
+  const Icon = fileIcons[language];
+  return <Icon aria-hidden="true" className="size-3.5 shrink-0" />;
+}
+
 function CodeBlock({
   children,
   language = "none",
@@ -223,7 +333,7 @@ function CodeBlock({
   onCopy,
   copyValue,
 }: CodeBlockProps) {
-  const highlightedCode = useMemo(() => {
+  const { code, multiline } = useMemo(() => {
     const displayText = formatCodeBlockText({
       children,
       highlightPattern,
@@ -231,84 +341,81 @@ function CodeBlock({
       trimLeadingNewline,
     });
 
-    return highlightPattern
-      ? renderHighlightedText(
-          displayText,
-          highlightPattern,
-          highlightClassNames[highlightColor]
-        )
-      : displayText;
+    return renderCode(
+      displayText,
+      language,
+      highlightPattern,
+      highlightClassNames[highlightColor]
+    );
   }, [
     children,
     highlightPattern,
     highlightColor,
+    language,
     lineClamp,
     trimLeadingNewline,
   ]);
 
   return (
     <div
-      className={cn("w-full min-w-0", className)}
+      className={cn("@container/code w-full min-w-0", className)}
       data-slot="code-block"
       data-testid={testId}
     >
-      {fileName ? (
-        <div className="mb-1.5 flex items-center gap-1.5 text-muted-foreground text-xs">
-          <span>{fileName}</span>
-        </div>
-      ) : null}
-
       <div className={codeBlockShellVariants({ variant })}>
-        <div
-          className={codeBlockBodyVariants({
-            hasFooter: Boolean(footer),
-            variant,
-          })}
-        >
-          {header ? (
-            <div className="border-border border-b p-3">{header}</div>
+        {fileName ? (
+          <div className="flex items-center gap-1.5 border-border-weak border-b px-4 py-2.5 font-medium text-muted-foreground text-xs">
+            <FileIcon language={language} />
+            <span className="truncate">{fileName}</span>
+          </div>
+        ) : null}
+
+        {header ? (
+          <div className="border-border-weak border-b p-3">{header}</div>
+        ) : null}
+
+        <div className="flex min-w-0 items-start gap-2">
+          {prefix ? (
+            <span className="shrink-0 select-none py-4 pl-4 font-mono text-muted-foreground text-sm leading-6 @max-md/code:text-xs @max-md/code:leading-5">
+              {prefix}
+            </span>
           ) : null}
 
-          <div className="flex min-w-0 items-start gap-2">
-            {prefix ? (
-              <span className="shrink-0 select-none py-4 pl-4 font-mono text-muted-foreground text-sm leading-6">
-                {prefix}
-              </span>
-            ) : null}
-
-            <pre
-              className={cn(
-                "m-0 min-w-0 flex-1 overflow-x-auto py-4 text-left",
-                prefix || variant === "ghost" ? "pl-0" : "pl-4",
-                variant === "ghost" ? "pr-0" : "pr-2"
-              )}
+          <pre
+            className={cn(
+              "m-0 min-w-0 flex-1 overflow-x-auto py-4 text-left",
+              prefix || variant === "ghost" || multiline ? "pl-0" : "pl-4",
+              variant === "ghost" ? "pr-0" : "pr-2"
+            )}
+          >
+            <Code
+              block
+              className={`language-${language} @max-md/code:text-xs @max-md/code:leading-5`}
             >
-              <Code block className={`language-${language}`}>
-                {highlightedCode}
-              </Code>
-            </pre>
+              {code}
+            </Code>
+          </pre>
 
-            <div
-              className={cn(
-                "shrink-0 py-3",
-                variant === "ghost" ? "pr-0" : "pr-3"
-              )}
-            >
-              <CopyButton
-                className="size-8 [&_svg]:size-4"
-                copiedLabel="Copied code"
-                label="Copy code"
-                onCopy={onCopy}
-                value={copyValue ?? children}
-              />
-            </div>
+          <div
+            className={cn(
+              "shrink-0 py-3",
+              variant === "ghost" ? "pr-0" : "pr-3"
+            )}
+          >
+            <CopyButton
+              className="size-8 [&_svg]:size-4"
+              copiedLabel="Copied code"
+              label="Copy code"
+              onCopy={onCopy}
+              value={copyValue ?? children}
+            />
           </div>
         </div>
 
         {footer ? (
           <div
             className={cn(
-              "border-border border-t p-4",
+              "border-border-weak border-t p-4",
               variant === "embedded" && "border-t-0"
             )}
           >
@@ -382,7 +489,7 @@ function TabbedCodeBlock({
   return (
     <TabsPrimitive.Root
       className={cn(
-        "w-full min-w-0 overflow-hidden rounded-md border border-border bg-muted/35 shadow-sm",
+        "@container/tabs w-full min-w-0 overflow-hidden rounded-lg border border-border-weak bg-card",
         className
       )}
       data-slot="tabbed-code-block"
@@ -391,7 +498,7 @@ function TabbedCodeBlock({
       onValueChange={onChange}
       value={value}
     >
-      <div className="flex min-w-0 items-center border-border border-b px-2 py-1.5">
+      <div className="flex min-w-0 items-center border-border-weak border-b px-2.5 py-2">
         <TabsPrimitive.List
           aria-label="Code files"
           className={cn(
@@ -402,14 +509,15 @@ function TabbedCodeBlock({
           {tabs.map((tab) => (
             <TabsPrimitive.Tab
               className={cn(
-                "inline-flex min-w-0 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-active:bg-background data-active:text-foreground data-disabled:opacity-50 data-active:shadow-sm",
+                "inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border-0 bg-transparent font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-active:bg-muted data-active:text-foreground data-disabled:opacity-50 data-active:[&_svg]:text-[color:light-dark(#5140b8,#c2adff)] @max-xs/tabs:[&_svg]:hidden",
                 tabSizeClassNames[size],
-                fullWidth ? "flex-1" : "px-3"
+                fullWidth ? "flex-1" : "px-1.5 @sm/tabs:px-2.5"
               )}
               disabled={tab.disabled}
               key={tab.value}
               value={tab.value}
             >
+              <FileIcon language={tab.language} />
               <span className="truncate">{tab.label}</span>
             </TabsPrimitive.Tab>
           ))}

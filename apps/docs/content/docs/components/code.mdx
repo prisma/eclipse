@@ -3,6 +3,10 @@ title: Code
 description: Inline code, code blocks with a copy button, and tabbed code blocks.
 ---
 
+import {
+  greeting,
+  TabbedCodeBlockExample,
+} from "@/components/examples/code-example";
 import { Code, CodeBlock, TabbedCodeBlock } from "eclipse/components/ui/code";
 
 <Install item="code" />
@@ -17,15 +21,10 @@ import { Code, CodeBlock, TabbedCodeBlock } from "eclipse/components/ui/code";
 
 ## Code block
 
+Set `language` to `ts`, `tsx`, `sh`, or `sql` for syntax highlighting. Omit it for plain text. Multiline snippets show line numbers. Copying keeps the original code without the numbers.
+
 <Preview>
-  <CodeBlock language="ts">
-    {`function greet(name: string): string {
-  return \`Hello, \${name}!\`;
-}
-
-console.log(greet("world"));`}
-
-  </CodeBlock>
+  <CodeBlock language="ts">{greeting}</CodeBlock>
 </Preview>
 
 ## Variants
@@ -34,9 +33,15 @@ console.log(greet("world"));`}
 
 <Preview>
   <div className="grid w-full gap-3">
-    <CodeBlock>{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
-    <CodeBlock variant="embedded">{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
-    <CodeBlock variant="ghost">{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
+    <CodeBlock language="ts">{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
+    <CodeBlock
+      language="ts"
+      variant="embedded"
+    >{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
+    <CodeBlock
+      language="ts"
+      variant="ghost"
+    >{`const sum = (a: number, b: number) => a + b;`}</CodeBlock>
   </div>
 </Preview>
 
@@ -94,6 +99,12 @@ export { result };`}
 ## Tabbed code block
 
 <Preview>
+  <TabbedCodeBlockExample />
+</Preview>
+
+## Package managers
+
+<Preview>
   <TabbedCodeBlock
     files={[
       {
@@ -121,15 +132,15 @@ export { result };`}
   <div className="grid w-full gap-3">
     <TabbedCodeBlock
       files={[
-        { code: "const a = 1;", label: "a.ts" },
-        { code: "const b = 2;", label: "b.ts" },
+        { code: "const a = 1;", label: "a.ts", language: "ts" },
+        { code: "const b = 2;", label: "b.ts", language: "ts" },
       ]}
       size="md"
     />
     <TabbedCodeBlock
       files={[
-        { code: "const a = 1;", label: "a.ts" },
-        { code: "const b = 2;", label: "b.ts" },
+        { code: "const a = 1;", label: "a.ts", language: "ts" },
+        { code: "const b = 2;", label: "b.ts", language: "ts" },
       ]}
       fullWidth
       size="lg"

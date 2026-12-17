@@ -310,6 +310,14 @@
 .example > div {
   border-bottom: 1px solid var(--border-weak);
 }
+/* Give numbered code samples enough room for indentation in both themes. */
+.example:has([data-slot="code-block"] [data-line]) {
+  grid-template-columns: minmax(0, 1fr);
+
+  &::after {
+    display: none;
+  }
+}
 .example-code {
   background: color-mix(in srgb, var(--muted) 32%, var(--background));
 }

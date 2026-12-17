@@ -506,7 +506,12 @@
       "type": "registry:ui",
       "title": "Code",
       "description": "Inline code, code blocks with a copy button, and tabbed code blocks.",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react",
+        "refractor"
+      ],
       "registryDependencies": [
         "@eclipse/base",
         "@eclipse/utils",
