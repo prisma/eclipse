@@ -34,10 +34,10 @@
 
 .docs-panel {
   padding: 1px;
-  border-radius: var(--radius-square-high);
+  border-radius: var(--radius-lg);
   box-shadow:
     inset 0 0 0 1px var(--border-weak),
-    var(--shadow-lower);
+    var(--shadow-sm);
 }
 
 .paper {
@@ -84,8 +84,8 @@
 
 .prose-eclipse {
   color: var(--muted-foreground);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-sm);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
   text-wrap: pretty;
 }
 
@@ -95,15 +95,15 @@
 
 .prose-eclipse > h2 {
   margin-top: 1rem;
-  font-size: var(--font-size-xl);
-  line-height: var(--line-height-xl);
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
   font-weight: 600;
 }
 
 .prose-eclipse > h3 {
   margin-top: 1rem;
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-lg);
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
   font-weight: 600;
 }
 
@@ -122,10 +122,10 @@
 }
 
 .prose-eclipse :not(pre) > code:not([data-slot]) {
-  border-radius: var(--radius-square-low);
+  border-radius: var(--radius-sm);
   background: var(--muted);
   padding: 0.1em 0.3em;
-  font-family: var(--font-family-monospace);
+  font-family: var(--font-mono);
   font-size: 0.9em;
   color: var(--foreground);
   overflow-wrap: anywhere;
@@ -134,8 +134,8 @@
 .prose-eclipse .shiki {
   overflow-x: auto;
   padding: 1rem;
-  font-family: var(--font-family-monospace);
-  font-size: var(--font-size-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   line-height: 1.75;
 }
 
@@ -159,7 +159,7 @@
 .prose-eclipse table:not([data-slot]) {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--font-size-sm);
+  font-size: var(--text-sm);
 }
 
 .prose-eclipse table:not([data-slot]) :is(th, td) {
@@ -167,6 +167,17 @@
   padding: 0.5rem;
   text-align: left;
   vertical-align: top;
+}
+
+/* The split preview shows both palettes at once. */
+.site-shell,
+.example {
+  --dark-background: #0e0e0e;
+  --dark-foreground: oklch(0.94 0 0);
+  --dark-card: #171717;
+  --dark-muted: #262626;
+  --dark-muted-foreground: #9fa0a6;
+  --dark-border-weak: #29292d;
 }
 
 .system .site-shell {
@@ -192,7 +203,7 @@
       color-mix(in srgb, var(--dark-background) 97%, transparent) 0
     ),
     url("/panel-texture.webp") center / cover;
-  box-shadow: var(--shadow-lower);
+  box-shadow: var(--shadow-sm);
   --edge: inset 0 0 0 1px var(--border-weak);
   --dark-edge: inset 0 0 0 1px var(--dark-border-weak);
 }
@@ -278,14 +289,14 @@
   container-type: inline-size;
   padding: clamp(1.125rem, 3vw, 2.75rem);
   border: 1px solid var(--border-weak);
-  border-radius: calc(var(--radius-square-high) * 1.5);
+  border-radius: calc(var(--radius-lg) * 1.5);
   box-shadow:
-    var(--shadow-lower),
+    var(--shadow-sm),
     0 6px 20px -12px color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 .docs-article h1 {
   letter-spacing: -0.04em;
-  font-size: clamp(var(--font-size-3xl), 3vw, 2.25rem);
+  font-size: clamp(var(--text-3xl), 3vw, 2.25rem);
   line-height: 1.15;
 }
 .docs-article .prose-eclipse > :is(h2, h3) {
@@ -331,7 +342,7 @@
     var(--dark-foreground) 50%
   );
   border: 1px solid var(--border);
-  border-radius: var(--radius-circle);
+  border-radius: var(--radius-full);
   outline: 1px solid
     color-mix(in srgb, var(--muted-foreground) 40%, transparent);
   outline-offset: 3px;
@@ -374,7 +385,7 @@
   }
   .example[data-compact] label,
   .example[data-compact] input {
-    font-size: var(--font-size-xs);
+    font-size: var(--text-xs);
   }
 }
 @container (width < 275px) {
@@ -397,6 +408,6 @@
   }
   .variant-controls [role="group"] button {
     padding-inline: 0.25rem;
-    font-size: var(--font-size-2xs);
+    font-size: var(--text-2xs);
   }
 }
