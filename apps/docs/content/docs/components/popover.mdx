@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: A floating panel anchored to its trigger, for extra details or a small form.
+description: A small panel that opens next to a button or link.
 ---
 
 import { Button } from "eclipse/components/ui/button";
@@ -66,7 +66,7 @@ import {
 
 ## Open on hover
 
-Use `openOnHover` on the trigger for an infotip that touch and screen reader users can still open.
+Set `openOnHover` on the trigger to open the panel on hover. People using touch or a screen reader can still activate the trigger.
 
 <Preview>
   <Popover>
@@ -97,4 +97,4 @@ Other props go to Base UI `Popover.Popup`. `Popover` and `PopoverTrigger` take t
 
 ## How to use
 
-Anchor the panel to the control that opens it. Keep the content short and make the trigger keyboard accessible. Use a dialog for multi-step tasks that require a decision.
+Keep the content short and make sure the trigger works with a keyboard. For tasks with several steps, use a [Dialog](/docs/components/dialog).

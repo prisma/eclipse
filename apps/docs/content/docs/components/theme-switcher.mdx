@@ -1,6 +1,6 @@
 ---
 title: Theme Switcher
-description: Picks the light, dark or system theme. Built on Toggle Group.
+description: A control for choosing light mode, dark mode or the device theme.
 ---
 
 import { ThemeSwitcherExample } from "@/components/examples/theme-switcher-example";
@@ -27,12 +27,28 @@ import { ThemeSwitcherExample } from "@/components/examples/theme-switcher-examp
 
 ## With next-themes
 
-The switcher is controlled. Wire it to `useTheme()` under a [Theme Provider](/docs/components/theme-provider):
+Inside a [Theme Provider](/docs/components/theme-provider), use `useTheme()` to read and save the selected theme.
 
 ```tsx
-const { theme = "system", setTheme } = useTheme();
+"use client";
 
-<ThemeSwitcher onValueChange={setTheme} value={theme as ThemeSwitcherValue} />;
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+
+export function ThemeMenu() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  const value = theme === "light" || theme === "dark" ? theme : "system";
+  return <ThemeSwitcher onValueChange={setTheme} value={value} />;
+}
 ```
 
 ## Props
@@ -48,4 +64,4 @@ All other props go to [Toggle Group](/docs/components/toggle-group).
 
 ## How to use
 
-Pass the saved preference as `value` and persist changes with `onValueChange`. Include the system option when the app follows device settings. Use `iconOnly` in a narrow toolbar.
+Pass the saved preference as `value` and save changes with `onValueChange`. Include `system` to follow device settings. Use `iconOnly` in a narrow toolbar.

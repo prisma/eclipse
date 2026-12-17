@@ -1,6 +1,6 @@
 ---
 title: Metrics Summary Card
-description: A total with a distribution bar and a list of its largest parts.
+description: A card that shows a total and how it breaks down by category.
 ---
 
 import {
@@ -74,7 +74,7 @@ Hover a segment of the bar to see its name.
 
 ## Props
 
-`MetricsSummaryCard`:
+### MetricsSummaryCard
 
 | Prop          | Type                        | Default          |
 | ------------- | --------------------------- | ---------------- |
@@ -82,7 +82,7 @@ Hover a segment of the bar to see its name.
 | `data`        | `MetricsSummaryData`        | -                |
 | `formatValue` | `(value: number) => string` | `toLocaleString` |
 
-`MetricsSummaryData`:
+### MetricsSummaryData
 
 | Field              | Type                                                                         |
 | ------------------ | ---------------------------------------------------------------------------- |
@@ -95,4 +95,4 @@ Hover a segment of the bar to see its name.
 
 ## How to use
 
-Calculate every percentage from the same total and give each grouping a stable ID and color. Include the comparison period when showing a change and the allowance when showing quota usage.
+Use the same total for every percentage. Keep each category’s ID and color consistent. Show the time period for changes and the limit for quotas.

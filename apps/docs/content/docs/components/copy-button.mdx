@@ -1,6 +1,6 @@
 ---
 title: Copy button
-description: An icon button that copies a value to the clipboard.
+description: A button that copies text to the clipboard.
 ---
 
 import { CopyButton } from "eclipse/components/ui/copy-button";
@@ -40,8 +40,8 @@ import { CopyButton } from "eclipse/components/ui/copy-button";
 | `onCopy`      | `() => void` | -          |
 | `className`   | `string`     | -          |
 
-The label is the button's accessible name and its native tooltip. After a copy it switches to `copiedLabel` for `timeout` milliseconds.
+Set `label` to name the button for screen readers and show a tooltip. After a successful copy, the button shows `copiedLabel` for `timeout` milliseconds.
 
 ## How to use
 
-Place the button next to the value it copies. Give it a specific label such as “Copy connection string” and pass the complete value even when the visible text is truncated.
+Place it beside the text and name what it copies, such as “Copy connection string”. Copy the full value even if you shorten it on screen.

@@ -1,23 +1,21 @@
 ---
 title: Introduction
-description: Eclipse is Prisma's design system. Its components are built on Base UI and Tailwind, and you install them with the shadcn CLI.
+description: Eclipse is Prisma’s design system for React. It includes components, styles and guidelines for building interfaces.
 ---
 
-Eclipse has three parts:
+Eclipse uses [Base UI](https://base-ui.com) and Tailwind CSS. The shadcn CLI copies each component into your project so you can edit the source directly.
 
-- **Tokens**: colors, type, radii and shadows, defined once as CSS variables for the light and the dark theme.
-- **Components**: React components built on [Base UI](https://base-ui.com) and styled with Tailwind classes on those tokens.
-- **Rules**: how to use the tokens and components together.
+## Set up your project
 
-You do not install Eclipse as a package. The shadcn CLI copies each component's source into your app, and you own that copy.
+Start with React 19 and Tailwind CSS 4. If your project doesn’t have a `components.json` file, run this command from the project root.
 
-## Set up an app
+<Install />
 
-Eclipse needs React 19 and Tailwind CSS 4.
+### 1. Add the Eclipse registry
 
-1. Add Eclipse's registry to your `components.json`:
+Add `@eclipse` to the `registries` section of `components.json`. Keep your other settings.
 
-```json
+```json title="components.json" {3}
 {
   "registries": {
     "@eclipse": "https://eclipse.prisma.io/r/{name}.json"
@@ -25,27 +23,46 @@ Eclipse needs React 19 and Tailwind CSS 4.
 }
 ```
 
-2. Install the base item. It adds `styles/eclipse.css` with the tokens, fonts and base styles.
+### 2. Install the styles
+
+Install the fonts, colors and base styles for light and dark mode.
 
 <Install item="base" />
 
-3. Import it once, after Tailwind, in your main stylesheet:
+Import `eclipse.css` after Tailwind in your main stylesheet. Adjust the path if your stylesheet is in a different folder.
 
-```css
+```css title="globals.css" {2}
 @import "tailwindcss";
 @import "./styles/eclipse.css";
 ```
 
-4. Add components:
+### 3. Add a button
+
+Install [Button](/docs/components/button). The CLI also installs the dependencies it needs.
 
 <Install item="button" />
 
-Each component installs the Eclipse items it depends on, such as `utils`.
+Use the button to submit a form. This example assumes that `@` points to your source folder.
+
+```tsx title="SaveButton.tsx" {4}
+import { Button } from "@/components/ui/button";
+
+export function SaveButton() {
+  return <Button type="submit">Save changes</Button>;
+}
+```
 
 ## Dark mode
 
-Add the `dark` class to `<html>` for the dark theme. The `theme-provider` component does this for you and remembers the choice.
+Add the `dark` class to `<html>` to switch themes. To follow the device theme or remember a user’s choice, use [Theme Provider](/docs/components/theme-provider).
+
+## Explore Eclipse
+
+- Compare [colors](/docs/colors) in light and dark mode.
+- Choose [text styles](/docs/typography) for headings, labels and body text.
+- Set [spacing, corners and shadows](/docs/tokens).
+- Read the [design rules](/docs/rules) for using components together.
 
 ## Change a component
 
-Change Eclipse first, in [prisma/eclipse](https://github.com/prisma/eclipse). Each pull request deploys a preview of these docs with its own registry. To try the change in your app, point `@eclipse` in `components.json` at the preview's `/r/{name}.json` and install. Once the Eclipse change merges, point it back at the main registry and install again.
+For changes that other apps need, open a pull request in [prisma/eclipse](https://github.com/prisma/eclipse). To test it, replace the registry domain in `components.json` with the preview domain and reinstall the component. After the change merges, switch back to `eclipse.prisma.io` and reinstall it.

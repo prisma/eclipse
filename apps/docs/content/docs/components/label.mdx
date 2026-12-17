@@ -1,6 +1,6 @@
 ---
 title: Label
-description: Names a form control.
+description: A name for a form control.
 ---
 
 import { Label } from "eclipse/components/ui/label";
@@ -19,7 +19,7 @@ import { Input } from "eclipse/components/ui/input";
 
 ## Disabled
 
-A label after a disabled `peer` control, or inside an element with `data-disabled="true"`, dims.
+The label dims when it follows a disabled `peer` control or sits inside an element with `data-disabled="true"`.
 
 <Preview>
   <div className="flex items-center gap-2" data-disabled="true">
@@ -34,4 +34,4 @@ A label after a disabled `peer` control, or inside an element with `data-disable
 
 ## How to use
 
-Associate the label with a unique control by matching `htmlFor` to its `id`. Keep the label visible after the user enters a value and put longer instructions in the field description.
+Match `htmlFor` to the control’s unique `id`. Keep the label visible as the user types. Put longer instructions in the field description.

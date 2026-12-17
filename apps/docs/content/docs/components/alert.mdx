@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: A tinted message box that calls out information in the page flow.
+description: A message that draws attention to a change or problem on the page.
 ---
 
 import { Alert } from "eclipse/components/ui/alert";
@@ -39,7 +39,7 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 
 ## Dismissible
 
-Set `withCloseButton` and handle `onClose`.
+Set `withCloseButton` to show a close button. Use `onClose` to hide the alert.
 
 <Preview>
   <AlertDismissibleExample />
@@ -59,4 +59,4 @@ All other props go to the `<div role="alert">`.
 
 ## How to use
 
-Place an alert near the part of the page it affects. Lead with what changed, then tell the reader what to do next. Offer dismissal only if the message can safely disappear.
+Place the alert near the affected content. Say what happened and what to do next. Let people dismiss it only if they can safely ignore it.

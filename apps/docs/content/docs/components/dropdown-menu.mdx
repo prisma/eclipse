@@ -1,6 +1,6 @@
 ---
 title: Dropdown menu
-description: A list of actions or options that opens from a button.
+description: A button that opens a list of actions or options.
 ---
 
 import { Button } from "eclipse/components/ui/button";
@@ -110,7 +110,7 @@ import { ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";
 
 ## Inset and links
 
-`inset` lines an item or label up with checkbox and radio items. Render an item as a link with `render`.
+Use `inset` to align labels and items with checkboxes and radio buttons. Use `render` to turn a menu item into a link.
 
 <Preview>
   <DropdownMenu>
@@ -144,8 +144,8 @@ import { ChevronDown, Copy, Pencil, Trash2 } from "lucide-react";
 | ------- | --------- | ------- |
 | `inset` | `boolean` | `false` |
 
-Handle a chosen item with `onClick`. Items close the menu unless `closeOnClick={false}`. All parts take the [Base UI Menu](https://base-ui.com/react/components/menu) props.
+Use `onClick` to handle a selection. Set `closeOnClick={false}` to keep the menu open. Each part accepts [Base UI Menu](https://base-ui.com/react/components/menu) props.
 
 ## How to use
 
-Group related actions under a clearly named trigger. Use checkbox items for independent settings and radio items for mutually exclusive choices. Separate destructive actions from routine ones.
+Group related actions. Use checkboxes for independent settings and radio buttons for a single choice. Separate destructive actions from everyday ones.

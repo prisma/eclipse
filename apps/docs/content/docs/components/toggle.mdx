@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: A two-state button that stays pressed until clicked again.
+description: A button that stays pressed until you press it again.
 ---
 
 import { Toggle } from "eclipse/components/ui/toggle";
@@ -58,4 +58,4 @@ All other props go to [Base UI Toggle](https://base-ui.com/react/components/togg
 
 ## How to use
 
-Use a toggle for a reversible action such as bold formatting. Keep the accessible name constant as the pressed state changes, and use `pressed` when another control can change the same setting.
+Use a toggle for actions like turning bold text on and off. Keep the accessible name the same in both states. Set `pressed` if another control can change the setting.

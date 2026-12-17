@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: Links to move between pages of results.
+description: Links for moving between pages of results.
 ---
 
 import {
@@ -102,8 +102,15 @@ Disable `Previous` on the first page and `Next` on the last.
 
 ## As a router link
 
+Pass your router’s link component to `render`. This example uses React Router.
+
 ```tsx
-<PaginationLink render={<Link to="?page=2" />}>2</PaginationLink>
+import { Link } from "react-router";
+import { PaginationLink } from "@/components/ui/pagination";
+
+export function SecondPageLink() {
+  return <PaginationLink render={<Link to="?page=2" />}>2</PaginationLink>;
+}
 ```
 
 ## Props
@@ -119,4 +126,4 @@ Disable `Previous` on the first page and `Next` on the last.
 
 ## How to use
 
-Give each page a real URL that preserves the current filters. Mark the current link with `isActive` and disable previous or next at the ends of the result set.
+Give each page a URL that keeps the current filters. Set `isActive` on the current page.

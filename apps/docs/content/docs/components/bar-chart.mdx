@@ -1,6 +1,6 @@
 ---
 title: Bar Chart
-description: Daily bars for one series against a limit, or several series grouped or stacked.
+description: A chart that compares values across days or groups.
 ---
 
 import {
@@ -15,7 +15,7 @@ import {
 
 ## Usage variant
 
-One series with an optional dashed limit line. Hover a bar to see its value.
+Hover over a bar to see its value. Add a dashed line to show a limit.
 
 <Preview>
   <BarChartUsageExample />
@@ -23,7 +23,7 @@ One series with an optional dashed limit line. Hover a bar to see its value.
 
 ## Hero variant
 
-Several series side by side over a dotted background. Series take `--chart-1` to `--chart-5` in order unless you pass a `color`.
+Compare series side by side. The chart assigns colors from `--chart-1` through `--chart-5` unless you set `color`.
 
 <Preview>
   <BarChartHeroExample />
@@ -43,7 +43,7 @@ Several series side by side over a dotted background. Series take `--chart-1` to
 
 ## Static
 
-Turn off the entry animation and the tooltip for thumbnails and print.
+For thumbnails and print, turn off the animation and tooltip.
 
 <Preview>
   <BarChartStaticExample />
@@ -51,7 +51,7 @@ Turn off the entry animation and the tooltip for thumbnails and print.
 
 ## Props
 
-Shared by both variants:
+### Shared props
 
 | Prop              | Type                        | Default                           |
 | ----------------- | --------------------------- | --------------------------------- |
@@ -66,9 +66,9 @@ Shared by both variants:
 | `yAxisFormatter`  | `(value: number) => string` | -                                 |
 | `yAxisTickCount`  | `number`                    | `4` (hero: `5`)                   |
 
-`width` and `height` set the aspect ratio; the chart fills its container's width.
+The chart fills its container’s width. Use `width` and `height` to set the aspect ratio.
 
-Usage variant:
+### Usage props
 
 | Prop          | Type             | Default          |
 | ------------- | ---------------- | ---------------- |
@@ -80,7 +80,7 @@ Usage variant:
 | `limitLabel`  | `string \| null` | `null`           |
 | `limitColor`  | `string`         | `var(--warning)` |
 
-Hero variant:
+### Hero props
 
 | Prop        | Type                                                             | Default |
 | ----------- | ---------------------------------------------------------------- | ------- |
@@ -98,4 +98,4 @@ All other props go to the wrapping `div`.
 
 ## How to use
 
-Use one bar per time interval with labels in the same order as the data. Group series to compare them side by side, or stack them when their sum represents a meaningful total.
+Match each label to its bar. Group bars to compare values side by side. Stack them to show how each contributes to a total.

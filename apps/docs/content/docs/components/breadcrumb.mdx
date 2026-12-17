@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: Shows where the current page sits in a hierarchy.
+description: A trail of links that shows where you are in the app.
 ---
 
 import {
@@ -76,10 +76,17 @@ import { Slash } from "lucide-react";
 
 ## As a router link
 
-`BreadcrumbLink` takes a `render` prop, like Base UI components do.
+Pass your router’s link component to `render`. This example uses React Router.
 
 ```tsx
-<BreadcrumbLink render={<Link to="/projects" />}>Projects</BreadcrumbLink>
+import { Link } from "react-router";
+import { BreadcrumbLink } from "@/components/ui/breadcrumb";
+
+export function ProjectsLink() {
+  return (
+    <BreadcrumbLink render={<Link to="/projects" />}>Projects</BreadcrumbLink>
+  );
+}
 ```
 
 ## Props
@@ -89,8 +96,8 @@ import { Slash } from "lucide-react";
 | `BreadcrumbLink`      | `render`   | `ReactElement` | `<a>`        |
 | `BreadcrumbSeparator` | `children` | `ReactNode`    | chevron icon |
 
-The other parts take the props of the element they render: `nav`, `ol`, `li` and `span`.
+Each part accepts the props of its HTML element (`nav`, `ol`, `li` or `span`).
 
 ## How to use
 
-List ancestors from the broadest level to the current page. Link each parent and leave the last item as the current page. Collapse middle levels first when space is tight.
+Start with the top level and link each parent page. Leave the current page unlinked. On small screens, collapse the middle links first.

@@ -1,6 +1,6 @@
 ---
 title: Input
-description: A single-line text field.
+description: A field for entering one line of text.
 ---
 
 import { InputStates } from "@/components/input-states";
@@ -38,7 +38,7 @@ Type in either theme to update both previews.
   <Input aria-label="Attachment" className="max-w-64" type="file" />
 </Preview>
 
-Inside a Base UI `Field`, the input also picks up the field's label, description and validity (`data-invalid`).
+Inside a Base UI `Field`, the input inherits the label, description and validation state (`data-invalid`).
 
 ## Props
 
@@ -52,4 +52,4 @@ All other props go to [Base UI Input](https://base-ui.com/react/components/input
 
 ## How to use
 
-Give the input a persistent label and choose the type that matches the value. Use `aria-invalid` with a visible error message when validation fails. Use `readOnly` when someone still needs to copy the value.
+Keep the label visible. Choose a `type` that matches the value. Pair `aria-invalid` with an error message. Use `readOnly` when people need to copy a value they can’t edit.

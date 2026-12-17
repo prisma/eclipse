@@ -1,6 +1,6 @@
 ---
 title: Danger Zone
-description: Groups irreversible actions, such as delete or transfer, under a red outline.
+description: A section for actions that are hard to undo, such as deleting a project.
 ---
 
 import { Button } from "eclipse/components/ui/button";
@@ -11,7 +11,7 @@ import { DangerZoneExample } from "@/components/examples/danger-zone-example";
 
 ## With confirmation
 
-Each action opens a [Confirmation Dialog](/docs/components/dialog-confirmation) and asks for the resource name before it runs. Never run a dangerous action straight from the button.
+Open a [Confirmation Dialog](/docs/components/dialog-confirmation) for each action. Ask the user to type the resource name before continuing.
 
 <Preview>
   <DangerZoneExample />
@@ -45,4 +45,4 @@ Other props go to the root `section`. Below the `sm` breakpoint, each row stacks
 
 ## How to use
 
-Group irreversible actions at the bottom of the settings they affect. Describe what will be lost and ask for confirmation before starting the action.
+Place it at the bottom of the settings page. Explain what the user will lose before asking them to confirm.

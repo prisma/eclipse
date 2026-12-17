@@ -1,6 +1,6 @@
 ---
 title: Markdown Renderer
-description: Renders GitHub-flavored Markdown, such as generated text, with Eclipse typography.
+description: Displays GitHub-flavored Markdown using Eclipse text styles.
 ---
 
 import { Badge } from "eclipse/components/ui/badge";
@@ -39,7 +39,7 @@ export const sample = [
 
 <Install item="markdown-renderer" />
 
-Links keep their text but lose their target, so untrusted content cannot send the reader elsewhere. Fenced code renders as a [Code Block](/docs/components/code).
+Links appear as plain text. Fenced code appears in a [Code Block](/docs/components/code).
 
 ## Default
 
@@ -51,7 +51,7 @@ Links keep their text but lose their target, so untrusted content cannot send th
 
 ## After the first heading
 
-`afterFirstHeading` renders a node right after the h1, for example a status badge.
+Use `afterFirstHeading` to add content, such as a status badge, below the first `h1`.
 
 <Preview>
   <div className="w-full">
@@ -65,7 +65,7 @@ Links keep their text but lose their target, so untrusted content cannot send th
 
 ## Labeled heading
 
-`h1Label` shows the label as the heading and the h1 text below it as body copy.
+Use `h1Label` to replace the heading. The original heading appears below it as body text.
 
 <Preview>
   <div className="w-full">
@@ -90,4 +90,4 @@ Built on [react-markdown](https://github.com/remarkjs/react-markdown) with [rema
 
 ## How to use
 
-Pass Markdown as a string and check its heading levels against the surrounding page. Use `afterFirstHeading` to insert related controls once, directly below the title.
+Pass the Markdown as a string. Check that its headings fit the page structure. Use `afterFirstHeading` to place controls below the title.

@@ -1,3 +1,4 @@
+import { rehypeCodeDefaultOptions } from "fumadocs-core/mdx-plugins/rehype-code";
 import { defineConfig, defineDocs } from "fumadocs-mdx/config";
 
 import { exampleSource } from "./lib/example-source";
@@ -5,6 +6,7 @@ import { exampleSource } from "./lib/example-source";
 interface MdNode {
   name?: string;
   lang?: string;
+  meta?: string;
   depth?: number;
   value?: string;
   position?: { start: { offset?: number }; end: { offset?: number } };
@@ -33,11 +35,33 @@ const unwrapJsxParagraphs = (node: MdNode) => {
 
 const remarkUnwrapJsxParagraphs = () => unwrapJsxParagraphs;
 
+const sampleTitle = /^title="([^"]+)"\s*/;
+
 const sourceAttribute = (value: string) => ({
   name: "source",
   type: "mdxJsxAttribute",
   value,
 });
+
+// Titled files stay open and keep Shiki's syntax and line highlighting.
+const codeFence = (node: MdNode, source: string): MdNode => {
+  const title = node.meta?.match(sampleTitle)?.[1];
+  if (!title && node.lang !== "tsx") {
+    return node;
+  }
+  const attributes = [sourceAttribute(source)];
+  if (title) {
+    attributes.push({ name: "title", type: "mdxJsxAttribute", value: title });
+  }
+  return {
+    attributes,
+    children: title
+      ? [{ ...node, meta: node.meta?.replace(sampleTitle, "") }]
+      : [],
+    name: title ? "CodeSample" : "ExampleCode",
+    type: "mdxJsxFlowElement",
+  };
+};
 
 // Keep disclosures in the generated HTML so code and API details remain
 // available to readers and tools without running client-side JavaScript.
@@ -48,13 +72,9 @@ const remarkExamples = () => async (tree: MdNode, file: { value: unknown }) => {
     .map((node) => node.value)
     .join("\n");
   for (const [index, node] of nodes.entries()) {
-    if (node.type === "code" && node.lang === "tsx" && node.value) {
-      nodes[index] = {
-        attributes: [sourceAttribute(node.value)],
-        children: [],
-        name: "ExampleCode",
-        type: "mdxJsxFlowElement",
-      };
+    if (node.type === "code" && node.value) {
+      nodes[index] = codeFence(node, node.value);
+      continue;
     }
     if (node.type !== "mdxJsxFlowElement" || node.name !== "Preview") {
       continue;
@@ -103,6 +123,21 @@ export const docs = defineDocs({
 
 export default defineConfig({
   mdxOptions: {
+    rehypeCodeOptions: {
+      ...rehypeCodeDefaultOptions,
+      icon: false,
+      transformers: [
+        ...(rehypeCodeDefaultOptions.transformers ?? []),
+        {
+          line(node, number) {
+            if (this.options.meta?.__raw === `{${number}}`) {
+              this.addClassToHast(node, "highlighted");
+            }
+          },
+          name: "highlight-line",
+        },
+      ],
+    },
     remarkPlugins: [remarkUnwrapJsxParagraphs, remarkExamples],
   },
 });

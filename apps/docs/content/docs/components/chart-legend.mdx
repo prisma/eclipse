@@ -1,6 +1,6 @@
 ---
 title: Chart Legend
-description: A row of colored dots and labels that names the series of a chart.
+description: A list of colors and labels for the series in a chart.
 ---
 
 import { ChartLegend } from "eclipse/components/ui/chart-legend";
@@ -26,8 +26,8 @@ import { ChartLegend } from "eclipse/components/ui/chart-legend";
 | ------- | ------------------------------------------------------- | ------- |
 | `items` | `{ label: string; color?: string; dataKey?: string }[]` | -       |
 
-Renders nothing when `items` is empty.
+The legend stays hidden when `items` is empty.
 
 ## How to use
 
-Build the legend from the same series definitions as the chart. Keep labels, order and colors consistent so readers can match each mark to its name.
+Use the same names, colors and order in the chart and its legend.

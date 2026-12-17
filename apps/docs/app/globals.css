@@ -112,6 +112,10 @@
   padding-left: 1.25rem;
 }
 
+.prose-eclipse > ul > li + li {
+  margin-top: 0.375rem;
+}
+
 .prose-eclipse a:not(.example *) {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -123,26 +127,33 @@
   padding: 0.1em 0.3em;
   font-family: var(--font-family-monospace);
   font-size: 0.9em;
-}
-
-.prose-eclipse > pre > code {
-  display: block;
-  overflow-x: auto;
-}
-
-.prose-eclipse > pre {
-  border-radius: var(--radius-square);
-  box-shadow: var(--card-hairline);
-  background: var(--card);
   color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.prose-eclipse .shiki {
+  overflow-x: auto;
   padding: 1rem;
   font-family: var(--font-family-monospace);
   font-size: var(--font-size-xs);
-  line-height: var(--line-height-xs);
+  line-height: 1.75;
 }
 
-.prose-eclipse [data-slot="table-cell"] code {
-  overflow-wrap: anywhere;
+.prose-eclipse .shiki code {
+  display: block;
+  min-width: max-content;
+}
+
+.prose-eclipse .shiki,
+.prose-eclipse .shiki span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+.prose-eclipse .shiki .highlighted {
+  display: inline-block;
+  min-width: 100%;
+  background: color-mix(in srgb, var(--info) 8%, transparent);
+  box-shadow: -2px 0 var(--info);
 }
 
 .prose-eclipse table:not([data-slot]) {
