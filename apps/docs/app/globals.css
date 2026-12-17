@@ -234,6 +234,29 @@
 .docs-nav-page + .docs-nav-page {
   margin-top: 3px;
 }
+/* The fades sit over the list's padding, leaving the first and last items clear at rest. */
+.docs-nav-edges::before,
+.docs-nav-edges::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  height: 1rem;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--canvas) 75%, transparent);
+  mask-image: linear-gradient(black, transparent);
+}
+.docs-nav-edges::before {
+  top: 0;
+}
+.docs-nav-edges::after {
+  bottom: 0;
+  mask-image: linear-gradient(transparent, black);
+}
+[data-slot="sheet-content"] .docs-nav-edges {
+  --canvas: var(--sidebar);
+}
 .docs-main {
   padding: 1rem 0.75rem;
   scroll-padding-top: 1.5rem;
