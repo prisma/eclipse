@@ -1,6 +1,7 @@
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import type { ComponentProps } from "react";
 
+import { PortalRoot } from "@/components/ui/portal";
 import { cn } from "@/lib/utils";
 
 function Popover(props: PopoverPrimitive.Root.Props) {
@@ -27,7 +28,7 @@ function PopoverContent({
   ...props
 }: PopoverContentProps) {
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal render={<PortalRoot />}>
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

@@ -29,3 +29,7 @@ The counter is linked to the textarea with `aria-describedby`, so screen readers
 | `maxLength` | `number` | `240`   |
 
 All other props go to [Textarea](/docs/components/textarea). The component is controlled: pass `value` and `onChange`.
+
+## How to use
+
+Keep the displayed count and the submitted value in sync by updating the controlled value on every edit. Set `maxLength` to the same limit enforced when the form is submitted.

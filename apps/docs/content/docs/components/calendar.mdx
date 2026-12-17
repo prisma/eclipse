@@ -15,14 +15,12 @@ Use the arrow keys to move between days. Press Enter or Space to select the focu
   <CalendarExample />
 </Preview>
 
-```tsx
-const [day, setDay] = useState<Date>();
-
-<Calendar mode="single" selected={day} onSelect={setDay} />;
-```
-
 ## Props
 
 Calendar accepts [DayPicker props](https://daypicker.dev/docs/selection-modes).
 Use `mode="multiple"` for separate dates or `mode="range"` for an interval.
 Pass `disabled` to exclude dates and `defaultMonth` to control the initial month.
+
+## How to use
+
+Initialize the calendar with the selected date and update it when the user picks a day. For a booking window, use range mode and wait for both endpoints before applying the filter.

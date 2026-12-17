@@ -1,10 +1,13 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 
 import { ColorTokens } from "@/components/color-tokens";
+import { docsComponents } from "@/components/docs-components";
 import { Install } from "@/components/install";
-import { Preview } from "@/components/preview";
-import { TypeRoles } from "@/components/type-roles";
+import { PageIndex } from "@/components/page-index";
+import { TypeRoles, TypeScale } from "@/components/type-roles";
 import { source } from "@/lib/source";
 
 interface PageProps {
@@ -38,25 +41,53 @@ const DocsPage = async ({ params }: PageProps) => {
   }
 
   const MDX = page.data.body;
-  const section = slug?.[0] === "components" ? "Components" : "Getting started";
-
+  const component = slug?.[0] === "components" ? slug[1] : undefined;
+  const headings = page.data.toc.filter(({ depth }) => depth === 2);
   return (
-    <article className="mx-auto flex w-full max-w-[820px] flex-col gap-8 px-6 pt-11 pb-8">
-      <header className="flex flex-col gap-2 border-border border-b pb-6">
-        <div className="font-mono text-2xs text-muted-foreground uppercase tracking-loose">
-          {section}
-        </div>
-        <h1 className="font-semibold text-2xl">{page.data.title}</h1>
-        {page.data.description ? (
-          <p className="max-w-[620px] text-pretty text-muted-foreground text-base">
-            {page.data.description}
-          </p>
-        ) : null}
-      </header>
-      <div className="prose-eclipse flex flex-col gap-4">
-        <MDX components={{ ColorTokens, Install, Preview, TypeRoles }} />
-      </div>
-    </article>
+    <Fragment key={page.url}>
+      <main className="docs-scroll docs-main min-w-0">
+        <article className="docs-article bg-background">
+          <header className="mb-5 flex flex-col gap-2" id="installation">
+            <div className="flex items-center justify-between gap-3">
+              <h1 className="font-bold text-3xl">{page.data.title}</h1>
+              {component && (
+                <a
+                  className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
+                  href={`https://github.com/prisma/eclipse/blob/main/packages/eclipse/src/components/ui/${component}.tsx`}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Source <ArrowUpRight aria-hidden className="size-4" />
+                </a>
+              )}
+            </div>
+            {page.data.description && (
+              <p className="text-pretty text-base text-muted-foreground">
+                {page.data.description}
+              </p>
+            )}
+          </header>
+          <div className="prose-eclipse flex min-w-0 flex-col gap-4">
+            <MDX
+              components={{
+                ...docsComponents,
+                ColorTokens,
+                Install,
+                TypeRoles,
+                TypeScale,
+              }}
+            />
+          </div>
+        </article>
+      </main>
+      <PageIndex
+        headings={
+          component
+            ? [{ title: "Installation", url: "#installation" }, ...headings]
+            : headings
+        }
+      />
+    </Fragment>
   );
 };
 

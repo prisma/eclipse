@@ -1,6 +1,7 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type { ReactElement, ReactNode } from "react";
 
+import { PortalRoot } from "@/components/ui/portal";
 import { cn } from "@/lib/utils";
 
 type TooltipSide = "top" | "right" | "bottom" | "left";
@@ -82,7 +83,7 @@ export function Tooltip({
           )
         }
       />
-      <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Portal render={<PortalRoot />}>
         <TooltipPrimitive.Positioner
           align={align}
           className="z-50"

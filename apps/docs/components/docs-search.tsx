@@ -20,7 +20,7 @@ const isCommandK = (event: KeyboardEvent) =>
  * search. Owns its trigger button and the global shortcut.
  */
 export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
-  const [opened, setOpened] = useState(false);
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const router = useRouter();
@@ -45,7 +45,9 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
       }
 
       event.preventDefault();
-      setOpened((current) => !current);
+      const active = document.activeElement;
+      const source = active instanceof HTMLElement ? active : document.body;
+      setOpener((current) => (current ? null : source));
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -53,21 +55,22 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
   }, []);
 
   useEffect(() => {
-    if (!opened) {
+    if (!opener) {
       return;
     }
 
     setQuery("");
     setActiveIndex(0);
-    requestAnimationFrame(() => inputRef.current?.focus());
-  }, [opened]);
+    inputRef.current?.focus();
+    return () => opener.focus({ preventScroll: true });
+  }, [opener]);
 
   useEffect(() => {
     itemRefs.current[activeIndex]?.scrollIntoView({ block: "nearest" });
   }, [activeIndex]);
 
   const open = (item: DocsSearchItem) => {
-    setOpened(false);
+    setOpener(null);
     router.push(item.url);
   };
 
@@ -76,7 +79,7 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
 
     if (event.key === "Escape") {
       event.preventDefault();
-      setOpened(false);
+      setOpener(null);
       return;
     }
 
@@ -107,26 +110,29 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
   return (
     <>
       <button
-        className="inline-flex h-7 w-[220px] items-center gap-1 rounded-lg border border-border bg-background px-2 text-muted-foreground text-sm"
-        onClick={() => setOpened(true)}
+        aria-haspopup="dialog"
+        aria-label="Search docs"
+        className="docs-search flex h-8 w-52 cursor-pointer items-center justify-center gap-2 rounded-lg text-left text-muted-foreground text-sm transition-colors hover:text-foreground max-sm:size-8 sm:border sm:border-border-weak sm:bg-card sm:px-2.5 sm:shadow-sm sm:hover:border-border"
+        onClick={(event) => setOpener(event.currentTarget)}
         type="button"
       >
-        <Search aria-hidden className="size-3" />
-        <span className="flex-1 truncate text-left">Search components</span>
-        <kbd className="font-mono text-2xs">⌘ K</kbd>
+        <Search aria-hidden className="size-3.5 shrink-0" />
+        <span className="flex-1 truncate max-sm:hidden">Search docs</span>
+        <kbd className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-medium font-sans text-muted-foreground text-xs max-sm:hidden">
+          ⌘ K
+        </kbd>
       </button>
-
-      {opened ? (
+      {opener ? (
         <div className="fixed inset-0 z-40 bg-background/70">
           <button
             aria-label="Close search"
             className="absolute inset-0 size-full cursor-default"
-            onClick={() => setOpened(false)}
+            onClick={() => setOpener(null)}
             tabIndex={-1}
             type="button"
           />
           <div
-            aria-label="Search components"
+            aria-label="Search docs"
             aria-modal="true"
             className="fixed top-[52px] left-1/2 grid max-h-[min(520px,calc(100dvh-72px))] w-[min(520px,calc(100vw-32px))] -translate-x-1/2 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-lg border border-border bg-background text-foreground shadow-lg"
             role="dialog"
@@ -141,14 +147,14 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
                 }
                 aria-controls={listboxId}
                 aria-expanded
-                aria-label="Search components"
+                aria-label="Search docs"
                 className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                 onChange={(event) => {
                   setQuery(event.target.value);
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleSearchKeyDown}
-                placeholder="Search components..."
+                placeholder="Search docs..."
                 ref={inputRef}
                 role="combobox"
                 value={query}

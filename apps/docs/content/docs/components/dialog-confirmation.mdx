@@ -54,3 +54,7 @@ With `formId`, the action button submits the form with that id, which goes in `c
 | `size`           | `"md" \| "lg"`               | `"md"`      |
 
 Pass either `onAction` or `formId`, not both. Other props, such as `data-*` attributes, go to the dialog popup. Built on [Base UI Dialog](https://base-ui.com/react/components/dialog).
+
+## How to use
+
+Name the affected resource in the title. Make `actionText` specific, such as “Delete project”, and set `isLoading` while the action runs. Keep the dialog open if the request fails.

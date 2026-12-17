@@ -5,6 +5,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import type { CSSProperties, ReactNode, Ref } from "react";
 
+import { PortalRoot } from "@/components/ui/portal";
 import { cn } from "@/lib/utils";
 
 export interface SelectOption {
@@ -152,7 +153,7 @@ export function Select({
             <ChevronDownIcon aria-hidden className="size-4" />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
-        <SelectPrimitive.Portal>
+        <SelectPrimitive.Portal render={<PortalRoot />}>
           <SelectPrimitive.Positioner
             alignItemWithTrigger={false}
             className="z-50 outline-none"

@@ -1,3 +1,5 @@
+import { ThemeProvider } from "eclipse/components/ui/theme-provider";
+
 import "./globals.css";
 import { NextProvider } from "fumadocs-core/framework/next";
 import type { Metadata } from "next";
@@ -14,7 +16,14 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="en" suppressHydrationWarning>
     <body className="bg-background text-foreground antialiased">
-      <NextProvider>{children}</NextProvider>
+      {/* Keep System as a distinct comparison mode, even on dark devices. */}
+      <ThemeProvider
+        enableSystem={false}
+        storageKey="eclipse-theme"
+        themes={["light", "system", "dark"]}
+      >
+        <NextProvider>{children}</NextProvider>
+      </ThemeProvider>
     </body>
   </html>
 );

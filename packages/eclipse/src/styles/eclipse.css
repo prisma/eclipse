@@ -96,7 +96,21 @@
   font-feature-settings: var(--font-feature-settings-sans);
 }
 
-:root {
+/* A nested light surface can opt out of a dark ancestor, including in portals. */
+:root,
+.light {
+  color-scheme: light;
+  /* Also available to surfaces that compare both themes side by side. */
+  --dark-background: #0e0e0e;
+  --dark-foreground: oklch(0.94 0 0);
+  --dark-card: #171717;
+  --dark-muted: #262626;
+  --dark-muted-foreground: #9fa0a6;
+  --dark-border: #34343a;
+  --dark-border-weak: #29292d;
+  --dark-card-hairline: 0 0 0 0.5px
+    color-mix(in srgb, var(--dark-foreground) 40%, transparent);
+
   --radius-circle: 999px;
   --radius-square-low: 3px;
   --radius-square: 6px;
@@ -183,25 +197,26 @@
 .dark {
   color-scheme: dark;
 
-  --background: #0e0e0e;
+  --background: var(--dark-background);
   --canvas: oklch(0.16 0 0);
   --sidebar: oklch(0.19 0 0);
-  --foreground: oklch(0.94 0 0);
-  --card: #171717;
+  --foreground: var(--dark-foreground);
+  --card: var(--dark-card);
   --card-foreground: var(--foreground);
   --popover: oklch(0.205 0 0);
   --popover-foreground: var(--foreground);
   --primary: oklch(0.94 0 0);
   --primary-foreground: #171717;
   --secondary: #262626;
-  --muted: #262626;
-  --muted-foreground: #9fa0a6;
+  --muted: var(--dark-muted);
+  --muted-foreground: var(--dark-muted-foreground);
   --accent: #262626;
   --accent-foreground: var(--foreground);
   --destructive: #f87171;
   --destructive-foreground: #450a0a;
-  --border: #34343a;
-  --border-weak: #29292d;
+  --border: var(--dark-border);
+  --border-weak: var(--dark-border-weak);
+  --input: var(--border);
   --input-background: #171717;
   --ring: var(--prisma-cyan);
   --success: #2dd4bf;
@@ -214,8 +229,7 @@
   --chart-4: #fdba74;
   --chart-5: #7c828e;
 
-  --card-hairline: 0 0 0 0.5px
-    color-mix(in srgb, var(--foreground) 40%, transparent);
+  --card-hairline: var(--dark-card-hairline);
   --shadow-lower: 0 1px 2px 0 rgb(0 0 0 / 0.4);
   --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
   --shadow-higher:

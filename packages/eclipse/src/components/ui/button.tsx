@@ -36,7 +36,7 @@ export const buttonVariants = cva(
         "compact-xs": "h-5.5 px-1.75",
         md: "h-8 px-3",
         sm: "h-7 px-2.5",
-        xs: "h-7.5 px-3.5",
+        xs: "h-6 px-2 text-xs",
       },
       variant: {
         default:
@@ -61,7 +61,7 @@ const spinnerSizeClasses: Record<ButtonSize, string> = {
   "compact-xs": "size-3",
   md: "size-4.5",
   sm: "size-4",
-  xs: "size-4",
+  xs: "size-3.5",
 };
 
 export type ButtonProps = ButtonPrimitive.Props & {

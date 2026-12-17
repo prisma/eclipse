@@ -10,97 +10,114 @@
   }
 }
 
-/* The inset sheet beside the sidebar: washes from the Prisma mark's colors
-   over a grain texture, veiled by the background. */
-.docs-panel {
-  --docs-panel-wash: 26%;
-  --docs-panel-veil: 94%;
-
-  border: 1px solid var(--border-weak);
-  border-radius: var(--radius-square-high);
-  box-shadow: var(--shadow-lower);
-  background-color: color-mix(
-    in srgb,
-    var(--background) 99%,
-    var(--foreground)
-  );
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-image:
-    radial-gradient(
-      42% 34% at 10% 100%,
-      color-mix(
-        in srgb,
-        var(--prisma-cyan) var(--docs-panel-wash),
-        transparent
-      ),
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 30% at 32% 104%,
-      color-mix(
-        in srgb,
-        var(--prisma-yellow) var(--docs-panel-wash),
-        transparent
-      ),
-      transparent 70%
-    ),
-    radial-gradient(
-      46% 38% at 96% 60%,
-      color-mix(in srgb, var(--prisma-red) var(--docs-panel-wash), transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-      color-mix(in srgb, var(--background) var(--docs-panel-veil), transparent),
-      color-mix(in srgb, var(--background) var(--docs-panel-veil), transparent)
-    ),
-    url("/panel-texture.webp");
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  --split: 50%;
 }
 
-.dark .docs-panel {
-  --docs-panel-wash: 12%;
-  --docs-panel-veil: 95%;
+.docs-scroll {
+  overflow-y: auto;
+}
 
-  border-color: var(--border);
-  background-color: var(--background);
+.docs-scroll,
+.example > div,
+.prose-eclipse
+  details
+  :is(pre, [data-slot="code-block"], [data-slot="table-container"]) {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.docs-panel {
+  padding: 1px;
+  border-radius: var(--radius-square-high);
+  box-shadow:
+    inset 0 0 0 1px var(--border-weak),
+    var(--shadow-lower);
+}
+
+.paper {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--background) 97%, transparent) 0 100%
+    ),
+    url("/panel-texture.webp") center / cover;
+}
+
+.split-canvas {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 var(--split);
+  pointer-events: none;
+}
+
+.system .split-canvas {
+  display: block;
+}
+
+.eclipse-phases {
+  top: 2rem;
+  width: 16.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corona {
+    animation: orbit 3s ease-out;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 .prose-eclipse {
   color: var(--muted-foreground);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
   text-wrap: pretty;
 }
 
-.prose-eclipse :is(h2, h3, strong, a) {
+.prose-eclipse :is(h2, h3, strong, a):not(.example *) {
   color: var(--foreground);
 }
 
-.prose-eclipse h2 {
+.prose-eclipse > h2 {
   margin-top: 1rem;
   font-size: var(--font-size-xl);
   line-height: var(--line-height-xl);
   font-weight: 600;
 }
 
-.prose-eclipse h3 {
+.prose-eclipse > h3 {
   margin-top: 1rem;
   font-size: var(--font-size-lg);
   line-height: var(--line-height-lg);
   font-weight: 600;
 }
 
-.prose-eclipse ul {
+.prose-eclipse ul:not(.example *, .token-list) {
   list-style: disc;
   padding-left: 1.25rem;
 }
 
-.prose-eclipse a {
+.prose-eclipse a:not(.example *) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.prose-eclipse :not(pre) > code {
+.prose-eclipse :not(pre) > code:not([data-slot]) {
   border-radius: var(--radius-square-low);
   background: var(--muted);
   padding: 0.1em 0.3em;
@@ -108,8 +125,12 @@
   font-size: 0.9em;
 }
 
-.prose-eclipse pre {
+.prose-eclipse > pre > code {
+  display: block;
   overflow-x: auto;
+}
+
+.prose-eclipse > pre {
   border-radius: var(--radius-square);
   box-shadow: var(--card-hairline);
   background: var(--card);
@@ -120,16 +141,251 @@
   line-height: var(--line-height-xs);
 }
 
-.prose-eclipse table {
+.prose-eclipse [data-slot="table-cell"] code {
+  overflow-wrap: anywhere;
+}
+
+.prose-eclipse table:not([data-slot]) {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
 }
 
-.prose-eclipse th,
-.prose-eclipse td {
+.prose-eclipse table:not([data-slot]) :is(th, td) {
   border-bottom: 1px solid var(--border);
   padding: 0.5rem;
   text-align: left;
   vertical-align: top;
+}
+
+.system .site-shell {
+  --phase-ink: var(--dark-foreground);
+
+  --split-ink: linear-gradient(
+    to right,
+    var(--foreground) var(--split),
+    var(--dark-foreground) 0
+  );
+  --split-muted-ink: linear-gradient(
+    to right,
+    var(--muted-foreground) var(--split),
+    var(--dark-muted-foreground) 0
+  );
+}
+
+.system .paper {
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--background) 97%, transparent) 50%,
+      color-mix(in srgb, var(--dark-background) 97%, transparent) 0
+    ),
+    url("/panel-texture.webp") center / cover;
+  box-shadow: var(--shadow-lower);
+  --edge: inset 0 0 0 1px var(--border-weak);
+  --dark-edge: inset 0 0 0 1px var(--dark-border-weak);
+}
+
+.system .paper::before,
+.system .paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--edge);
+  clip-path: inset(-1px 50% -1px -1px);
+}
+
+.system .paper::after {
+  box-shadow: var(--dark-edge);
+  clip-path: inset(-1px -1px -1px 50%);
+}
+
+.system .home-intro a:last-child {
+  --foreground: var(--dark-foreground);
+  --muted-foreground: var(--dark-muted-foreground);
+  --secondary: var(--dark-muted);
+  --accent: var(--dark-muted);
+  --ring: var(--prisma-cyan);
+}
+
+@media (forced-colors: none) {
+  .system .home-intro :is(h1, p) {
+    background-image: var(--split-ink);
+    background-attachment: fixed;
+    background-clip: text;
+    color: transparent;
+  }
+  .system .home-intro p {
+    background-image: var(--split-muted-ink);
+  }
+}
+
+/* The sidebar and index stay put while the article scrolls. */
+@theme {
+  --breakpoint-docs: 54.625rem; /* Prisma Docs switches to the desktop sidebar at 874px. */
+}
+.docs-body {
+  --docs-sidebar-width: 268px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.docs-nav-page + .docs-nav-page {
+  margin-top: 3px;
+}
+/* The fades sit over the list's padding, leaving the first and last items clear at rest. */
+.docs-nav-edges::before,
+.docs-nav-edges::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  height: 1rem;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--canvas) 75%, transparent);
+  mask-image: linear-gradient(black, transparent);
+}
+.docs-nav-edges::before {
+  top: 0;
+}
+.docs-nav-edges::after {
+  bottom: 0;
+  mask-image: linear-gradient(transparent, black);
+}
+[data-slot="sheet-content"] .docs-nav-edges {
+  --canvas: var(--sidebar);
+}
+.docs-main {
+  padding: 1rem 0.75rem;
+  scroll-padding-top: 1.5rem;
+}
+.docs-article {
+  max-width: 54rem;
+  margin-inline: auto;
+  container-type: inline-size;
+  padding: clamp(1.125rem, 3vw, 2.75rem);
+  border: 1px solid var(--border-weak);
+  border-radius: calc(var(--radius-square-high) * 1.5);
+  box-shadow:
+    var(--shadow-lower),
+    0 6px 20px -12px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.docs-article h1 {
+  letter-spacing: -0.04em;
+  font-size: clamp(var(--font-size-3xl), 3vw, 2.25rem);
+  line-height: 1.15;
+}
+.docs-article .prose-eclipse > :is(h2, h3) {
+  letter-spacing: -0.025em;
+}
+@media (width >= theme(--breakpoint-docs)) {
+  .docs-body {
+    grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+  }
+  .docs-main {
+    padding-inline: 1.25rem;
+  }
+}
+@media (width >= theme(--breakpoint-xl)) {
+  .docs-body {
+    grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr) var(
+        --docs-sidebar-width
+      );
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.preview-light, .preview-light *)));
+.preview-light {
+  color-scheme: light;
+}
+.example {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.example::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: calc(50% + 1rem);
+  left: 50%;
+  translate: -50% -50%;
+  width: 1.25rem;
+  aspect-ratio: 1;
+  background: linear-gradient(
+    to right,
+    var(--dark-card) 50%,
+    var(--dark-foreground) 50%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-circle);
+  outline: 1px solid
+    color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+  outline-offset: 3px;
+}
+.example > div {
+  border-bottom: 1px solid var(--border-weak);
+}
+/* Give numbered code samples enough room for indentation in both themes. */
+.example:has([data-slot="code-block"] [data-line]) {
+  grid-template-columns: minmax(0, 1fr);
+
+  &::after {
+    display: none;
+  }
+}
+.example-code {
+  background: color-mix(in srgb, var(--muted) 32%, var(--background));
+}
+.docs-table tbody td:first-child {
+  white-space: nowrap;
+}
+@container (width < 660px) {
+  .example:not([data-compact]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .example:not([data-compact])::after {
+    display: none;
+  }
+  .docs-table :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+}
+@container (width < 460px) {
+  .example > div {
+    padding: 1rem 0.5rem;
+  }
+  .example::after {
+    width: 0.875rem;
+    outline-offset: 1px;
+  }
+  .example[data-compact] label,
+  .example[data-compact] input {
+    font-size: var(--font-size-xs);
+  }
+}
+@container (width < 275px) {
+  .example[data-compact] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .example::after {
+    display: none;
+  }
+}
+@container (width < 460px) {
+  .variant-controls {
+    position: relative;
+  }
+  .variant-controls > button {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.875rem);
+    padding-block: 0.375rem;
+  }
+  .variant-controls [role="group"] button {
+    padding-inline: 0.25rem;
+    font-size: var(--font-size-2xs);
+  }
 }

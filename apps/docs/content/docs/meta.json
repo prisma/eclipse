@@ -1,4 +1,14 @@
 {
   "title": "Documentation",
-  "pages": ["index", "tokens", "rules", "---Components---", "...components"]
+  "pages": [
+    "---Overview---",
+    "index",
+    "rules",
+    "---Tokens---",
+    "colors",
+    "typography",
+    "tokens",
+    "---Components---",
+    "...components"
+  ]
 }

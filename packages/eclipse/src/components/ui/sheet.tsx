@@ -5,6 +5,7 @@ import { XIcon } from "lucide-react";
 import { useRef } from "react";
 import type { ComponentProps, ReactNode, RefObject } from "react";
 
+import { PortalRoot } from "@/components/ui/portal";
 import { cn } from "@/lib/utils";
 
 function Sheet(props: SheetPrimitive.Root.Props) {
@@ -20,7 +21,13 @@ function SheetClose(props: SheetPrimitive.Close.Props) {
 }
 
 function SheetPortal(props: SheetPrimitive.Portal.Props) {
-  return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
+  return (
+    <SheetPrimitive.Portal
+      render={<PortalRoot />}
+      data-slot="sheet-portal"
+      {...props}
+    />
+  );
 }
 
 function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
