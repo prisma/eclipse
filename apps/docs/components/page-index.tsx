@@ -35,7 +35,7 @@ export const PageIndex = ({
   return (
     <nav
       aria-label="On this page"
-      className="docs-scroll hidden min-h-0 py-9 text-sm lg:block"
+      className="docs-scroll hidden min-h-0 pt-12 pr-4 pb-2 text-sm xl:block"
     >
       <p className="mb-3 font-medium">On this page</p>
       {headings.map(({ title, url }) => (

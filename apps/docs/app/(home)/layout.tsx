@@ -11,7 +11,7 @@ const HomeLayout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="site-shell flex min-h-full flex-col bg-canvas">
       <div aria-hidden className="dark split-canvas bg-canvas" />
-      <header className="relative flex h-11 items-center justify-between pr-3 pl-4">
+      <header className="relative flex h-14 items-center justify-between px-4">
         <Link
           aria-label="Eclipse home"
           className="flex items-center gap-2"

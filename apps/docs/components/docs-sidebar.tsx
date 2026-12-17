@@ -11,6 +11,7 @@ import type { Node, Root } from "fumadocs-core/page-tree";
 import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 import { useDocsTheme } from "@/components/theme-picker";
@@ -46,7 +47,7 @@ const renderNode = (node: Node, key: string, pathname: string) => {
     <li key={key}>
       <Link
         aria-current={node.url === pathname ? "page" : undefined}
-        className="flex min-h-7.5 items-center truncate rounded-md px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+        className="flex min-h-7.5 items-center truncate rounded-md border border-transparent px-2.5 py-1 text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground"
         href={node.url}
       >
         {node.name}
@@ -78,7 +79,7 @@ const Navigation = ({ tree }: { tree: Root }) => {
           )}
         </ul>
       </nav>
-      <div className="flex shrink-0 items-center justify-between border-border-weak border-t pt-3">
+      <div className="flex h-12 shrink-0 items-center justify-between border-border-weak border-t">
         <a
           aria-label="Eclipse on GitHub"
           title="Eclipse on GitHub"
@@ -107,9 +108,18 @@ const Navigation = ({ tree }: { tree: Root }) => {
     </>
   );
 };
-export const DocsSidebar = ({ tree }: { tree: Root }) => (
-  <aside className="row-start-2 hidden min-h-0 flex-col gap-3 pb-5 md:flex">
-    <Navigation tree={tree} />
+export const DocsSidebar = ({
+  children,
+  tree,
+}: {
+  children: ReactNode;
+  tree: Root;
+}) => (
+  <aside className="contents docs:flex docs:min-h-0 docs:flex-col docs:gap-5 docs:px-3 docs:pt-4">
+    {children}
+    <div className="hidden min-h-0 flex-1 flex-col docs:flex">
+      <Navigation tree={tree} />
+    </div>
   </aside>
 );
 
@@ -123,11 +133,14 @@ export const MobileNavigation = ({ tree }: { tree: Root }) => {
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger
         aria-label="Browse documentation"
-        className="grid size-8 place-items-center md:hidden"
+        className="grid size-8.5 place-items-center docs:hidden"
       >
         <Menu className="size-5" />
       </SheetTrigger>
-      <SheetContent className="max-w-80 gap-4 bg-sidebar p-4" side="left">
+      <SheetContent
+        className="w-[85%] max-w-[380px] gap-4 bg-sidebar p-4 sm:max-w-[380px]"
+        side="left"
+      >
         <SheetTitle>Documentation</SheetTitle>
         <Navigation tree={tree} />
       </SheetContent>
