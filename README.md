@@ -98,4 +98,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[Apache License 2.0](LICENSE).
+Eclipse is licensed under the [Apache License 2.0](LICENSE). See the [third-party notices](apps/docs/public/third-party-notices.txt) for font and shadcn licenses.

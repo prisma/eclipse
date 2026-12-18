@@ -4,6 +4,7 @@ Thank you for helping. Eclipse is Prisma's design system, and Prisma's products 
 
 ## Before you start
 
+- Report security vulnerabilities privately to [security@prisma.io](mailto:security@prisma.io). Keep credentials, private links, and customer data out of issues, pull requests, and logs.
 - Open an issue for a new component or token so we can agree on the need first. Small fixes can go straight to a pull request.
 - Read the [rules](apps/docs/content/docs/rules.mdx). Every change follows them.
 
@@ -29,7 +30,7 @@ pnpm --filter docs dev    # docs at http://localhost:3000
 ## Pull requests
 
 - CI fails when the committed registry differs from a fresh build, and when lint fails.
-- Each pull request deploys a preview of the docs and its registry. To try your change in an app, point `@eclipse` in the app's `components.json` at `<preview-url>/r/{name}.json` and run `npx shadcn@latest add @eclipse/<item>`.
+- Pushes to branches in this repository deploy a preview of the docs and its registry. Fork pull requests do not trigger deployment. To try your change in an app, point `@eclipse` in the app's `components.json` at `<preview-url>/r/{name}.json` and run `npx shadcn@latest add @eclipse/<item>`.
 - Keep one change per pull request.
 
 ## Licence

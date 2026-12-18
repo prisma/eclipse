@@ -6,7 +6,7 @@ catalog:
   fumadocs-core: ^16.7.11
   fumadocs-mdx: ^14.2.11
   lucide-react: ^1.8.0
-  next: ^16.2.3
+  next: ^16.5.3
   npm-to-yarn: ^3.0.1
   react: ^19.2.5
   react-dom: ^19.2.5
@@ -20,6 +20,6 @@ catalog:
   "@types/node": ^25.5.2
   "@types/react": ^19.2.14
   "@types/react-dom": ^19.2.3
-  postcss: ^8.5.9
+  postcss: ^8.5.35
   tailwindcss: ^4.2.2
   typescript: ^6.0.2
