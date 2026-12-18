@@ -67,7 +67,10 @@ const DocsPage = async ({ params }: PageProps) => {
               </p>
             )}
           </header>
-          <div className="prose-eclipse flex min-w-0 flex-col gap-4">
+          <div
+            className="prose-eclipse flex min-w-0 flex-col gap-4"
+            data-component={component}
+          >
             <MDX
               components={{
                 ...docsComponents,

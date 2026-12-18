@@ -23,7 +23,7 @@
 .docs-scroll,
 .example > div,
 .prose-eclipse details :is(pre, [data-slot="code-block"]),
-#props ~ .docs-table > [data-slot="table-container"] {
+[data-component] > .docs-table > [data-slot="table-container"] {
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
@@ -126,7 +126,7 @@
   color: var(--foreground);
   overflow-wrap: anywhere;
 
-  &:not(:where(#props ~ .docs-table *)) {
+  &:not(:where([data-component] > .docs-table *)) {
     border-radius: var(--radius-sm);
     background: var(--muted);
     padding: 0.1em 0.3em;
