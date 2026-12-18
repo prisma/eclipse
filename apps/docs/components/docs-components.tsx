@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "eclipse/components/ui/table";
-import { ChevronDown, FileCode2, ListTree } from "lucide-react";
+import { ChevronDown, FileCode2 } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 import { PreviewPair } from "@/components/preview";
@@ -25,10 +25,10 @@ const CodeSample = ({
   source: string;
   title: string;
 }) => (
-  <figure className="min-w-0 overflow-hidden rounded-lg border border-border-weak bg-card">
-    <figcaption className="flex items-center gap-2 border-border-weak border-b bg-muted/35 py-1.5 pr-2 pl-4 font-mono text-xs">
+  <figure className="min-w-0 overflow-hidden rounded-md border border-border-weak bg-muted/35">
+    <figcaption className="flex items-center gap-2 border-border-weak border-b bg-muted/50 py-1.5 pr-2 pl-4 font-mono text-xs">
       <FileCode2 aria-hidden className="size-4" />
-      <span className="flex-1 text-foreground">{title}</span>
+      <span className="flex-1 font-medium text-foreground">{title}</span>
       <CopyButton label={`Copy code from ${title}`} value={source} />
     </figcaption>
     {children}
@@ -78,22 +78,6 @@ export const Preview = ({
   </div>
 );
 
-const PropsReference = ({ children }: { children: ReactNode }) => (
-  <details
-    className="docs-card group/props mt-4 rounded-lg bg-card shadow-hairline"
-    id="props"
-  >
-    <summary className={summaryClass}>
-      <ListTree aria-hidden className="size-4" />
-      <span className="flex-1 text-foreground text-sm">Props</span>
-      <ChevronDown aria-hidden className="size-4 group-open/props:rotate-180" />
-    </summary>
-    <div className="flex min-w-0 flex-col gap-4 border-border border-t p-4 text-sm [&>h3:first-child]:mt-0">
-      {children}
-    </div>
-  </details>
-);
-
 const ReferenceTable = (props: ComponentProps<"table">) => (
   <div className="docs-card docs-table min-w-0 rounded-lg [&>[data-slot=table-container]]:rounded-lg bg-card text-foreground shadow-hairline">
     <Table surface="embedded" {...props} />
@@ -104,7 +88,6 @@ export const docsComponents = {
   CodeSample,
   ExampleCode,
   Preview,
-  PropsReference,
   table: ReferenceTable,
   tbody: TableBody,
   td: TableCell,
