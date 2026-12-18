@@ -57,7 +57,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Backdrop
       className={cn(
-        "fixed inset-0 z-50 bg-(--overlay-backdrop-weak) backdrop-blur-(--blur-background-lower)",
+        "fixed inset-0 z-50 bg-(--overlay-backdrop-weak) backdrop-blur-xs",
         className
       )}
       data-slot="dialog-overlay"

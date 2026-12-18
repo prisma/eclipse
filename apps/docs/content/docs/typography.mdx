@@ -15,13 +15,15 @@ import { Database, LayoutDashboard, Settings } from "lucide-react";
 
 ## Type scale
 
-Use DM Sans for text and DM Mono for code. Each sample shows the font size and line height in pixels.
+Use DM Sans for text and DM Mono for code. Eclipse uses Tailwind’s type scale. The samples show size and line height in pixels at the default 16px root size.
 
 <TypeScale />
 
+In CSS, pair `var(--text-base)` with `var(--text-base--line-height)` to match `text-base`. The same pattern works for every size.
+
 Use `font-normal` (400), `font-medium` (500), `font-semibold` (600) or `font-bold` (700).
 
-Use `tracking-loose` for standalone uppercase labels. Keep normal letter spacing in navigation groups. Use `font-feature-sans` for alternate letter shapes in DM Sans.
+Use `tracking-widest` for standalone uppercase labels. Keep normal letter spacing in navigation groups. Use `font-feature-sans` for alternate letter shapes in DM Sans.
 
 ## Roles
 
@@ -78,7 +80,7 @@ Make each row 30px tall with a 3px gap. Place the group label 8px above the firs
 
 <Preview>
   <nav className="w-full max-w-56">
-    <div className="mb-2 px-2 font-mono text-2xs text-muted-foreground uppercase">
+    <div className="mb-2 px-2 font-mono text-xs text-muted-foreground uppercase">
       Project
     </div>
     <div className="grid gap-0.75">

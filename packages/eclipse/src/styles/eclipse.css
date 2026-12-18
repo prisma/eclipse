@@ -11,8 +11,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* The `initial` resets drop Tailwind's default palette, type scale and radii,
-   so utilities can only reference Eclipse tokens. */
+/* Keep colors semantic and inherit Tailwind’s other scales. */
 @theme inline {
   --color-*: initial;
   --color-background: var(--background);
@@ -49,47 +48,29 @@
   --color-prisma-cyan: var(--prisma-cyan);
   --color-prisma-yellow: var(--prisma-yellow);
   --color-prisma-red: var(--prisma-red);
+}
 
-  --text-*: initial;
-  --text-2xs: var(--font-size-2xs);
-  --text-2xs--line-height: var(--line-height-2xs);
-  --text-xs: var(--font-size-xs);
-  --text-xs--line-height: var(--line-height-xs);
-  --text-sm: var(--font-size-sm);
-  --text-sm--line-height: var(--line-height-sm);
-  --text-base: var(--font-size-md);
-  --text-base--line-height: var(--line-height-md);
-  --text-lg: var(--font-size-lg);
-  --text-lg--line-height: var(--line-height-lg);
-  --text-xl: var(--font-size-xl);
-  --text-xl--line-height: var(--line-height-xl);
-  --text-2xl: var(--font-size-2xl);
-  --text-2xl--line-height: var(--line-height-2xl);
-  --text-3xl: var(--font-size-3xl);
-  --text-3xl--line-height: var(--line-height-3xl);
+/* Emit custom values even when only CSS modules reference them. */
+@theme static {
+  --font-sans:
+    "DM Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans",
+    Arial, sans-serif;
+  --font-mono:
+    "DM Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
+    Consolas, "DejaVu Sans Mono", monospace;
 
-  --tracking-*: initial;
-  --tracking-loose: var(--letter-spacing-loose);
+  --radius-sm: 3px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+}
 
-  --font-*: initial;
-  --font-sans: var(--font-family-sans);
-  --font-mono: var(--font-family-monospace);
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-
-  --radius-*: initial;
-  --radius-sm: var(--radius-square-low);
-  --radius-md: var(--radius-square);
-  --radius-lg: var(--radius-square-high);
-  --radius-full: var(--radius-circle);
-
-  --shadow-*: initial;
-  --shadow-sm: var(--shadow-lower);
-  --shadow-md: var(--shadow);
-  --shadow-lg: var(--shadow-higher);
-  --shadow-hairline: var(--card-hairline);
+/* Tailwind inlines shadow literals. Reference these names without emitting
+   a second :root declaration so utilities use the scoped values below. */
+@theme reference {
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-hairline: var(--shadow-hairline);
 }
 
 @utility font-feature-sans {
@@ -100,21 +81,6 @@
 :root,
 .light {
   color-scheme: light;
-  /* Also available to surfaces that compare both themes side by side. */
-  --dark-background: #0e0e0e;
-  --dark-foreground: oklch(0.94 0 0);
-  --dark-card: #171717;
-  --dark-muted: #262626;
-  --dark-muted-foreground: #9fa0a6;
-  --dark-border: #34343a;
-  --dark-border-weak: #29292d;
-  --dark-card-hairline: 0 0 0 0.5px
-    color-mix(in srgb, var(--dark-foreground) 40%, transparent);
-
-  --radius-circle: 999px;
-  --radius-square-low: 3px;
-  --radius-square: 6px;
-  --radius-square-high: 12px;
 
   --background: #ffffff;
   --canvas: oklch(0.97 0.0029 264.54);
@@ -155,40 +121,15 @@
   --prisma-red: #fe4352;
   --prisma-tile: #ffffff;
 
-  --font-family-sans:
-    "DM Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans",
-    Arial, sans-serif;
-  --font-family-monospace:
-    "DM Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
-    Consolas, "DejaVu Sans Mono", monospace;
   --font-feature-settings-sans:
     "cv01" on, "cv02" on, "cv06" on, "cv07" on, "cv08" on, "cv10" on;
 
-  --font-size-2xs: 11.66px;
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 18px;
-  --font-size-xl: 20px;
-  --font-size-2xl: 24px;
-  --font-size-3xl: 30px;
-  --line-height-2xs: 16px;
-  --line-height-xs: 16px;
-  --line-height-sm: 20px;
-  --line-height-md: 24px;
-  --line-height-lg: 28px;
-  --line-height-xl: 28px;
-  --line-height-2xl: 32px;
-  --line-height-3xl: 36px;
-  --letter-spacing-loose: 0.06875rem;
-
   /* Card edge ring; replaces the border so it can stay sub-pixel on retina. */
-  --card-hairline: 0 0 0 0.5px rgb(0 0 0 / 0.42);
-  --shadow-lower: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-higher:
+  --shadow-hairline: 0 0 0 0.5px rgb(0 0 0 / 0.42);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --blur-background-lower: 4px;
   --overlay-backdrop-weak: rgb(0 0 0 / 0.04);
 }
 
@@ -197,25 +138,25 @@
 .dark {
   color-scheme: dark;
 
-  --background: var(--dark-background);
+  --background: #0e0e0e;
   --canvas: oklch(0.16 0 0);
   --sidebar: oklch(0.19 0 0);
-  --foreground: var(--dark-foreground);
-  --card: var(--dark-card);
+  --foreground: oklch(0.94 0 0);
+  --card: #171717;
   --card-foreground: var(--foreground);
   --popover: oklch(0.205 0 0);
   --popover-foreground: var(--foreground);
   --primary: oklch(0.94 0 0);
   --primary-foreground: #171717;
   --secondary: #262626;
-  --muted: var(--dark-muted);
-  --muted-foreground: var(--dark-muted-foreground);
+  --muted: #262626;
+  --muted-foreground: #9fa0a6;
   --accent: #262626;
   --accent-foreground: var(--foreground);
   --destructive: #f87171;
   --destructive-foreground: #450a0a;
-  --border: var(--dark-border);
-  --border-weak: var(--dark-border-weak);
+  --border: #34343a;
+  --border-weak: #29292d;
   --input: var(--border);
   --input-background: #171717;
   --ring: var(--prisma-cyan);
@@ -229,10 +170,11 @@
   --chart-4: #fdba74;
   --chart-5: #7c828e;
 
-  --card-hairline: var(--dark-card-hairline);
-  --shadow-lower: 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
-  --shadow-higher:
+  --shadow-hairline: 0 0 0 0.5px
+    color-mix(in srgb, var(--foreground) 40%, transparent);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
+  --shadow-lg:
     0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.6);
 }
 
@@ -246,9 +188,9 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-family-sans);
-    font-size: var(--font-size-md);
-    line-height: var(--line-height-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

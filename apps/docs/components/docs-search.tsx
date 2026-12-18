@@ -159,7 +159,7 @@ export const DocsSearch = ({ items }: { items: DocsSearchItem[] }) => {
                 role="combobox"
                 value={query}
               />
-              <span className="inline-flex h-6.5 min-w-8.5 items-center justify-center rounded-sm border border-border font-mono text-2xs text-muted-foreground">
+              <span className="inline-flex h-6.5 min-w-8.5 items-center justify-center rounded-sm border border-border font-mono text-xs text-muted-foreground">
                 Esc
               </span>
             </div>

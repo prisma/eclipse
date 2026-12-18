@@ -39,9 +39,9 @@ const ROLES = [
   ],
   [
     "Label",
-    "font-mono text-2xs text-muted-foreground uppercase tracking-loose",
+    "font-mono text-xs text-muted-foreground uppercase tracking-widest",
     "Region",
-    "Column headers and group headings. Skip tracking-loose in navigation.",
+    "Column headers and group headings. Skip tracking-widest in navigation.",
   ],
 ] as const;
 
@@ -53,7 +53,6 @@ const scale = [
   ["text-base", "16 / 24"],
   ["text-sm", "14 / 20"],
   ["text-xs", "12 / 16"],
-  ["text-2xs", "11.66 / 16"],
 ] as const;
 
 export const TypeScale = () => (

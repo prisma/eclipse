@@ -13,7 +13,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const sectionLabel =
-  "mb-2 px-2 font-mono font-bold text-2xs text-muted-foreground uppercase";
+  "mb-2 px-2 font-mono font-bold text-xs text-muted-foreground uppercase";
 
 const renderNode = (node: Node, key: string, pathname: string) => {
   if (node.type === "separator") {
