@@ -7,7 +7,6 @@ interface MdNode {
   name?: string;
   lang?: string;
   meta?: string;
-  depth?: number;
   value?: string;
   position?: { start: { offset?: number }; end: { offset?: number } };
   attributes?: { type: string; name: string; value: string }[];
@@ -63,7 +62,7 @@ const codeFence = (node: MdNode, source: string): MdNode => {
   };
 };
 
-// Keep disclosures in the generated HTML so code and API details remain
+// Keep disclosures in the generated HTML so code examples remain
 // available to readers and tools without running client-side JavaScript.
 const remarkExamples = () => async (tree: MdNode, file: { value: unknown }) => {
   const nodes = tree.children ?? [];
@@ -91,29 +90,6 @@ const remarkExamples = () => async (tree: MdNode, file: { value: unknown }) => {
       children.length === 1
     );
     node.attributes = [...(node.attributes ?? []), sourceAttribute(source)];
-  }
-
-  const props = nodes.findIndex(
-    (node) =>
-      node.type === "heading" &&
-      node.depth === 2 &&
-      node.children?.[0]?.value === "Props"
-  );
-  if (props !== -1) {
-    const next = nodes.findIndex(
-      (node, index) =>
-        index > props && node.type === "heading" && (node.depth ?? 0) <= 2
-    );
-    const children = nodes.splice(
-      props + 1,
-      (next === -1 ? nodes.length : next) - props - 1
-    );
-    nodes[props] = {
-      attributes: [],
-      children,
-      name: "PropsReference",
-      type: "mdxJsxFlowElement",
-    };
   }
 };
 
