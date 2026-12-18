@@ -7,7 +7,7 @@ export type AvatarSize = "sm" | "md" | "lg";
 const sizeClasses: Record<AvatarSize, string> = {
   lg: "size-10 text-sm",
   md: "size-7.5 text-xs",
-  sm: "size-5.5 text-2xs",
+  sm: "size-5.5 text-xs",
 };
 
 export type AvatarProps = Omit<ComponentProps<"span">, "children"> & {

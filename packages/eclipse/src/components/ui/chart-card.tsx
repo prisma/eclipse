@@ -55,7 +55,7 @@ function Value({ value, unit }: { value?: number | string; unit?: string }) {
 
 function NameLabel({ name, tooltip }: { name?: string; tooltip?: string }) {
   const text = (
-    <span className="font-mono text-2xs text-muted-foreground uppercase tracking-loose">
+    <span className="font-mono text-xs text-muted-foreground uppercase tracking-loose">
       {name}
     </span>
   );
@@ -155,7 +155,7 @@ export function ChartCard({
               <div className="flex flex-wrap items-center gap-2">
                 {nameLabel}
                 {!isMetricOnly && valueHelper ? (
-                  <span className="text-2xs text-muted-foreground tracking-loose">
+                  <span className="text-xs text-muted-foreground tracking-loose">
                     {valueHelper}
                   </span>
                 ) : null}

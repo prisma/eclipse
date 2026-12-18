@@ -408,6 +408,6 @@
   }
   .variant-controls [role="group"] button {
     padding-inline: 0.25rem;
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
   }
 }
