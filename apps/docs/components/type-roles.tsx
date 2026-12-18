@@ -39,9 +39,9 @@ const ROLES = [
   ],
   [
     "Label",
-    "font-mono text-xs text-muted-foreground uppercase tracking-loose",
+    "font-mono text-xs text-muted-foreground uppercase tracking-widest",
     "Region",
-    "Column headers and group headings. Skip tracking-loose in navigation.",
+    "Column headers and group headings. Skip tracking-widest in navigation.",
   ],
 ] as const;
 

@@ -52,8 +52,6 @@
 
 /* Emit custom values even when only CSS modules reference them. */
 @theme static {
-  --tracking-loose: 0.06875rem;
-
   --font-sans:
     "DM Sans", Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans",
     Arial, sans-serif;

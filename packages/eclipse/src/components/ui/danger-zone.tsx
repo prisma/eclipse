@@ -30,7 +30,7 @@ export function DangerZone({
     >
       <header className="flex items-center gap-2">
         <ShieldAlert aria-hidden className="size-3.5 text-destructive" />
-        <span className="inline-flex min-w-0 items-center gap-2 font-mono font-normal text-xs text-destructive uppercase tracking-loose">
+        <span className="inline-flex min-w-0 items-center gap-2 font-mono font-normal text-xs text-destructive uppercase tracking-widest">
           {label}
         </span>
       </header>

@@ -79,7 +79,7 @@ function TableHead({ className, ...props }: ComponentProps<"th">) {
   return (
     <th
       className={cn(
-        "h-9 whitespace-nowrap px-5 text-left align-middle font-medium font-mono text-xs text-muted-foreground uppercase tracking-loose [&:has([role=checkbox])]:pr-0",
+        "h-9 whitespace-nowrap px-5 text-left align-middle font-medium font-mono text-xs text-muted-foreground uppercase tracking-widest [&:has([role=checkbox])]:pr-0",
         className
       )}
       data-slot="table-head"

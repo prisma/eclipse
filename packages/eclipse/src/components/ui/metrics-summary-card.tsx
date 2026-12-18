@@ -63,7 +63,7 @@ function Header({
     <>
       <div className="flex flex-col gap-2 pb-4">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground uppercase tracking-loose">
+          <span className="text-xs text-muted-foreground uppercase tracking-widest">
             {title}
           </span>
           {trend}
