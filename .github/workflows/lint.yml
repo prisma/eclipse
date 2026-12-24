@@ -38,5 +38,8 @@ jobs:
       - name: Run Ultracite check
         run: pnpm check
 
+      - name: Check DESIGN.md against eclipse.css
+        run: node scripts/check-design.mjs
+
       - name: Type check eclipse
         run: pnpm --filter eclipse typecheck
