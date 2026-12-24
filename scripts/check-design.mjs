@@ -27,14 +27,15 @@ const dark = { ...light, ...cssVars(capture(css, /^\.dark \{\n(.*?)^\}/msu)) };
 const colorNames = [...css.matchAll(/^ {2}--color-([\w-]+): var\(/gmu)].map(
   ([, name]) => name
 );
-const resolve = (vars, value) => {
+const resolve = (vars, name) => {
+  const value = vars[name];
+  assert.ok(value, `eclipse.css does not define --${name}`);
+
   const alias = value.match(/^var\(--([\w-]+)\)$/u);
-  return alias ? resolve(vars, vars[alias[1]]) : value;
+  return alias ? resolve(vars, alias[1]) : value;
 };
 const cssColors = (vars) =>
-  Object.fromEntries(
-    colorNames.map((name) => [name, resolve(vars, vars[name])])
-  );
+  Object.fromEntries(colorNames.map((name) => [name, resolve(vars, name)]));
 
 const colors = capture(design, /^colors:\n(.*?)^\w/msu);
 const shared = pairs(colors, /^ {2}([\w-]+): "(.+)"$/gmu);
