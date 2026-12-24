@@ -2,6 +2,8 @@
 
 This project uses **Ultracite**, a zero-config preset that enforces strict code quality standards through automated formatting and linting.
 
+Read [DESIGN.md](DESIGN.md) before you build or change UI. When you change a color or radius in `eclipse.css`, update it there too.
+
 ## Quick Reference
 
 - **Format code**: `pnpm dlx ultracite fix`

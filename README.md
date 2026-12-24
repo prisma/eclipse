@@ -23,7 +23,8 @@ This repository holds the components, the docs site, and the registry the docs s
 ├── .github/workflows/    # CI
 ├── pnpm-workspace.yaml   # Workspaces + dependency catalog
 ├── turbo.json            # Task pipeline
-└── AGENTS.md             # Always-loaded coding standards (Ultracite)
+├── AGENTS.md             # Always-loaded coding standards (Ultracite)
+└── DESIGN.md             # Visual identity for coding agents (google-labs-code/design.md format)
 ```
 
 ## Prerequisites
@@ -38,6 +39,7 @@ This repository holds the components, the docs site, and the registry the docs s
 pnpm install
 pnpm --filter docs dev               # docs at http://localhost:3000
 pnpm --filter eclipse build:registry # rebuild apps/docs/public/r/
+node scripts/check-design.mjs        # compare DESIGN.md colors and radii with eclipse.css
 node scripts/check-consumer.mjs      # install and type-check the built registry in a temporary app
 pnpm check                           # lint + format check (Ultracite)
 pnpm fix                             # auto-fix lint + format
@@ -87,7 +89,7 @@ The `base-ui` skill chains into `eclipse-registry` — when adding a component, 
 
 | Workflow             | Trigger                                                      | Purpose                                                                                                                                  |
 | -------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `lint.yml`           | Every PR                                                     | Runs `ultracite check` across the repo.                                                                                                  |
+| `lint.yml`           | Every PR                                                     | Runs `ultracite check` across the repo, compares `DESIGN.md` with `eclipse.css` and type-checks Eclipse.                                 |
 | `registry-check.yml` | PRs touching Eclipse, registry artifacts, or registry checks | Checks the manifest and generated JSON, then installs all UI items in a clean app with custom aliases and runs strict TypeScript checks. |
 
 GitHub rulesets enforce these checks plus PR review on `main`. Repo admins can bypass for emergencies via the merge-box "Merge without waiting for requirements to be met" option.
